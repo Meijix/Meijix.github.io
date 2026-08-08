@@ -1,0 +1,660 @@
+/* ============================================================
+   Natalia Edith Mejía Bautista — sitio personal académico
+   El sitio está tipografiado como un artículo: Computer Modern,
+   secciones y figuras numeradas, hoja de papel sobre azul marino.
+   ============================================================ */
+
+/* ---------- Computer Modern (SIL Open Font License) ---------- */
+@font-face {
+  font-family: "CMU Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/cmu-serif-500-roman.woff2") format("woff2");
+}
+@font-face {
+  font-family: "CMU Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/cmu-serif-500-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "CMU Serif"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("assets/fonts/cmu-serif-700-roman.woff2") format("woff2");
+}
+@font-face {
+  font-family: "CMU Serif"; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("assets/fonts/cmu-serif-700-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "CMU Typewriter"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/cmu-typewriter-text-500-roman.woff2") format("woff2");
+}
+
+:root {
+  /* marca */
+  --navy-900: #06121f;
+  --navy-800: #0b1f3a;
+  --navy-700: #12315b;
+  --navy-500: #2a4d7f;
+  --gold:     #c6a15b;
+  --gold-dim: #9c7c34;
+
+  /* superficie clara: hoja de papel sobre escritorio azul */
+  --desk:      #1b2c44;
+  --paper:     #fbf9f4;
+  --ink:       #16202e;
+  --ink-soft:  #333d4d;
+  --ink-faint: #58616f;
+  --rule:      #cfc8b8;
+
+  --accent:  var(--gold-dim);
+  --heading: var(--navy-800);
+
+  --serif: "CMU Serif", "Latin Modern Roman", "Iowan Old Style", Georgia, serif;
+  --mono:  "CMU Typewriter", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --sheet: 60rem;      /* ancho de la hoja */
+  --measure: 36em;     /* medida de lectura del cuerpo de texto */
+  --pad: clamp(1.25rem, 5vw, 4.5rem);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+html[data-theme="dark"] {
+  --desk:      #04101c;
+  --paper:     #0c1b2e;
+  --ink:       #e9edf3;
+  --ink-soft:  #c3cede;
+  --ink-faint: #94a2b5;
+  --rule:      #23395a;
+  --accent:    var(--gold);
+  --heading:   #f3efe6;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.06rem, 1rem + .3vw, 1.19rem);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--heading); font-weight: 700; line-height: 1.22; margin: 0 0 .4em; }
+p { margin: 0 0 .95em; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 700; }
+
+a { color: var(--navy-700); text-decoration: none; }
+html[data-theme="dark"] a { color: #9dbde8; }
+
+/* Texto justificado con partición de palabras, como en un documento compuesto. */
+.justify { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--navy-800); color: #fff; padding: .75rem 1.25rem; }
+.skip-link:focus { left: 0; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- idioma ---------- */
+html[data-lang="es"] [data-lang-block="en"],
+html[data-lang="en"] [data-lang-block="es"] { display: none !important; }
+
+/* ============================================================
+   Encabezado — barra de navegación sobre el escritorio
+   ============================================================ */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--desk) 92%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  color: #dbe3ee;
+}
+.header-inner {
+  display: flex; align-items: center; gap: 1.5rem; min-height: 60px;
+  width: 100%; max-width: calc(var(--sheet) + 8rem); margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: inherit; }
+.brand-mark {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none;
+  border: 1px solid var(--gold); color: var(--gold);
+  font-family: var(--serif); font-size: .82rem; letter-spacing: .04em;
+}
+.brand-name { font-family: var(--serif); font-size: .98rem; color: #eef2f8; white-space: nowrap; }
+
+.site-nav { display: flex; gap: 1.25rem; }
+.site-nav a {
+  position: relative; color: #a9b9cd;
+  font-family: var(--serif); font-size: .92rem;
+  font-variant: small-caps; letter-spacing: .05em;
+  padding: .3rem 0;
+}
+.site-nav a::after {
+  content: ""; position: absolute; left: 0; bottom: .12rem; height: 1px; width: 0;
+  background: var(--gold); transition: width .3s var(--ease);
+}
+.site-nav a:hover, .site-nav a.is-active { color: #fff; }
+.site-nav a:hover::after, .site-nav a.is-active::after { width: 100%; }
+
+.header-tools { display: flex; align-items: center; gap: .45rem; }
+.lang-toggle, .theme-toggle {
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .04em;
+  background: transparent; color: #8fa0b6;
+  border: 1px solid rgba(255, 255, 255, .18);
+  padding: .38rem .55rem; cursor: pointer; line-height: 1;
+  transition: border-color .25s var(--ease), color .25s var(--ease);
+}
+.lang-toggle:hover, .theme-toggle:hover { border-color: var(--gold); color: #fff; }
+.lang-sep { opacity: .4; margin: 0 .1rem; }
+html[data-lang="es"] .lang-opt[data-on="es"],
+html[data-lang="en"] .lang-opt[data-on="en"] { color: #fff; }
+.theme-toggle { display: grid; place-items: center; padding: .34rem .4rem; }
+.theme-toggle svg { display: block; }
+html[data-theme="dark"] .icon-moon { display: none; }
+html:not([data-theme="dark"]) .icon-sun { display: none; }
+
+/* ============================================================
+   La hoja
+   ============================================================ */
+.sheet {
+  width: 100%; max-width: var(--sheet);
+  margin: clamp(1rem, 3vw, 2.5rem) auto;
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 24px 60px -30px rgba(0, 0, 0, .8);
+  counter-reset: section figura;
+}
+.wrap { padding-inline: var(--pad); }
+
+/* ---------- bloque de título, al modo de \maketitle ---------- */
+.titlepage {
+  padding: clamp(3rem, 8vw, 5.5rem) var(--pad) clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  border-bottom: 1px solid var(--rule);
+}
+.paper-title {
+  font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+  font-weight: 400; line-height: 1.12; letter-spacing: .005em;
+  margin-bottom: .5em;
+}
+.paper-affil { font-size: 1.05rem; color: var(--ink-soft); margin-bottom: .2em; }
+.paper-affil em { font-style: italic; }
+.paper-date { font-size: .98rem; color: var(--ink-faint); margin-bottom: 2.4rem; }
+.paper-date a { color: inherit; border-bottom: 1px solid var(--rule); }
+.paper-date a:hover { border-bottom-color: var(--accent); }
+
+/* ---------- resumen ---------- */
+.abstract { max-width: 34rem; margin: 0 auto 1.6rem; text-align: left; }
+.abstract-head {
+  text-align: center; font-size: 1rem; font-weight: 700;
+  font-variant: small-caps; letter-spacing: .07em; margin-bottom: .7rem;
+}
+.abstract p { font-size: .99em; color: var(--ink-soft); }
+.abstract .qed { color: var(--accent); }
+
+.keywords {
+  max-width: 34rem; margin: 0 auto 2.2rem;
+  font-size: .92em; color: var(--ink-faint); text-align: left;
+}
+.keywords b { font-weight: 700; font-style: italic; color: var(--ink-soft); }
+
+.title-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-bottom: 1.2rem; }
+.btn {
+  display: inline-block; padding: .5rem 1.15rem;
+  font-family: var(--serif); font-size: .95rem; font-variant: small-caps; letter-spacing: .05em;
+  border: 1px solid var(--navy-800);
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+.btn-primary { background: var(--navy-800); color: #fbf9f4; }
+.btn-primary:hover { background: var(--navy-700); border-color: var(--navy-700); }
+html[data-theme="dark"] .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--navy-900); }
+html[data-theme="dark"] .btn-primary:hover { background: #d8b775; border-color: #d8b775; }
+.btn-ghost { border-color: var(--rule); color: var(--ink-soft); font-variant: normal; font-family: var(--mono); font-size: .85rem; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--heading); }
+
+.title-links {
+  display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center;
+  list-style: none; margin: 0; padding: 0;
+  font-family: var(--mono); font-size: .82rem;
+}
+.title-links a { color: var(--ink-faint); border-bottom: 1px solid transparent; }
+.title-links a:hover { color: var(--heading); border-bottom-color: var(--accent); }
+
+/* ============================================================
+   Secciones numeradas
+   ============================================================ */
+.section { padding: clamp(2.5rem, 5vw, 3.6rem) 0; border-bottom: 1px solid var(--rule); }
+.section:last-of-type { border-bottom: none; }
+
+.section-title {
+  counter-increment: section;
+  display: flex; align-items: baseline; gap: .8rem;
+  font-size: clamp(1.5rem, 3vw, 1.95rem); font-weight: 700;
+  margin-bottom: 1.6rem;
+}
+.section-title::before {
+  content: counter(section);
+  font-weight: 700; color: var(--accent);
+  font-variant-numeric: lining-nums;
+}
+
+.subhead {
+  font-size: 1.16rem; font-weight: 700; color: var(--heading);
+  margin: 2.4rem 0 1rem;
+}
+.subhead::before {
+  content: counter(section) "." counter(subsection) "\00a0\00a0";
+  counter-increment: subsection; color: var(--accent);
+}
+.section { counter-reset: subsection; }
+.subhead:first-of-type { margin-top: 0; }
+
+/* ---------- figuras numeradas ---------- */
+.figura {
+  margin: 0 0 2rem; padding: 1.4rem 0 0;
+  text-align: center;
+}
+.figura svg { display: block; margin: 0 auto; width: min(100%, 30rem); height: auto; }
+.figura figcaption {
+  counter-increment: figura;
+  max-width: 34rem; margin: .9rem auto 0;
+  font-size: .88em; line-height: 1.5; color: var(--ink-faint); text-align: left;
+}
+html[data-lang="es"] .figura figcaption::before { content: "Figura " counter(figura) ": "; }
+html[data-lang="en"] .figura figcaption::before { content: "Figure " counter(figura) ": "; }
+.figura figcaption::before { font-weight: 700; color: var(--ink-soft); }
+
+/* Trazo común de los diagramas: heredan el color del texto. */
+.dia { color: var(--ink-soft); }
+.dia .axis   { stroke: currentColor; stroke-width: 1; opacity: .55; fill: none; }
+.dia .curve  { stroke: var(--navy-700); stroke-width: 1.8; fill: none; }
+html[data-theme="dark"] .dia .curve { stroke: #8fb4e6; }
+.dia .curve-2 { stroke: var(--accent); stroke-width: 1.6; fill: none; stroke-dasharray: 4 4; }
+.dia .fill-a { fill: var(--navy-500); opacity: .16; }
+.dia .fill-b { fill: var(--accent); opacity: .24; }
+/* Sobre fondo oscuro el oro pesa más que el azul: se reequilibran. */
+html[data-theme="dark"] .dia .fill-a { opacity: .26; }
+html[data-theme="dark"] .dia .fill-b { opacity: .15; }
+.dia .edge   { stroke: var(--navy-700); stroke-width: 1.4; fill: none; }
+html[data-theme="dark"] .dia .edge { stroke: #8fb4e6; }
+.dia .node   { fill: var(--navy-800); }
+html[data-theme="dark"] .dia .node { fill: #cfe0f7; }
+.dia .node-o { fill: var(--paper); stroke: var(--navy-700); stroke-width: 1.4; }
+html[data-theme="dark"] .dia .node-o { stroke: #8fb4e6; }
+.dia .accent { stroke: var(--accent); }
+.dia .accent-f { fill: var(--accent); }
+.dia text {
+  font-family: var(--serif); font-size: 13px; fill: var(--ink-soft);
+}
+.dia text.lbl-i { font-style: italic; }
+.dia text.lbl-s { font-size: 11px; fill: var(--ink-faint); }
+.dia .tick { stroke: currentColor; stroke-width: 1; opacity: .45; }
+
+/* ---------- cuadro (tabla con reglas al modo booktabs) ---------- */
+.cuadro { margin: 0 0 2rem; }
+.cuadro table { width: 100%; border-collapse: collapse; font-size: .95em; }
+.cuadro thead th {
+  text-align: left; font-weight: 700; font-variant: small-caps; letter-spacing: .04em;
+  padding: .45rem .6rem; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule);
+}
+.cuadro tbody td { padding: .5rem .6rem; vertical-align: baseline; color: var(--ink-soft); }
+.cuadro tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+.cuadro td.num { font-variant-numeric: lining-nums; color: var(--heading); white-space: nowrap; font-size: 1.05em; }
+.cuadro caption {
+  caption-side: bottom; text-align: left; font-size: .88em; color: var(--ink-faint);
+  padding-top: .7rem;
+}
+html[data-lang="es"] .cuadro caption::before { content: "Cuadro 1: "; font-weight: 700; color: var(--ink-soft); }
+html[data-lang="en"] .cuadro caption::before { content: "Table 1: "; font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- perfil ---------- */
+.profile-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.profile-text { max-width: var(--measure); }
+.profile-text p { color: var(--ink-soft); }
+.lede { font-size: 1.1em; color: var(--ink) !important; }
+
+/* ---------- entorno destacado, al modo de un enunciado ---------- */
+.statement {
+  border-left: 2px solid var(--accent);
+  padding: .1rem 0 .1rem 1.2rem; margin-bottom: 2rem;
+}
+.statement .tag {
+  font-variant: small-caps; letter-spacing: .06em; font-weight: 700;
+  color: var(--accent); font-size: .92em; margin-bottom: .25rem;
+}
+.statement h3 { font-size: 1.16rem; font-style: italic; font-weight: 400; max-width: var(--measure); }
+.statement p { color: var(--ink-soft); max-width: var(--measure); }
+.meta { font-size: .9em !important; color: var(--ink-faint) !important; margin-top: .7rem; }
+
+/* ---------- bloques de contenido ---------- */
+.cards-4 { display: grid; grid-template-columns: 1fr; gap: 1.5rem 2.5rem; }
+@media (min-width: 720px) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card h3 {
+  font-size: 1.05rem; font-weight: 700; margin-bottom: .25rem;
+}
+.card p { color: var(--ink-soft); font-size: .96em; }
+.card .tag { font-variant: small-caps; letter-spacing: .06em; color: var(--accent); font-weight: 700; font-size: .9em; margin-bottom: .2rem; }
+
+/* ---------- bibliografía ---------- */
+.pubs { list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: bib; }
+.pub {
+  counter-increment: bib;
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .6rem;
+  padding: .9rem 0;
+}
+.pub::before {
+  content: "[" counter(bib) "]";
+  font-variant-numeric: lining-nums; color: var(--ink-faint); padding-top: .05rem;
+}
+.pub-body h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: .2rem; max-width: var(--measure); }
+.pub-body p { font-size: .95em; color: var(--ink-soft); margin-bottom: .3rem; max-width: var(--measure); }
+.authors { color: var(--ink) !important; }
+.venue { font-style: italic; color: var(--ink-faint) !important; }
+.pub .tag { font-variant: small-caps; letter-spacing: .05em; color: var(--accent); font-weight: 700; font-size: .9em; margin-bottom: .1rem; }
+.pub-links a, .doi { font-family: var(--mono); font-size: .82em; }
+.pub-links a { border-bottom: 1px solid var(--rule); }
+.pub-links a:hover { border-bottom-color: var(--accent); }
+
+/* charlas: lista con el año en el margen */
+.talks { list-style: none; margin: 0; padding: 0; }
+.talks li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0; }
+.talks .yr { color: var(--accent); font-variant-numeric: lining-nums; }
+.talks h3 { font-size: 1.02rem; margin-bottom: .15rem; }
+.talks p { font-size: .95em; color: var(--ink-soft); margin-bottom: .25rem; max-width: var(--measure); }
+
+/* ---------- proyectos ---------- */
+.projects { display: grid; gap: 2.2rem; }
+.project > header { margin-bottom: .8rem; }
+.project h3 { font-size: 1.22rem; margin-bottom: .15rem; }
+.project-sub { font-size: .93em; color: var(--ink-faint); font-style: italic; margin: 0; max-width: var(--measure); }
+.feats { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .55rem; }
+.feats li { position: relative; padding-left: 1.1rem; font-size: .96em; color: var(--ink-soft); max-width: var(--measure); }
+.feats li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+.feats strong { margin-right: .25rem; }
+.project-note { font-size: .93em; color: var(--ink-faint); font-style: italic; margin-bottom: .6rem; max-width: var(--measure); }
+.project-links a, .repo { font-family: var(--mono); font-size: .82em; color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
+.project-links a:hover { color: var(--heading); border-bottom-color: var(--accent); }
+
+/* ---------- docencia ---------- */
+.teaching-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem 2.5rem; align-items: start; }
+
+/* ---------- trayectoria ---------- */
+.timeline { display: grid; }
+.tl-item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: .9rem 0; }
+.tl-date { font-size: .92em; color: var(--accent); font-variant-numeric: lining-nums; padding-top: .12rem; }
+.tl-body h4 { font-size: 1.04rem; margin-bottom: .1rem; }
+.tl-org { font-size: .93em; color: var(--ink-faint); font-style: italic; margin-bottom: .35rem; }
+.tl-body p:not(.tl-org) { font-size: .95em; color: var(--ink-soft); max-width: var(--measure); margin-bottom: 0; }
+
+.awards, .schools { list-style: none; margin: 0; padding: 0; }
+.awards li, .schools li {
+  /* 5.6rem para que quepan en una línea los rangos tipo «2023 · 2024». */
+  display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem;
+  padding: .55rem 0; font-size: .95em; color: var(--ink-soft);
+}
+.aw-year { color: var(--accent); font-variant-numeric: lining-nums; white-space: nowrap; }
+.awards li > span:last-child, .schools li > span:last-child { max-width: var(--measure); }
+
+.skills { display: grid; grid-template-columns: 1fr; gap: 1.2rem 2.5rem; }
+@media (min-width: 720px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.skill-group h4 { font-size: 1rem; font-variant: small-caps; letter-spacing: .05em; color: var(--accent); margin-bottom: .2rem; }
+.skill-group p { font-size: .94em; color: var(--ink-soft); margin-bottom: .3rem; }
+
+/* ---------- contacto ---------- */
+.contact-lede { font-style: italic; color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.6rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
+.c-label { display: block; font-variant: small-caps; letter-spacing: .06em; color: var(--accent); font-size: .92em; }
+.contact-grid a { font-family: var(--mono); font-size: .84em; color: var(--ink); word-break: break-word; border-bottom: 1px solid var(--rule); }
+.contact-grid a:hover { border-bottom-color: var(--accent); }
+
+/* ---------- pie: nota al pie de la hoja ---------- */
+.sheet-foot {
+  padding: 1.6rem var(--pad) 2.4rem;
+  border-top: 1px solid var(--rule);
+  font-size: .85em; color: var(--ink-faint);
+  display: flex; flex-wrap: wrap; gap: .4rem 2rem; justify-content: space-between;
+}
+.sheet-foot p { margin: 0; }
+.footer-note { font-style: italic; }
+
+/* ============================================================
+   Aparición progresiva
+   ============================================================ */
+html.js-reveal .section-title,
+html.js-reveal .figura,
+html.js-reveal .cuadro,
+html.js-reveal .profile-text,
+html.js-reveal .statement,
+html.js-reveal .card,
+html.js-reveal .pub,
+html.js-reveal .talks li,
+html.js-reveal .project,
+html.js-reveal .tl-item,
+html.js-reveal .awards li,
+html.js-reveal .schools li,
+html.js-reveal .skill-group,
+html.js-reveal .contact-grid {
+  opacity: var(--reveal-o, 0);
+  transform: translateY(var(--reveal-y, 14px));
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+html.js-reveal .is-visible { opacity: 1; transform: none; }
+
+/* ============================================================
+   Adaptativo
+   ============================================================ */
+@media (max-width: 1000px) {
+  html { scroll-padding-top: 7.5rem; }
+  .header-inner { flex-wrap: wrap; gap: .4rem 1rem; padding-block: .55rem; }
+  .site-nav { order: 3; width: 100%; gap: 1rem; overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { white-space: nowrap; font-size: .88rem; }
+  .profile-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .sheet { margin: 0; box-shadow: none; }
+  .brand-name { display: none; }
+  .pub, .tl-item, .awards li, .schools li, .talks li { grid-template-columns: 1fr; gap: .2rem; }
+  .pub::before { padding-top: 0; }
+  .title-actions .btn { width: 100%; text-align: center; }
+  .justify { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  :root { --reveal-o: 1; --reveal-y: 0px; }
+}
+
+/* ============================================================
+   Impresión — la hoja ya es una hoja
+   ============================================================ */
+@media print {
+  .site-header, .title-actions { display: none !important; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .sheet { box-shadow: none; margin: 0; max-width: none; }
+  .section { padding: .8rem 0; break-inside: auto; }
+  .figura, .cuadro, .pub, .project { break-inside: avoid; }
+  :root { --reveal-o: 1; --reveal-y: 0px; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   Ghibli — toques de escenografía
+   ────────────────────────────────────────────────────────────
+   Todo lo de aquí es ornamental y aditivo: no altera la retícula,
+   la tipografía ni el contraste del texto. Para volver al sitio
+   sobrio, borra este bloque y la <div class="escenografia"> del
+   HTML; nada más depende de ellos.
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+  --sage:  #7d9471;   /* verde de ladera */
+  --sky:   #a8c6dd;   /* azul de mediodía */
+  --dawn:  #d8a679;   /* calor del horizonte */
+}
+html[data-theme="dark"] {
+  --sage: #6f8768;
+  --sky:  #4d6a8a;
+  --dawn: #8a5f42;
+}
+
+/* ---------- el cielo: el escritorio deja de ser plano ---------- */
+body {
+  background:
+    radial-gradient(120% 78% at 50% 106%, color-mix(in srgb, var(--dawn) 42%, transparent) 0%, transparent 62%),
+    radial-gradient(90% 60% at 82% 4%, color-mix(in srgb, var(--sky) 26%, transparent) 0%, transparent 58%),
+    linear-gradient(180deg, var(--navy-900) 0%, var(--desk) 46%, color-mix(in srgb, var(--desk) 82%, var(--dawn)) 100%);
+  background-attachment: fixed;
+}
+
+/* En oscuro el cielo se acerca demasiado al valor del papel y el canto de la
+   hoja se pierde: se atenúa el rescoldo del horizonte y se le da un filo. */
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(120% 78% at 50% 106%, color-mix(in srgb, var(--dawn) 22%, transparent) 0%, transparent 58%),
+    radial-gradient(90% 60% at 82% 4%, color-mix(in srgb, var(--sky) 16%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, #030b14 0%, var(--desk) 52%, color-mix(in srgb, var(--desk) 88%, var(--dawn)) 100%);
+  background-attachment: fixed;
+}
+html[data-theme="dark"] .sheet {
+  box-shadow: 0 0 0 1px rgba(233, 237, 243, .09), 0 24px 60px -30px #000;
+}
+
+/* ---------- capa ornamental ---------- */
+.escenografia {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+/* La hoja y el encabezado siempre por encima del cielo. */
+.sheet { position: relative; z-index: 1; }
+
+/* ---------- nubes ---------- */
+.nube {
+  position: absolute;
+  color: #f4f1ea;
+  opacity: .10;
+  width: 34rem; height: auto;
+  filter: blur(1.5px);
+  will-change: transform;
+}
+html[data-theme="dark"] .nube { opacity: .055; }
+
+/* Las nubes viven en los márgenes, asomando por detrás de la hoja: la hoja
+   ocupa el centro, así que una nube que cruzara la pantalla iría escondida
+   casi todo el rato. En vez de cruzar, derivan en vaivén — siempre visibles,
+   sin salto al reiniciar el ciclo. */
+.nube-1 { top: 8vh;  left: -15rem; animation: derivar 82s ease-in-out infinite alternate; }
+.nube-2 { top: 31vh; left: auto; right: -13rem; width: 24rem; opacity: .085;
+          animation: derivar 104s ease-in-out infinite alternate-reverse; }
+.nube-3 { top: 63vh; left: -17rem; width: 19rem; opacity: .07;
+          animation: derivar 128s ease-in-out infinite alternate; }
+html[data-theme="dark"] .nube-2,
+html[data-theme="dark"] .nube-3 { opacity: .05; }
+
+@keyframes derivar {
+  from { translate: 0    0; }
+  to   { translate: 5vw -1.5vh; }
+}
+
+/* ---------- duendes del hollín ---------- */
+/* Viven en los márgenes exteriores de la hoja: por eso desaparecen
+   en cuanto la hoja ocupa todo el ancho (ver consulta de abajo). */
+.susuwatari {
+  position: absolute;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #3b4552 0%, #141a24 62%, rgba(20, 26, 36, 0) 78%);
+  opacity: .42;
+  will-change: transform;
+}
+/* los dos ojitos: sin ellos son motas de polvo, no criaturas */
+.susuwatari::before, .susuwatari::after {
+  content: ""; position: absolute; top: 5.5px;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #f4f1ea; opacity: .9;
+}
+.susuwatari::before { left: 3.5px; }
+.susuwatari::after  { right: 3.5px; }
+
+html[data-theme="dark"] .susuwatari {
+  background: radial-gradient(circle at 38% 34%, #2a3340 0%, #0a0f18 62%, rgba(10, 15, 24, 0) 78%);
+  opacity: .45;
+}
+
+.s1 { top: 22vh; left: 4vw;  animation: flotar 11s ease-in-out infinite; }
+.s2 { top: 52vh; left: 7vw;  animation: flotar 14s ease-in-out infinite 2.5s; transform: scale(.8); }
+.s3 { top: 76vh; left: 3vw;  animation: flotar  9s ease-in-out infinite 1.2s; }
+.s4 { top: 33vh; right: 5vw; animation: flotar 13s ease-in-out infinite 3.4s; }
+.s5 { top: 64vh; right: 8vw; animation: flotar 10s ease-in-out infinite .8s; transform: scale(.75); }
+
+@keyframes flotar {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 3px -14px; }
+}
+
+/* ---------- acuarela sobre la hoja ---------- */
+/* Dos aguadas muy tenues en las esquinas, como papel ya pintado.
+   Van en ::before para no tocar el fondo sólido de .sheet. */
+.sheet::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 34% at 4% 0%,   color-mix(in srgb, var(--sage) 20%, transparent) 0%, transparent 70%),
+    radial-gradient(48% 30% at 100% 30%, color-mix(in srgb, var(--dawn) 17%, transparent) 0%, transparent 70%),
+    radial-gradient(60% 26% at 88% 100%, color-mix(in srgb, var(--sky)  20%, transparent) 0%, transparent 70%);
+}
+html[data-theme="dark"] .sheet::before { opacity: .55; }
+.sheet > * { position: relative; z-index: 1; }
+
+/* ---------- el filete de sección, trazado a mano ---------- */
+/* Sustituye la regla recta por una línea con ondulación mínima,
+   dibujada en SVG. El color se hereda vía currentColor. */
+.section {
+  border-bottom: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='3' viewBox='0 0 1200 3' preserveAspectRatio='none'%3E%3Cpath d='M0 1.6 C 150 .5, 300 2.4, 450 1.3 S 750 .4, 900 1.8 S 1120 1.1, 1200 1.5' fill='none' stroke='%23cfc8b8' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 3px;
+}
+html[data-theme="dark"] .section {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='3' viewBox='0 0 1200 3' preserveAspectRatio='none'%3E%3Cpath d='M0 1.6 C 150 .5, 300 2.4, 450 1.3 S 750 .4, 900 1.8 S 1120 1.1, 1200 1.5' fill='none' stroke='%2323395a' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.section:last-of-type { background-image: none; }
+
+/* ---------- un brote de hierba en el pie ---------- */
+.sheet-foot { position: relative; }
+.sheet-foot::before {
+  content: ""; position: absolute; left: 50%; top: -1.35rem;
+  translate: -50% 0;
+  width: 46px; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='22' viewBox='0 0 46 22'%3E%3Cg fill='none' stroke='%237d9471' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M23 22 C 22 14, 20 9, 15 5'/%3E%3Cpath d='M23 22 C 24 13, 27 8, 32 4'/%3E%3Cpath d='M23 22 C 23 15, 23 10, 23 7'/%3E%3Cpath d='M23 22 C 21 17, 16 14, 9 13'/%3E%3Cpath d='M23 22 C 25 17, 30 14, 37 13'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .55;
+}
+
+/* ---------- acentos suaves ---------- */
+/* El número de subsección toma el verde de ladera: es el único
+   punto donde la paleta Ghibli entra en la tipografía. */
+.subhead::before { color: var(--sage); }
+.figura figcaption::before { color: var(--sage); }
+
+/* ---------- respeto por las preferencias ---------- */
+@media (max-width: 1100px) {
+  /* La hoja ya ocupa el ancho: los duendes se cruzarían con el texto. */
+  .susuwatari { display: none; }
+  .nube { opacity: .06; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Las posiciones base ya son visibles: basta con detener la deriva. */
+  .nube, .susuwatari { animation: none; }
+}
+
+@media print {
+  .escenografia { display: none !important; }
+  .sheet::before, .sheet-foot::before { display: none !important; }
+  body { background: #fff !important; }
+  .section { background-image: none; border-bottom: 1px solid #ccc; }
+}
