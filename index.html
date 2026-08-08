@@ -6,25 +6,31 @@
 <title>Natalia Edith Mejía Bautista</title>
 <meta name="description" content="Natalia Edith Mejía Bautista — Matemática (UNAM). Simulación numérica, sistemas distribuidos y lógica epistémica.">
 <meta name="author" content="Natalia Edith Mejía Bautista">
-<!-- ⚠ URL del sitio: cámbiala si el repositorio NO se llama `Meijix.github.io`.
-     Con el nombre actual (`P-gina-Personal`) el sitio queda en
-     https://meijix.github.io/P-gina-Personal/ — hay que ajustar las cuatro
-     líneas de abajo y el @id del JSON-LD. -->
-<link rel="canonical" href="https://meijix.github.io/">
-<meta property="og:url" content="https://meijix.github.io/">
+<!-- ⚠ URL del sitio. Estas seis líneas (más el @id y el url del JSON-LD de
+     abajo) deben apuntar a la dirección real, o la vista previa al compartir
+     el enlace da 404 y Google indexa una dirección que no existe.
+
+     Repositorio actual: Meijix/P-gina-Personal
+       →  https://meijix.github.io/P-gina-Personal/
+
+     Si algún día renombras el repositorio a `Meijix.github.io`, la dirección
+     pasa a ser https://meijix.github.io/ a secas: quita el `/P-gina-Personal`
+     de todas ellas. Es lo recomendable — la URL queda limpia y de paso
+     desaparece ese `P-gina-Personal` con la ñ estropeada. -->
+<link rel="canonical" href="https://meijix.github.io/P-gina-Personal/">
+<meta property="og:url" content="https://meijix.github.io/P-gina-Personal/">
 <meta property="og:title" content="Natalia Edith Mejía Bautista">
 <meta property="og:description" content="Matemática. Simulación numérica, sistemas distribuidos y lógica epistémica.">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="es_MX">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://meijix.github.io/assets/og-card.png">
+<meta property="og:image" content="https://meijix.github.io/P-gina-Personal/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Natalia Edith Mejía Bautista — Matemática, UNAM">
+<meta property="og:image:alt" content="Natalia Edith Mejía Bautista — Matemática, UNAM. Ilustración: un cuaderno sobre una ladera, con un espíritu del bosque bajo una hoja.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B1F3A" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cmu-serif-500-roman.woff2" crossorigin>
+<meta name="theme-color" content="#0C1524" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#9CC6E0" media="(prefers-color-scheme: light)">
 <link rel="stylesheet" href="styles.css">
 <script>
 /* Inicialización temprana: evita el parpadeo de tema e idioma antes del primer pintado. */
@@ -40,9 +46,31 @@
   }
   root.setAttribute('data-theme', theme);
   root.classList.add('js-reveal');
+
+  /* Red de seguridad. `js-reveal` deja los bloques en opacity:0 a la espera
+     de que main.js los vaya destapando al desplazar. Si main.js no llega
+     —404, error de sintaxis, un bloqueador— nadie quita la clase y media
+     página se queda en blanco. Así que a los 4 segundos, si main.js no ha
+     dicho que está listo, se desactivan las animaciones de entrada y el
+     árbol de la Trayectoria aparece ya crecido. */
+  window.setTimeout(function () {
+    if (root.getAttribute('data-js') !== 'listo') {
+      root.classList.remove('js-reveal');
+      root.classList.add('sin-js');
+    }
+  }, 4000);
 })();
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230B1F3A'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='54' fill='%23C6A15B' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<noscript><style>
+  /* Sin JavaScript nada añade `js-reveal`, así que el texto se ve solo.
+     Lo único que hay que rescatar es el árbol, que crece con el scroll. */
+  .arbol-fig { --crecer: 1; }
+</style></noscript>
+<!-- Un paraguas: el logotipo más pequeño posible que siga contando la escena. -->
+<!-- iOS no acepta data: en apple-touch-icon, así que ése sí es un archivo.
+     Se regenera con el SVG documentado en assets/README.txt. -->
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FBF7EC'/%3E%3Cpath d='M50 48 V 80 c 0 12, -16 12, -16 0' fill='none' stroke='%232F4A38' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M8 56 C 8 27, 27 8, 50 8 C 73 8, 92 27, 92 56 C 78 41, 68 61, 55 50 C 52 57, 48 57, 45 50 C 32 61, 22 41, 8 56 z' fill='%23A9713F'/%3E%3C/svg%3E">
 
 <!-- Datos estructurados: enlazan el ORCID, el GitHub y el LinkedIn a una misma
      persona, para que Google y los buscadores académicos no te dupliquen. -->
@@ -50,15 +78,21 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://meijix.github.io/#natalia",
+  "@id": "https://meijix.github.io/P-gina-Personal/#natalia",
   "name": "Natalia Edith Mejía Bautista",
   "givenName": "Natalia Edith",
   "familyName": "Mejía Bautista",
   "jobTitle": "Matemática",
-  "email": "mailto:nmejia30@ciencias.unam.mx",
+  "email": ["mailto:nmejia30@ciencias.unam.mx", "mailto:natalia.mejbau@gmail.com"],
   "identifier": "https://orcid.org/0009-0004-6119-9938",
-  "url": "https://meijix.github.io/",
-  "image": "https://meijix.github.io/assets/og-card.png",
+  "award": [
+    "Mención Honorífica, Premio Mixbaal 2026 (SMCCA)",
+    "Premio a la Mejor Tesis de Licenciatura 2025, Instituto de Ciencias Nucleares, UNAM",
+    "Mención Honorífica, examen profesional, Facultad de Ciencias, UNAM, 2025",
+    "Premio a la Excelencia Académica «Justa Hernández Farfán», Alcaldía Tlalpan, 2024"
+  ],
+  "url": "https://meijix.github.io/P-gina-Personal/",
+  "image": "https://meijix.github.io/P-gina-Personal/assets/og-card.png",
   "address": { "@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX" },
   "affiliation": {
     "@type": "CollegeOrUniversity",
@@ -94,11 +128,12 @@
 <body>
 
 <!-- ══════════════════════════════════════════════════════════════
-     Escenografía — el escritorio azul se vuelve cielo.
+     Escenografía — el aire alrededor del cuaderno.
      Capa puramente ornamental: aria-hidden, sin eventos de puntero,
-     detrás de la hoja. Se apaga al imprimir y con prefers-reduced-motion
-     deja de moverse. Si algún día estorba, basta con borrar este bloque
-     y la sección "Ghibli" del final de styles.css.
+     detrás de la hoja. Se apaga al imprimir, desaparece por debajo de
+     1180 px (donde el cuaderno ya ocupa todo el ancho) y deja de
+     moverse con prefers-reduced-motion. Si algún día estorba, basta
+     con borrar este bloque y la sección 11 de styles.css.
      ══════════════════════════════════════════════════════════════ -->
 <div class="escenografia" aria-hidden="true">
   <svg class="nube nube-1" viewBox="0 0 170 70" preserveAspectRatio="xMidYMid meet">
@@ -125,14 +160,38 @@
     </g>
   </svg>
 
-  <!-- Duendes del hollín. Sólo aparecen en pantallas anchas, en los
-       márgenes exteriores: nunca se cruzan con el texto. -->
-  <span class="susuwatari s1"></span>
-  <span class="susuwatari s2"></span>
-  <span class="susuwatari s3"></span>
-  <span class="susuwatari s4"></span>
-  <span class="susuwatari s5"></span>
+  <!-- Hojas que caen por los márgenes exteriores. -->
+  <span class="hoja-cae h1"></span>
+  <span class="hoja-cae h2"></span>
+  <span class="hoja-cae h3"></span>
+  <span class="hoja-cae h4"></span>
+
+  <!-- Duendes del hollín. El aro de puntos alrededor de la bola es lo
+       que los hace pelusa y no motas de polvo. -->
+  <svg class="susuwatari s1" viewBox="0 0 24 24"><use href="#duende"/></svg>
+  <svg class="susuwatari s2" viewBox="0 0 24 24"><use href="#duende"/></svg>
+  <svg class="susuwatari s3" viewBox="0 0 24 24"><use href="#duende"/></svg>
+  <svg class="susuwatari s4" viewBox="0 0 24 24"><use href="#duende"/></svg>
+  <svg class="susuwatari s5" viewBox="0 0 24 24"><use href="#duende"/></svg>
 </div>
+
+<!-- Definición única del duende del hollín, reutilizada con <use>.
+     Los colores van como atributos y no como clases: el contenido que
+     clona <use> vive en un shadow tree, y los selectores de la hoja de
+     estilos no entran ahí. Lo que sí entra es la herencia, así que todo
+     cuelga de `currentColor` y basta con dar `color` a cada .susuwatari. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <g id="duende">
+      <circle cx="12" cy="12" r="7.4" fill="currentColor"/>
+      <circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 4.1"/>
+      <circle cx="9.2"  cy="11" r="2.3" fill="#fdfcf7"/>
+      <circle cx="14.8" cy="11" r="2.3" fill="#fdfcf7"/>
+      <circle cx="9.2"  cy="11" r=".95" fill="currentColor"/>
+      <circle cx="14.8" cy="11" r=".95" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
 
 <a class="skip-link" href="#main" data-lang-block="es">Saltar al contenido</a>
 <a class="skip-link" href="#main" data-lang-block="en">Skip to content</a>
@@ -140,17 +199,24 @@
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
     <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">NM</span>
+      <!-- El mango va antes que la cúpula para que ésta le tape el arranque. -->
+      <svg class="brand-mark" viewBox="0 0 22 26" aria-hidden="true" focusable="false">
+        <path class="varilla" d="M11 11 V 21 c 0 3.2, -4.2 3.2, -4.2 0"/>
+        <path class="cupula" d="M1.2 13.4 C 1.2 6.2, 5.6 1, 11 1 C 16.4 1, 20.8 6.2, 20.8 13.4 C 17.6 9.8, 15 14.4, 12 11.6 C 11.4 13.2, 10.6 13.2, 10 11.6 C 7 14.4, 4.4 9.8, 1.2 13.4 z"/>
+      </svg>
       <span class="brand-name">Natalia&nbsp;E. Mejía&nbsp;Bautista</span>
     </a>
 
     <nav class="site-nav" aria-label="Principal">
+      <a href="#novedades"><span data-lang-block="es">Novedades</span><span data-lang-block="en">News</span></a>
       <a href="#perfil"><span data-lang-block="es">Perfil</span><span data-lang-block="en">Profile</span></a>
       <a href="#investigacion"><span data-lang-block="es">Investigación</span><span data-lang-block="en">Research</span></a>
       <a href="#publicaciones"><span data-lang-block="es">Publicaciones</span><span data-lang-block="en">Publications</span></a>
       <a href="#software"><span data-lang-block="es">Software</span><span data-lang-block="en">Software</span></a>
       <a href="#docencia"><span data-lang-block="es">Docencia</span><span data-lang-block="en">Teaching</span></a>
       <a href="#trayectoria"><span data-lang-block="es">Trayectoria</span><span data-lang-block="en">CV</span></a>
+      <a href="#distinciones"><span data-lang-block="es">Distinciones</span><span data-lang-block="en">Awards</span></a>
+      <a href="#divulgacion"><span data-lang-block="es">Divulgación</span><span data-lang-block="en">Outreach</span></a>
       <a href="#contacto"><span data-lang-block="es">Contacto</span><span data-lang-block="en">Contact</span></a>
     </nav>
 
@@ -170,6 +236,175 @@
 
   <!-- ══════════════ PORTADA (al modo de \maketitle) ══════════════ -->
   <section class="titlepage" id="top">
+
+    <!-- ══════════════════════════════════════════════════════════
+         La escena. Dibujo original de homenaje —no hay ningún
+         fotograma copiado—: la parada del bosque bajo la lluvia,
+         el espíritu con su hoja por sombrilla, ella con paraguas,
+         y arriba el cohete subiendo con su estela punteada. Los
+         tres elementos son los del sitio: el bosque, ella y el
+         vuelo. Todo el color sale de las variables del tema, así
+         que la escena amanece y anochece con la página.
+         ══════════════════════════════════════════════════════════ -->
+    <svg class="escena" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="cielo-1"/>
+          <stop offset="1" class="cielo-2"/>
+        </linearGradient>
+        <radialGradient id="gHalo">
+          <stop offset="35%" class="halo-1"/>
+          <stop offset="100%" class="halo-2"/>
+        </radialGradient>
+        <clipPath id="cEscena"><rect width="1200" height="420"/></clipPath>
+      </defs>
+
+      <g clip-path="url(#cEscena)">
+        <rect width="1200" height="420" fill="url(#gCielo)"/>
+
+        <!-- sol o luna, según la hora del tema -->
+        <circle class="halo"  cx="1006" cy="88" r="104"/>
+        <circle class="astro" cx="1006" cy="88" r="36"/>
+
+        <!-- nubes -->
+        <g class="nube-e">
+          <ellipse cx="180" cy="70" rx="54" ry="24"/><ellipse cx="228" cy="58" rx="42" ry="30"/>
+          <ellipse cx="276" cy="72" rx="44" ry="22"/><rect x="130" y="70" width="192" height="22" rx="11"/>
+        </g>
+        <g class="nube-e" opacity=".6">
+          <ellipse cx="640" cy="118" rx="40" ry="17"/><ellipse cx="676" cy="108" rx="30" ry="22"/>
+          <rect x="604" y="118" width="112" height="16" rx="8"/>
+        </g>
+
+        <!-- el cohete: sube, se desvanece y vuelve a empezar -->
+        <g class="vuelo">
+          <path class="estela" d="M742 300 C 748 244, 762 190, 786 140"/>
+          <g transform="translate(786,132) rotate(24)">
+            <path class="cohete" d="M0 -16 C 6 -8, 7 4, 5 12 H -5 C -7 4, -6 -8, 0 -16 z"/>
+            <path class="cohete" d="M-5 4 L -11 14 L -5 12 z"/>
+            <path class="cohete" d="M5 4 L 11 14 L 5 12 z"/>
+            <path class="llama" d="M0 22 C -3 17, -3.4 14, 0 12 C 3.4 14, 3 17, 0 22 z"/>
+          </g>
+        </g>
+
+        <!-- tres planos de colina, del más lejano al más cercano -->
+        <path class="colina-a" d="M0 258 C 120 224, 232 246, 344 232 C 470 216, 560 244, 690 230 C 820 216, 930 240, 1040 226 C 1110 217, 1160 228, 1200 222 V 420 H 0 z"/>
+        <path class="colina-b" d="M0 300 C 130 274, 250 296, 380 282 C 520 266, 640 292, 780 280 C 920 268, 1060 292, 1200 276 V 420 H 0 z"/>
+
+        <!-- arboleda de la colina media -->
+        <g class="arbol">
+          <path d="M96 286 l 15 -44 l 15 44 z"/><path d="M126 288 l 12 -34 l 12 34 z"/>
+          <path d="M940 282 l 14 -40 l 14 40 z"/><path d="M968 286 l 11 -32 l 11 32 z"/>
+          <path d="M1096 278 l 13 -38 l 13 38 z"/>
+        </g>
+
+        <!-- el alcanfor grande de la derecha -->
+        <g>
+          <path class="tronco" d="M1010 400 C 1006 352, 1002 322, 1000 296 h 22 c -2 26, -6 56, -10 104 z"/>
+          <ellipse class="copa" cx="1006" cy="272" rx="86" ry="46"/>
+          <ellipse class="copa" cx="952"  cy="286" rx="46" ry="28"/>
+          <ellipse class="copa" cx="1060" cy="288" rx="44" ry="26"/>
+          <ellipse class="copa" cx="1008" cy="240" rx="52" ry="32"/>
+        </g>
+
+        <!-- pradera del primer plano -->
+        <path class="colina-c" d="M0 340 C 160 322, 320 344, 480 336 C 660 327, 840 348, 1020 338 C 1110 333, 1160 342, 1200 338 V 420 H 0 z"/>
+
+        <!-- la parada: poste y cartel -->
+        <g>
+          <rect class="poste" x="246" y="212" width="7" height="132" rx="3.5"/>
+          <rect class="cartel" x="196" y="186" width="108" height="34" rx="6"/>
+          <text class="cartel-txt" x="250" y="210" text-anchor="middle" data-lang-block="es">Ciencias</text>
+          <text class="cartel-txt" x="250" y="210" text-anchor="middle" data-lang-block="en">Sciences</text>
+        </g>
+
+        <!-- ══ el espíritu del bosque ══ -->
+        <g class="respira" transform="translate(392,344)">
+          <!-- orejas -->
+          <path class="cuerpo" d="M-52 -168 l 10 -34 l 22 26 z"/>
+          <path class="cuerpo" d="M52 -168 l -10 -34 l -22 26 z"/>
+          <!-- cuerpo -->
+          <path class="cuerpo" d="M0 -186 C 52 -186, 84 -142, 84 -88 C 84 -30, 48 0, 0 0 C -48 0, -84 -30, -84 -88 C -84 -142, -52 -186, 0 -186 z"/>
+          <!-- vientre -->
+          <path class="vientre" d="M0 -152 C 38 -152, 62 -118, 62 -78 C 62 -30, 34 -6, 0 -6 C -34 -6, -62 -30, -62 -78 C -62 -118, -38 -152, 0 -152 z"/>
+          <!-- las marcas del pecho -->
+          <g class="marca">
+            <path d="M-26 -104 l 9 -11 l 9 11"/><path d="M6 -104 l 9 -11 l 9 11"/>
+            <path d="M-18 -76 l 9 -11 l 9 11"/><path d="M14 -76 l 9 -11 l 9 11"/>
+            <path d="M-26 -48 l 9 -11 l 9 11"/><path d="M6 -48 l 9 -11 l 9 11"/>
+          </g>
+          <!-- cara -->
+          <circle class="ojo" cx="-24" cy="-146" r="11"/>
+          <circle class="ojo" cx="24"  cy="-146" r="11"/>
+          <circle class="pupila" cx="-24" cy="-146" r="5"/>
+          <circle class="pupila" cx="24"  cy="-146" r="5"/>
+          <rect class="parpado"   x="-35" y="-157" width="22" height="22" rx="4"/>
+          <rect class="parpado parpado-2" x="13" y="-157" width="22" height="22" rx="4"/>
+          <path class="nariz" d="M0 -132 c 7 0, 10 4, 10 8 c 0 5, -5 8, -10 8 c -5 0, -10 -3, -10 -8 c 0 -4, 3 -8, 10 -8 z"/>
+          <g class="bigote">
+            <path d="M-16 -122 L -58 -134"/><path d="M-16 -116 L -60 -118"/>
+            <path d="M16 -122 L 58 -134"/><path d="M16 -116 L 60 -118"/>
+          </g>
+          <!-- patas -->
+          <ellipse class="cuerpo" cx="-34" cy="-2" rx="20" ry="9"/>
+          <ellipse class="cuerpo" cx="34"  cy="-2" rx="20" ry="9"/>
+          <!-- la hoja que le hace de sombrilla: una sola, con sus nervios -->
+          <g transform="translate(2,-224) rotate(-5)">
+            <path class="peciolo" d="M0 8 L -4 30"/>
+            <path class="hoja-sombrilla" d="M-84 8 C -78 -30, -42 -50, 0 -50 C 42 -50, 78 -30, 84 8 C 44 18, -44 18, -84 8 z"/>
+            <g class="nervio">
+              <path d="M0 12 L 0 -48"/>
+              <path d="M0 12 C -22 0, -44 -8, -66 -12"/>
+              <path d="M0 12 C 22 0, 44 -8, 66 -12"/>
+              <path d="M0 12 C -16 -10, -30 -26, -44 -36"/>
+              <path d="M0 12 C 16 -10, 30 -26, 44 -36"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ══ ella, con paraguas ══ -->
+        <g transform="translate(536,344)">
+          <path class="mango" d="M0 -66 L 0 -12 C 0 -6, -7 -6, -7 -12"/>
+          <path class="paraguas" d="M-46 -66 C -46 -96, -22 -114, 0 -114 C 22 -114, 46 -96, 46 -66 C 34 -74, 24 -60, 12 -70 C 4 -62, -4 -62, -12 -70 C -24 -60, -34 -74, -46 -66 z"/>
+          <g class="persona">
+            <circle cx="0" cy="-47" r="11"/>
+            <path d="M-9 -38 C -12 -24, -15 -10, -15 0 h 30 c 0 -10, -3 -24, -6 -38 z"/>
+          </g>
+        </g>
+
+        <!-- lluvia: dos capas a distinta velocidad -->
+        <g class="gota">
+          <g class="lluvia-g">
+            <path d="M120 190 l -5 20"/><path d="M300 150 l -5 20"/><path d="M470 200 l -5 20"/>
+            <path d="M640 170 l -5 20"/><path d="M820 210 l -5 20"/><path d="M900 160 l -5 20"/>
+            <path d="M210 250 l -5 20"/><path d="M560 262 l -5 20"/><path d="M720 240 l -5 20"/>
+          </g>
+          <g class="lluvia-g lluvia-g-2" opacity=".7">
+            <path d="M60 220 l -4 14"/><path d="M380 210 l -4 14"/><path d="M520 168 l -4 14"/>
+            <path d="M700 300 l -4 14"/><path d="M860 268 l -4 14"/><path d="M1120 214 l -4 14"/>
+            <path d="M980 178 l -4 14"/><path d="M240 300 l -4 14"/>
+          </g>
+        </g>
+
+        <!-- hierba y duendes al pie -->
+        <g class="hierba">
+          <path d="M60 372 C 58 360, 52 354, 44 350"/><path d="M74 372 C 76 360, 82 354, 90 350"/>
+          <path d="M660 366 C 658 354, 652 348, 644 344"/><path d="M676 366 C 678 354, 684 348, 692 344"/>
+          <path d="M1132 376 C 1130 364, 1124 358, 1116 354"/><path d="M1148 376 C 1150 364, 1156 358, 1164 354"/>
+        </g>
+        <g>
+          <circle class="duende" cx="700" cy="368" r="9"/>
+          <circle class="duende-ojo" cx="697" cy="366" r="2.4"/><circle class="duende-ojo" cx="704" cy="366" r="2.4"/>
+          <circle class="duende" cx="742" cy="376" r="7"/>
+          <circle class="duende-ojo" cx="739.6" cy="374.4" r="2"/><circle class="duende-ojo" cx="744.8" cy="374.4" r="2"/>
+        </g>
+
+        <!-- El borde de abajo no es un corte: la pradera se deshace en el
+             papel del cuaderno con la misma línea suelta de las colinas. -->
+        <path class="orilla" d="M0 394 C 170 374, 340 404, 520 394 C 700 384, 880 406, 1060 396 C 1130 392, 1170 398, 1200 394 V 420 H 0 z"/>
+      </g>
+    </svg>
+
     <h1 class="paper-title">Natalia Edith Mejía Bautista</h1>
 
     <p class="paper-affil" data-lang-block="es">Posgrado en Ciencia e Ingeniería de la Computación · Facultad de Ciencias<br><em>Universidad Nacional Autónoma de México</em></p>
@@ -206,6 +441,52 @@
       <li><a href="https://github.com/Meijix" rel="me noopener" target="_blank">GitHub</a></li>
       <li><a href="https://linkedin.com/in/nataliamejia3008" rel="me noopener" target="_blank">LinkedIn</a></li>
     </ul>
+  </section>
+
+  <!-- ══════════════ NOVEDADES ══════════════
+       Un sitio académico sin fechas recientes parece abandonado aunque no
+       lo esté. Al añadir una entrada nueva, ponla ARRIBA y borra la más
+       vieja si ya pasan de cinco: una lista larga deja de ser novedad. -->
+  <section class="section" id="novedades">
+    <div class="wrap">
+      <h2 class="section-title">
+        <span data-lang-block="es">Novedades</span><span data-lang-block="en">News</span>
+      </h2>
+
+      <ol class="novedades">
+        <li>
+          <span class="nv-fecha" data-lang-block="es">Agosto 2026</span>
+          <span class="nv-fecha" data-lang-block="en">August 2026</span>
+          <div>
+            <p data-lang-block="es">Arranca el <a href="#software">visualizador de protocolos de creencia</a>, proyecto conjunto con el Dr. Philip Sink (Carnegie Mellon University) y herramienta complementaria de la tesis de maestría.</p>
+            <p data-lang-block="en">Started work on the <a href="#software">belief-protocol visualization tool</a>, a joint project with Dr. Philip Sink (Carnegie Mellon University) and a companion to the M.Sc. thesis.</p>
+          </div>
+        </li>
+        <li>
+          <span class="nv-fecha" data-lang-block="es">Julio 2026</span>
+          <span class="nv-fecha" data-lang-block="en">July 2026</span>
+          <div>
+            <p data-lang-block="es"><strong>Mención Honorífica del Premio Mixbaal 2026</strong> a la mejor tesis de licenciatura en matemáticas aplicadas, otorgada por la SMCCA, y presentación por invitación de la tesis en la <a href="#publicaciones">XXXIV ENOAN</a>, Universidad Autónoma de Querétaro.</p>
+            <p data-lang-block="en"><strong>Honorable Mention, Premio Mixbaal 2026</strong> for the best undergraduate thesis in applied mathematics, awarded by the SMCCA, together with an invited presentation of the thesis at <a href="#publicaciones">XXXIV ENOAN</a>, Universidad Autónoma de Querétaro.</p>
+          </div>
+        </li>
+        <li>
+          <span class="nv-fecha" data-lang-block="es">Junio 2026</span>
+          <span class="nv-fecha" data-lang-block="en">June 2026</span>
+          <div>
+            <p data-lang-block="es">Estancia en París como investigación preparatoria de la tesis: <a href="#trayectoria">CELT 2026</a> —lógica epistémica y perspectivas topológicas del cómputo distribuido— en la École Polytechnique y el IRIF, y el 4.º Taller de París sobre Teoría de Juegos y Lenguaje, por el cincuentenario del teorema de acuerdo de Aumann.</p>
+            <p data-lang-block="en">A stay in Paris as preparatory research for the thesis: <a href="#trayectoria">CELT 2026</a> — epistemic logic and topological perspectives on distributed computing — at École Polytechnique and IRIF, and the 4th Paris Workshop on Game Theory and Language, marking fifty years of Aumann's agreement theorem.</p>
+          </div>
+        </li>
+        <li>
+          <span class="nv-fecha">2026</span>
+          <div>
+            <p data-lang-block="es">Publicado en <em>Revista Científica</em> el <a href="#publicaciones">artículo sobre tamaños de fragmento y solapamiento</a> en la optimización de bases de datos vectoriales.</p>
+            <p data-lang-block="en"><a href="#publicaciones">The article on chunk and overlap sizes</a> in the optimization of vector databases appeared in <em>Revista Científica</em>.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <!-- ══════════════ PERFIL ══════════════ -->
@@ -452,43 +733,113 @@
           <div class="pub-body">
             <h3>Analysis of Vector Chunk and Overlap Sizes in Optimizing Vector Databases in Artificial Intelligence Agent Automation</h3>
             <p class="authors">F. Valdés-Souto, D. Richard-Ramírez, E. Domínguez-Valenzuela, M. Rodríguez-Flores &amp; <strong>N. E. Mejía-Bautista</strong></p>
-            <p class="venue"><em>Revista Científica</em>, vol.&nbsp;53, núm.&nbsp;1, art.&nbsp;e24600 · Universidad Distrital Francisco José de Caldas · e-ISSN 2344-8350 · 2026</p>
+            <p class="venue"><em>Revista Científica</em>, vol.&nbsp;53, núm.&nbsp;1, art.&nbsp;e24600 · Universidad Distrital Francisco José de Caldas · e-ISSN 2344-8350 · <span data-lang-block="es">publicado el 23 de julio de 2026</span><span data-lang-block="en">published 23 July 2026</span></p>
             <p data-lang-block="es">Estudio empírico sobre cómo el tamaño de fragmento y el solapamiento afectan la calidad de recuperación en sistemas RAG sobre documentos normativos, evaluado en corrección, similitud semántica, relevancia del contexto y relevancia de la respuesta.</p>
             <p data-lang-block="en">Empirical study of how chunk size and overlap affect retrieval quality in retrieval-augmented generation systems over regulatory documents, evaluated on correctness, semantic similarity, context relevance and answer relevance.</p>
             <p class="pub-links"><a href="https://doi.org/10.14483/23448350.24600" target="_blank" rel="noopener">doi.org/10.14483/23448350.24600&nbsp;↗</a></p>
+            <!-- Los coautores van con inicial porque es lo que aparece en la
+                 revista. Si consigues sus nombres completos, cámbialos: BibTeX
+                 los desambigua mejor y algunos gestores los exigen. -->
+            <details class="cita">
+              <summary><span data-lang-block="es">Citar · BibTeX</span><span data-lang-block="en">Cite · BibTeX</span></summary>
+              <div class="cita-caja">
+                <button class="cita-copiar" type="button" data-copiar
+                        data-es="Copiar" data-en="Copy"
+                        data-es-ok="Copiado" data-en-ok="Copied">Copiar</button>
+<pre><code>@article{ValdesSouto2026Chunk,
+  author  = {Vald{\'e}s-Souto, F. and Richard-Ram{\'i}rez, D. and
+             Dom{\'i}nguez-Valenzuela, E. and Rodr{\'i}guez-Flores, M. and
+             Mej{\'i}a-Bautista, N. E.},
+  title   = {Analysis of Vector Chunk and Overlap Sizes in Optimizing
+             Vector Databases in Artificial Intelligence Agent Automation},
+  journal = {Revista Cient{\'i}fica},
+  volume  = {53},
+  number  = {1},
+  pages   = {e24600},
+  year    = {2026},
+  issn    = {2344-8350},
+  doi     = {10.14483/23448350.24600},
+  url     = {https://doi.org/10.14483/23448350.24600}
+}</code></pre>
+              </div>
+            </details>
           </div>
         </li>
 
         <li class="pub">
           <div class="pub-body">
-            <p class="tag" data-lang-block="es">Artículo por invitación · en prensa</p>
-            <p class="tag" data-lang-block="en">Invited article · forthcoming</p>
+            <p class="tag" data-lang-block="es">Artículo por invitación · en preparación</p>
+            <p class="tag" data-lang-block="en">Invited article · in preparation</p>
             <h3 data-lang-block="es">Simulación numérica de la trayectoria de un cohete suborbital</h3>
             <h3 data-lang-block="en">Numerical Simulation of the Trajectory of a Suborbital Rocket</h3>
             <p class="authors"><strong>N. E. Mejía-Bautista</strong></p>
-            <!-- Confirma coautores con la SMCCA antes de publicar esta entrada:
-                 previsiblemente U. X. Iturrarán-Viveros y J. C. Toledo Roy. El
-                 Boletín es anual y sale en diciembre (No. 8 = 2022, No. 9 = 2023),
-                 así que el número previsible es el 12; confírmalo con la editorial. -->
-            <p class="venue"><em>Boletín de la Sociedad Mexicana de Computación Científica y sus Aplicaciones</em> · 2026</p>
-            <p data-lang-block="es">Artículo por invitación derivado de la tesis de licenciatura, publicado como parte de la Mención Honorífica del Premio Mixbaal 2026.</p>
-            <p data-lang-block="en">Invited article derived from the undergraduate thesis, published as part of the Honorable Mention of the Premio Mixbaal 2026.</p>
+            <!-- Sin línea de `venue` a propósito: el CV marca la referencia de la
+                 publicación como pendiente. En cuanto la SMCCA confirme el medio
+                 y el número, añade aquí un <p class="venue"> y cambia la etiqueta
+                 de arriba a «enviado» o «en prensa». -->
+            <p data-lang-block="es">Artículo de autoría única, por invitación, derivado de la tesis de licenciatura; se enviará a la Sociedad Mexicana de Computación Científica y sus Aplicaciones (SMCCA) como acreedora de la Mención Honorífica del Premio Mixbaal 2026.</p>
+            <p data-lang-block="en">Sole-authored invited article derived from the undergraduate thesis, to be submitted to the Sociedad Mexicana de Computación Científica y sus Aplicaciones (SMCCA) as recipient of the Honorable Mention of the Premio Mixbaal 2026.</p>
           </div>
         </li>
       </ol>
 
-      <h3 class="subhead" data-lang-block="es">Charlas y presentaciones</h3>
-      <h3 class="subhead" data-lang-block="en">Invited talks and presentations</h3>
+      <h3 class="subhead" data-lang-block="es">Charlas en congresos</h3>
+      <h3 class="subhead" data-lang-block="en">Conference talks</h3>
 
       <ol class="talks">
         <li>
           <div class="yr">2026</div>
           <div>
+            <p class="tag" data-lang-block="es">Charla por invitación</p>
+            <p class="tag" data-lang-block="en">Invited talk</p>
             <h3 data-lang-block="es">XXXIV Escuela Nacional de Optimización y Análisis Numérico (ENOAN 2026)</h3>
             <h3 data-lang-block="en">XXXIV National School of Optimization and Numerical Analysis (ENOAN 2026)</h3>
             <p class="venue"><span data-lang-block="es">Facultad de Ingeniería, Universidad Autónoma de Querétaro · 29–31 de julio de 2026</span><span data-lang-block="en">School of Engineering, Universidad Autónoma de Querétaro · 29–31 July 2026</span></p>
-            <p data-lang-block="es">Presentación por invitación de la tesis <em>Simulación numérica de la trayectoria de un cohete suborbital</em>, como acreedora de la Mención Honorífica del Premio Mixbaal 2026.</p>
-            <p data-lang-block="en">Invited presentation of the undergraduate thesis <em>Numerical Simulation of the Trajectory of a Suborbital Rocket</em>, delivered as recipient of the Honorable Mention of the Premio Mixbaal 2026.</p>
+            <p data-lang-block="es">Presentación de la tesis <em>Simulación numérica de la trayectoria de un cohete suborbital</em>, como acreedora de la Mención Honorífica del Premio Mixbaal 2026.</p>
+            <p data-lang-block="en">Presentation of the undergraduate thesis <em>Numerical Simulation of the Trajectory of a Suborbital Rocket</em>, delivered as recipient of the Honorable Mention of the Premio Mixbaal 2026.</p>
+            <p class="pub-links"><a href="https://enoan2026.smcca.org.mx" target="_blank" rel="noopener">enoan2026.smcca.org.mx&nbsp;↗</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2025</div>
+          <div>
+            <p class="tag" data-lang-block="es">Charla contribuida</p>
+            <p class="tag" data-lang-block="en">Contributed talk</p>
+            <h3 data-lang-block="es">XXXIII Escuela Nacional de Optimización y Análisis Numérico (ENOAN) y Escuela de Modelación Matemática y Numérica (EMMN) 2025</h3>
+            <h3 data-lang-block="en">XXXIII National School of Optimization and Numerical Analysis (ENOAN) and School of Mathematical and Numerical Modelling (EMMN) 2025</h3>
+            <p class="venue"><span data-lang-block="es">Centro de Investigación en Matemáticas (CIMAT), Guanajuato · 23–27 de junio de 2025</span><span data-lang-block="en">Centro de Investigación en Matemáticas (CIMAT), Guanajuato, Mexico · 23–27 June 2025</span></p>
+            <p data-lang-block="es"><em>Simulación numérica de la trayectoria de un cohete suborbital</em>. Constancia expedida por el CIMAT y la SMCCA.</p>
+            <p data-lang-block="en"><em>Simulación numérica de la trayectoria de un cohete suborbital</em>. Certificate issued by CIMAT and the SMCCA.</p>
+            <p class="pub-links"><a href="https://enoan-emmn-2025.eventos.cimat.mx" target="_blank" rel="noopener">enoan-emmn-2025.eventos.cimat.mx&nbsp;↗</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2025</div>
+          <div>
+            <p class="tag" data-lang-block="es">Charla contribuida</p>
+            <p class="tag" data-lang-block="en">Contributed talk</p>
+            <h3 data-lang-block="es">11.º Congreso Metropolitano de Modelación y Simulación Numérica</h3>
+            <h3 data-lang-block="en">11th Metropolitan Congress on Numerical Modelling and Simulation</h3>
+            <p class="venue"><span data-lang-block="es">Auditorio Raúl J. Marsal, Facultad de Ingeniería, UNAM, Ciudad de México · 7–9 de mayo de 2025</span><span data-lang-block="en">Auditorio Raúl J. Marsal, Facultad de Ingeniería, UNAM, Mexico City · 7–9 May 2025</span></p>
+            <p data-lang-block="es"><em>Trayectorias al límite: modelado y simulación en cohetería</em>, 8 de mayo de 2025. Organizado por las Facultades de Ingeniería y de Ciencias (UNAM) y la Facultad de Física y Matemáticas (BUAP); comité organizador: Dra. U. Iturrarán-Viveros, Dr. J. Tago Pacheco y Dra. P. Domínguez Soto.</p>
+            <p data-lang-block="en"><em>Trayectorias al límite: modelado y simulación en cohetería</em> (Trajectories at the Limit: Modelling and Simulation in Rocketry), 8 May 2025. Organized by the Faculties of Engineering and of Sciences (UNAM) and the Faculty of Physics and Mathematics (BUAP); organizing committee: Dr. U. Iturrarán-Viveros, Dr. J. Tago Pacheco and Dr. P. Domínguez Soto.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="subhead" data-lang-block="es">Carteles</h3>
+      <h3 class="subhead" data-lang-block="en">Posters</h3>
+
+      <ol class="talks">
+        <li>
+          <div class="yr">2022</div>
+          <div>
+            <h3>Ultrasound Localization for Cooperative TurtleBot Control</h3>
+            <p class="authors"><strong>N. E. Mejía-Bautista</strong> &amp; A. Hirales Ahuatzin</p>
+            <p class="venue"><span data-lang-block="es">Simposio de clausura del Programa ENLACE · Jacobs School of Engineering, University of California San Diego · julio de 2022</span><span data-lang-block="en">ENLACE Summer Research Program closing symposium · Jacobs School of Engineering, University of California San Diego · July 2022</span></p>
+            <p data-lang-block="es">Estimación bayesiana de estado —filtro de partículas con remuestreo estratificado, comparado con filtros de Kalman y de Kalman extendido— combinada con seguimiento de trayectoria por control PID para el control cooperativo de robots de tracción diferencial. Multi-Agent Robotics Laboratory (MURO Lab), UCSD.</p>
+            <p data-lang-block="en">Bayesian state estimation — particle filtering with stratified resampling, benchmarked against Kalman and Extended Kalman filters — combined with PID trajectory tracking for the cooperative control of differential-drive robots. Multi-Agent Robotics Laboratory (MURO Lab), UCSD.</p>
+            <p class="pub-links"><a href="https://muro.ucsd.edu" target="_blank" rel="noopener">muro.ucsd.edu&nbsp;↗</a></p>
           </div>
         </li>
       </ol>
@@ -536,8 +887,8 @@
           <ul class="feats">
             <li>
               <strong data-lang-block="es">Dinámica.</strong><strong data-lang-block="en">Dynamics.</strong>
-              <span data-lang-block="es">Modelo de cuerpo rígido con tres grados de libertad traslacionales y rotación en cabeceo, integrando empuje interpolado de curvas experimentales de motor, arrastre y fuerza normal aerodinámicos, gravedad, campos de viento tridimensionales con ráfagas estocásticas y dinámica del riel de lanzamiento.</span>
-              <span data-lang-block="en">Rigid-body model with three translational degrees of freedom and pitch rotation, integrating thrust interpolated from experimental motor curves, aerodynamic drag and normal force, gravity, three-dimensional wind fields with stochastic gust profiles, and launch-rail dynamics.</span>
+              <span data-lang-block="es">Modelo de cuerpo rígido con tres grados de libertad traslacionales y rotación en cabeceo, integrando empuje interpolado de curvas experimentales de motor, arrastre y fuerza normal aerodinámicos, gravedad, campos de viento tridimensionales con ráfagas estocásticas y dinámica del riel de lanzamiento durante la fase inicial del vuelo.</span>
+              <span data-lang-block="en">Rigid-body model with three translational degrees of freedom and pitch rotation, integrating thrust interpolated from experimental motor curves, aerodynamic drag and normal force, gravity, three-dimensional wind fields with stochastic gust profiles, and launch-rail dynamics during the initial phase of flight.</span>
             </li>
             <li>
               <strong data-lang-block="es">Atmósfera y vehículo.</strong><strong data-lang-block="en">Atmosphere and vehicle model.</strong>
@@ -566,6 +917,27 @@
                crea un release en GitHub) y añade aquí el DOI. Un artefacto con DOI
                se cita; un repo de GitHub, no. -->
           <p class="project-links"><a href="https://github.com/Meijix/RocketTrajectorySimulator-PropulsionUnam" target="_blank" rel="noopener">Repositorio / Repository&nbsp;↗</a></p>
+          <!-- En cuanto lo archives en Zenodo, descomenta el `doi` y borra este
+               comentario: con DOI el simulador pasa de «un repo» a un artefacto
+               citable, que es lo que hace que aparezca en la bibliografía de
+               otros en vez de en un pie de página. -->
+          <details class="cita">
+            <summary><span data-lang-block="es">Citar el software · BibTeX</span><span data-lang-block="en">Cite the software · BibTeX</span></summary>
+            <div class="cita-caja">
+              <button class="cita-copiar" type="button" data-copiar
+                      data-es="Copiar" data-en="Copy"
+                      data-es-ok="Copiado" data-en-ok="Copied">Copiar</button>
+<pre><code>@software{MejiaBautista2025RocketSim,
+  author  = {Mej{\'i}a Bautista, Natalia Edith},
+  title   = {{Rocket-Sim UNAM}: simulador de trayectorias de tres
+             grados de libertad para cohetes suborbitales},
+  year    = {2025},
+  license = {MIT},
+  url     = {https://github.com/Meijix/RocketTrajectorySimulator-PropulsionUnam}
+  % doi   = {10.5281/zenodo.XXXXXXX}   &lt;- al archivarlo en Zenodo
+}</code></pre>
+            </div>
+          </details>
         </article>
 
         <article class="project">
@@ -595,6 +967,8 @@
             <span data-lang-block="en"><strong>Coding Theory:</strong> 11 chapters on error-correcting codes with 25 interactive simulators, including Hamming encoders, Reed–Solomon decoders, Shannon capacity calculators and Galois field tools.</span></li>
             <li><span data-lang-block="es"><strong>Cómputo distribuido:</strong> 16 capítulos construidos sobre la teoría topológica, con 11 simuladores y 13 visualizaciones en línea que cubren problemas de consenso, el problema de los generales bizantinos y el Teorema de Computabilidad Asíncrona.</span>
             <span data-lang-block="en"><strong>Distributed Computing:</strong> 16 chapters built on topology-driven theory, with 11 simulators and 13 inline visualizations covering consensus problems, the Byzantine generals problem and the Asynchronous Computability Theorem.</span></li>
+            <li><span data-lang-block="es">Incluye seguimiento de progreso, diseño adaptativo y modo oscuro; escrito como material didáctico de nivel posgrado.</span>
+            <span data-lang-block="en">Includes progress tracking, responsive design and dark mode; authored as graduate-level teaching material.</span></li>
           </ul>
           <p class="project-links"><a href="https://github.com/Meijix/CodingTheory" target="_blank" rel="noopener">Repositorio / Repository&nbsp;↗</a></p>
         </article>
@@ -642,19 +1016,72 @@
         </figcaption>
       </figure>
 
-      <div class="teaching-grid">
-        <div class="card">
-          <p class="tag">Facultad de Ciencias, UNAM · <span data-lang-block="es">desde agosto 2023</span><span data-lang-block="en">since August 2023</span></p>
-          <h3 data-lang-block="es">Ayudante de Profesor — Departamento de Matemáticas</h3>
-          <h3 data-lang-block="en">Teaching Assistant — Department of Mathematics</h3>
-          <p data-lang-block="es"><strong>Cursos actuales (semestre 2027-1):</strong> Taller de Modelación y Lógica Difusa.</p>
-          <p data-lang-block="en"><strong>Current courses (term 2027-1):</strong> Modelling Workshop and Fuzzy Logic.</p>
-          <p data-lang-block="es"><strong>Cursos previos:</strong> Álgebra Superior, Álgebra Lineal y Cálculo, de manera continua desde el semestre 2024-1.</p>
-          <p data-lang-block="en"><strong>Previous courses:</strong> Higher Algebra, Linear Algebra and Calculus, taught continuously since the 2024-1 term.</p>
-          <p data-lang-block="es">Sesiones de problemas dos veces por semana, diseño y calificación de series de ejercicios, apoyo en exámenes y asesoría individual a estudiantes de licenciatura.</p>
-          <p data-lang-block="en">Twice-weekly problem sessions, design and grading of exercise sets, examination support, and individual mentoring of undergraduate students.</p>
-        </div>
+      <div class="statement">
+        <p class="tag">Facultad de Ciencias, UNAM · <span data-lang-block="es">desde agosto de 2023</span><span data-lang-block="en">since August 2023</span></p>
+        <h3 data-lang-block="es">Ayudante de Profesor — Departamento de Matemáticas</h3>
+        <h3 data-lang-block="en">Teaching Assistant (<em>Ayudante de Profesor</em>) — Department of Mathematics</h3>
+        <p data-lang-block="es">Cinco cursos en cuatro semestres, de álgebra de primer año a seminarios optativos de nivel avanzado, con más de 160 estudiantes en total. Sesiones de problemas dos veces por semana, diseño y calificación de series de ejercicios, apoyo en exámenes y asesoría individual.</p>
+        <p data-lang-block="en">Five courses across four academic terms, from first-year foundational algebra to advanced elective seminars, reaching more than 160 students. Twice-weekly problem sessions, design and grading of exercise sets, examination support and individual mentoring.</p>
+      </div>
 
+      <!-- Cuadro 2 — los cursos, con grupo y matrícula. La cifra de estudiantes
+           es lo que convierte «doy clases» en algo verificable. -->
+      <div class="cuadro cuadro-cursos">
+        <table>
+          <caption>
+            <span data-lang-block="es">los cinco cursos impartidos como ayudante de profesor, con el profesor titular, la clave de grupo y el número de estudiantes inscritos.</span>
+            <span data-lang-block="en">the five courses taught as teaching assistant, with the instructor of record, the group code and the number of enrolled students.</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col"><span data-lang-block="es">Semestre</span><span data-lang-block="en">Term</span></th>
+              <th scope="col"><span data-lang-block="es">Curso</span><span data-lang-block="en">Course</span></th>
+              <th scope="col"><span data-lang-block="es">Profesor titular</span><span data-lang-block="en">Instructor of record</span></th>
+              <th scope="col"><span data-lang-block="es">Grupo</span><span data-lang-block="en">Group</span></th>
+              <th scope="col" class="num-col"><span data-lang-block="es">Estudiantes</span><span data-lang-block="en">Students</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">2027-1</td>
+              <td><span data-lang-block="es"><strong>Lógica Difusa</strong> — optativa, dentro del Seminario de Ciencias de la Computación A</span><span data-lang-block="en"><strong>Fuzzy Logic</strong> — elective, within Computer Science Seminar A</span></td>
+              <td>Marco Alejandro Corrales Avalos</td>
+              <td class="num">7152</td>
+              <td class="num">9</td>
+            </tr>
+            <tr>
+              <td class="num">2027-1</td>
+              <td><span data-lang-block="es"><strong>Taller de Modelación I</strong> — obligatoria, tercer semestre</span><span data-lang-block="en"><strong>Modelling Workshop I</strong> — compulsory, third semester</span></td>
+              <td>Pascual Di Bella Nava</td>
+              <td class="num">6008</td>
+              <td class="num">42</td>
+            </tr>
+            <tr>
+              <td class="num">2025-2</td>
+              <td><span data-lang-block="es"><strong>Cálculo Diferencial e Integral IV</strong> — obligatoria, cuarto semestre</span><span data-lang-block="en"><strong>Differential and Integral Calculus IV</strong> — compulsory, fourth semester</span></td>
+              <td>Luis Manuel Reyes de la Luz</td>
+              <td class="num">4147</td>
+              <td class="num">49</td>
+            </tr>
+            <tr>
+              <td class="num">2024-2</td>
+              <td><span data-lang-block="es"><strong>Álgebra Lineal II</strong> — obligatoria, cuarto semestre</span><span data-lang-block="en"><strong>Linear Algebra II</strong> — compulsory, fourth semester</span></td>
+              <td>Luis Manuel Reyes de la Luz</td>
+              <td class="num">4122</td>
+              <td class="num">18</td>
+            </tr>
+            <tr>
+              <td class="num">2024-1</td>
+              <td><span data-lang-block="es"><strong>Álgebra Superior I</strong> — obligatoria, primer semestre</span><span data-lang-block="en"><strong>Higher Algebra I</strong> (<em>Álgebra Superior I</em>) — compulsory, first semester</span></td>
+              <td>Luis Manuel Reyes de la Luz</td>
+              <td class="num">4017</td>
+              <td class="num">43</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="teaching-grid">
         <div class="card">
           <p class="tag" data-lang-block="es">Material abierto</p>
           <p class="tag" data-lang-block="en">Open material</p>
@@ -675,6 +1102,55 @@
         <span data-lang-block="es">Trayectoria</span><span data-lang-block="en">Curriculum</span>
       </h2>
 
+      <!-- Figura 6 — el alcanfor de la trayectoria.
+           No es adorno suelto: cada rama es uno de los años que
+           aparecen más abajo, y el árbol crece conforme se lee la
+           sección. main.js escribe la variable --crecer entre 0 y 1;
+           los trazos llevan pathLength="1", así que el dasharray es 1
+           sin importar la longitud real de cada rama. -->
+      <figure class="figura arbol-fig" id="arbolFig">
+        <svg class="arbol-svg" viewBox="0 0 380 300" width="380" height="300" aria-hidden="true" focusable="false">
+          <!-- el suelo -->
+          <path class="suelo" d="M64 286 C 130 280, 250 280, 316 286"/>
+
+          <!-- tronco -->
+          <path class="rama rama-tronco" pathLength="1" d="M190 286 C 188 244, 192 202, 190 156 C 189 128, 191 104, 190 84"/>
+
+          <!-- ramas, una por año -->
+          <path class="rama rama-fina" pathLength="1" d="M190 258 C 164 254, 142 244, 120 230"/>
+          <path class="rama rama-fina" pathLength="1" d="M190 240 C 216 236, 240 226, 262 212"/>
+          <path class="rama rama-fina" pathLength="1" d="M190 216 C 164 212, 142 202, 118 188"/>
+          <path class="rama rama-fina" pathLength="1" d="M190 194 C 216 190, 240 180, 264 166"/>
+          <path class="rama rama-fina" pathLength="1" d="M190 170 C 166 166, 144 156, 122 142"/>
+          <path class="rama rama-fina" pathLength="1" d="M190 148 C 214 144, 236 134, 258 120"/>
+          <path class="rama rama-fina" pathLength="1" d="M190 126 C 168 122, 148 112, 128 98"/>
+
+          <!-- la copa: tres verdes que aparecen en cascada -->
+          <ellipse class="copa" cx="190" cy="70" rx="66" ry="34"/>
+          <ellipse class="copa copa-2" cx="142" cy="84" rx="40" ry="24"/>
+          <ellipse class="copa copa-2" cx="240" cy="82" rx="38" ry="23"/>
+          <ellipse class="copa copa-3" cx="192" cy="46" rx="46" ry="27"/>
+
+          <!-- unas bellotas, lo último en salir -->
+          <circle class="bellota-fruto" cx="154" cy="98"  r="4.2"/>
+          <circle class="bellota-fruto" cx="230" cy="96"  r="4.2"/>
+          <circle class="bellota-fruto" cx="194" cy="104" r="3.6"/>
+
+          <!-- los años, en la punta de cada rama -->
+          <text class="anio" x="112" y="226" text-anchor="end">2018</text>
+          <text class="anio" x="270" y="208" text-anchor="start">2020</text>
+          <text class="anio" x="110" y="184" text-anchor="end">2022</text>
+          <text class="anio" x="272" y="162" text-anchor="start">2023</text>
+          <text class="anio" x="114" y="138" text-anchor="end">2024</text>
+          <text class="anio" x="266" y="116" text-anchor="start">2025</text>
+          <text class="anio" x="120" y="94"  text-anchor="end">2026</text>
+        </svg>
+        <figcaption>
+          <span data-lang-block="es">la trayectoria dibujada como un alcanfor. Cada rama es uno de los años que aparecen abajo —de la primera escuela de programación en 2018 a la escuela de lógica epistémica en París en 2026— y el árbol termina de crecer cuando terminas de leer la sección. Las bellotas son lo último en salir.</span>
+          <span data-lang-block="en">the curriculum drawn as a camphor tree. Each branch is one of the years listed below — from the first programming summer school in 2018 to the epistemic logic school in Paris in 2026 — and the tree finishes growing when you finish reading the section. The acorns are the last thing to appear.</span>
+        </figcaption>
+      </figure>
+
       <h3 class="subhead" data-lang-block="es">Formación</h3>
       <h3 class="subhead" data-lang-block="en">Education</h3>
       <div class="timeline">
@@ -683,237 +1159,256 @@
           <div class="tl-body">
             <h4 data-lang-block="es">Maestría en Ciencia e Ingeniería de la Computación</h4>
             <h4 data-lang-block="en">M.Sc. in Computer Science and Engineering</h4>
-            <p class="tl-org">Universidad Nacional Autónoma de México (UNAM)</p>
-            <p data-lang-block="es">Promedio acumulado 9.12/10. Áreas de concentración: sistemas distribuidos, bases de datos, algoritmos y métodos formales.</p>
-            <p data-lang-block="en">Cumulative GPA 9.12/10. Areas of concentration: distributed systems, databases, algorithms and formal methods.</p>
+            <p class="tl-org">Universidad Nacional Autónoma de México (UNAM)<span data-lang-block="es"> · Ciudad de México</span><span data-lang-block="en"> · Mexico City</span></p>
+            <p data-lang-block="es">Posgrado en Ciencia e Ingeniería de la Computación. Promedio acumulado 9.12/10. Áreas de concentración: sistemas distribuidos, bases de datos, algoritmos y métodos formales. Tesis en curso dirigida por el Dr. David Arturo Rosenblueth Laguette, Investigador Titular B del IIMAS; conclusión prevista en junio de 2027.</p>
+            <p data-lang-block="en">Graduate Program in Computer Science and Engineering. Cumulative GPA 9.12/10. Areas of concentration: distributed systems, databases, algorithms and formal methods. Thesis in progress, advised by Dr. David Arturo Rosenblueth Laguette, Senior Researcher (<em>Investigador Titular B</em>) at IIMAS; expected completion June 2027.</p>
           </div>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2020 — 2023</div>
+          <div class="tl-date"><span data-lang-block="es">ago 2020 — dic 2023</span><span data-lang-block="en">Aug 2020 — Dec 2023</span></div>
           <div class="tl-body">
             <!-- La tesis está en TESIUNAM y es un documento público y citable.
                  Busca su ficha y enlázala desde el título: ahora mismo la tesis
                  premiada es lo único importante del sitio sin enlace propio. -->
             <h4 data-lang-block="es">Licenciatura en Matemáticas</h4>
             <h4 data-lang-block="en">B.Sc. in Mathematics</h4>
-            <p class="tl-org">Facultad de Ciencias, UNAM</p>
-            <p data-lang-block="es">Titulación con <strong>Mención Honorífica</strong> (23 de junio de 2025). Promedio acumulado 9.40/10. Tesis: <em>Simulación numérica de la trayectoria de un cohete suborbital</em>, codirigida por la Dra. Ursula X. Iturrarán-Viveros y el Dr. Juan Claudio Toledo Roy.</p>
-            <p data-lang-block="en">Degree conferred with <strong>Mención Honorífica</strong> (Highest Honors), 23 June 2025. Cumulative GPA 9.40/10. Thesis: <em>Numerical Simulation of the Trajectory of a Suborbital Rocket</em>, co-supervised by Dr. Ursula X. Iturrarán-Viveros and Dr. Juan Claudio Toledo Roy.</p>
+            <p class="tl-org">Facultad de Ciencias, UNAM<span data-lang-block="es"> · Ciudad de México</span><span data-lang-block="en"> · Mexico City</span></p>
+            <p data-lang-block="es">Titulación con <strong>Mención Honorífica</strong> (23 de junio de 2025). Promedio acumulado 9.40/10. Tesis: <em>Simulación numérica de la trayectoria de un cohete suborbital</em>, <strong>doblemente premiada</strong>, codirigida por la Dra. Ursula X. Iturrarán-Viveros (Departamento de Matemáticas, Facultad de Ciencias) y el Dr. Juan Claudio Toledo Roy (Instituto de Ciencias Nucleares). El simulador resultante reprodujo la telemetría del vuelo <em>Xitle II</em> con un error de apogeo menor al 1&nbsp;%.</p>
+            <p data-lang-block="en">Degree conferred with <strong>Mención Honorífica</strong> (Highest Honors), 23 June 2025. Cumulative GPA 9.40/10. Thesis: <em>Numerical Simulation of the Trajectory of a Suborbital Rocket</em>, <strong>twice awarded</strong>, co-supervised by Dr. Ursula X. Iturrarán-Viveros (Department of Mathematics, Facultad de Ciencias) and Dr. Juan Claudio Toledo Roy (Instituto de Ciencias Nucleares). The resulting simulator reproduced <em>Xitle II</em> flight telemetry with an apogee error below 1%.</p>
+            <p class="tl-extra" data-lang-block="es"><strong>Asignaturas seleccionadas:</strong> análisis numérico, optimización numérica, ecuaciones diferenciales ordinarias, topología, probabilidad, estadística, álgebra lineal y combinatoria.</p>
+            <p class="tl-extra" data-lang-block="en"><strong>Selected coursework:</strong> numerical analysis, numerical optimization, ordinary differential equations, topology, probability, statistics, linear algebra and combinatorics.</p>
+
+            <!-- @mastersthesis con `type` es el modo estándar de citar una
+                 tesis de licenciatura: el campo `type` sustituye la etiqueta
+                 «Master's thesis» que pondría BibTeX por su cuenta.
+                 Cuando tengas la ficha de TESIUNAM, descomenta la línea `url`. -->
+            <details class="cita">
+              <summary><span data-lang-block="es">Citar la tesis · BibTeX</span><span data-lang-block="en">Cite the thesis · BibTeX</span></summary>
+              <div class="cita-caja">
+                <button class="cita-copiar" type="button" data-copiar
+                        data-es="Copiar" data-en="Copy"
+                        data-es-ok="Copiado" data-en-ok="Copied">Copiar</button>
+<pre><code>@mastersthesis{MejiaBautista2025Cohete,
+  author  = {Mej{\'i}a Bautista, Natalia Edith},
+  title   = {Simulaci{\'o}n num{\'e}rica de la trayectoria
+             de un cohete suborbital},
+  type    = {Tesis de licenciatura},
+  school  = {Facultad de Ciencias, Universidad Nacional
+             Aut{\'o}noma de M{\'e}xico},
+  address = {Ciudad de M{\'e}xico},
+  year    = {2025},
+  note    = {Menci{\'o}n Honor{\'i}fica}
+  % url   = {}   &lt;- ficha de TESIUNAM
+}</code></pre>
+              </div>
+            </details>
           </div>
         </div>
       </div>
 
-      <h3 class="subhead" data-lang-block="es">Experiencia</h3>
-      <h3 class="subhead" data-lang-block="en">Experience</h3>
+      <h3 class="subhead" data-lang-block="es">Becas y apoyos</h3>
+      <h3 class="subhead" data-lang-block="en">Fellowships and grants</h3>
+      <ul class="awards">
+        <li>
+          <span class="aw-year">2025 —</span>
+          <span data-lang-block="es"><strong>Beca Nacional de Posgrado</strong> — Secretaría de Ciencia, Humanidades, Tecnología e Innovación (SECIHTI, antes CONAHCYT). Beca completa para los estudios de maestría, de 2025 a la fecha.</span>
+          <span data-lang-block="en"><strong>National Graduate Scholarship</strong> — Secretaría de Ciencia, Humanidades, Tecnología e Innovación (SECIHTI, formerly CONAHCYT). Full scholarship supporting M.Sc. studies, 2025–present.</span>
+        </li>
+        <li>
+          <span class="aw-year">2023</span>
+          <span data-lang-block="es"><strong>Beca de Ayudante de Investigador PAPIIT</strong> (Programa de Becas Elisa Acuña), DGAPA–UNAM, agosto–diciembre de 2023. Otorgada dentro del proyecto <strong>IN111823</strong>, <em>Aproximación de derivadas parciales en mallas triangulares usando polinomios multivariados para la solución numérica de ecuaciones diferenciales parciales</em>, dirigido por la Dra. Ursula X. Iturrarán-Viveros (Facultad de Ciencias), para apoyar el desarrollo y la conclusión de la tesis de licenciatura.</span>
+          <span data-lang-block="en"><strong>PAPIIT Undergraduate Research Fellowship</strong> (<em>Programa de Becas Elisa Acuña</em>), DGAPA–UNAM, August–December 2023. Awarded within project <strong>IN111823</strong>, <em>Approximation of partial derivatives on triangular meshes using multivariate polynomials for the numerical solution of partial differential equations</em>, led by Dr. Ursula X. Iturrarán-Viveros (Facultad de Ciencias), to support the development and completion of the undergraduate thesis.</span>
+        </li>
+      </ul>
+
+      <h3 class="subhead" data-lang-block="es">Experiencia en investigación</h3>
+      <h3 class="subhead" data-lang-block="en">Research experience</h3>
       <div class="timeline">
         <div class="tl-item">
-          <div class="tl-date">2024 — <span data-lang-block="es">presente</span><span data-lang-block="en">present</span></div>
+          <div class="tl-date"><span data-lang-block="es">sep 2024 — presente</span><span data-lang-block="en">Sept 2024 — present</span></div>
           <div class="tl-body">
             <h4 data-lang-block="es">Becaria de desarrollo de software e investigación</h4>
             <h4 data-lang-block="en">Software Development and Research Fellow</h4>
-            <p class="tl-org">DGTIC — <span data-lang-block="es">Dirección General de Cómputo y de TIC, UNAM</span><span data-lang-block="en">Directorate of Computing and ICT, UNAM</span></p>
-            <p data-lang-block="es">Investigación empírica sobre optimización de bases de datos vectoriales en <em>pipelines</em> RAG aplicados a documentos normativos. Diseño e implementación de servicios de <em>backend</em> y sistemas de información universitarios en Laravel (PHP), incluido el diseño de esquemas relacionales.</p>
-            <p data-lang-block="en">Empirical research on the optimization of vector databases in RAG pipelines applied to regulatory documents. Design and implementation of backend services and university-wide information systems in Laravel (PHP), including relational database schema design.</p>
+            <p class="tl-org">DGTIC — <span data-lang-block="es">Dirección General de Cómputo y de TIC, UNAM · Ciudad de México</span><span data-lang-block="en">Directorate of Computing and ICT, UNAM · Mexico City</span></p>
+            <p data-lang-block="es">Investigación empírica sobre optimización de bases de datos vectoriales: análisis de los parámetros de tamaño de fragmento y solapamiento en <em>pipelines</em> de generación aumentada por recuperación aplicados a documentos normativos, evaluando corrección, similitud semántica, relevancia del contexto y relevancia de la respuesta. Coautora del artículo arbitrado resultante. Diseño e implementación de servicios de <em>backend</em> y sistemas de información universitarios en Laravel (PHP), incluido el diseño de esquemas relacionales.</p>
+            <p data-lang-block="en">Empirical research on the optimization of vector databases: analysis of chunk size and overlap parameters in retrieval-augmented generation pipelines applied to regulatory documents, evaluating correctness, semantic similarity, context relevance and answer relevance. Co-authored the resulting peer-reviewed article. Design and implementation of backend services and university-wide information systems in Laravel (PHP), including relational database schema design.</p>
           </div>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2025 — 2026</div>
-          <div class="tl-body">
-            <h4 data-lang-block="es">Desarrolladora de software</h4>
-            <h4 data-lang-block="en">Software Developer</h4>
-            <p class="tl-org">SSO Agency (SmartAlly)</p>
-            <p data-lang-block="es">Dirección de la migración arquitectónica del producto a una plataforma empresarial multiinquilino escalable (React, Next.js, MongoDB) con aislamiento estricto de datos entre organizaciones e integración RESTful de cuatro canales de comunicación en una bandeja única.</p>
-            <p data-lang-block="en">Led the architectural migration of the product to a scalable multi-tenant enterprise platform (React, Next.js, MongoDB) with strict data isolation between client organizations and RESTful integration of four communication channels into a single inbox.</p>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-date">2021 — 2024</div>
+          <div class="tl-date"><span data-lang-block="es">2021 — 2024<br><span class="tl-dur">3 a 5 m</span></span><span data-lang-block="en">2021 — 2024<br><span class="tl-dur">3 yr 5 mo</span></span></div>
           <div class="tl-body">
             <h4 data-lang-block="es">Miembro fundadora — Líder de simulación e ingeniería</h4>
             <h4 data-lang-block="en">Founding Member — Simulation and Engineering Lead</h4>
-            <p class="tl-org">Propulsión UNAM, <span data-lang-block="es">Asociación Aeroespacial, Facultad de Ingeniería, UNAM</span><span data-lang-block="en">Aerospace Association, Facultad de Ingeniería, UNAM</span></p>
-            <p data-lang-block="es">Equipo estudiantil multidisciplinario de 41 integrantes dedicado al diseño y manufactura de cohetes sonda suborbitales; una de seis participantes de la Facultad de Ciencias y la única de la carrera de Matemáticas. Simuladores de trayectoria de 1 a 3 grados de libertad en Python y MATLAB; co-liderazgo del subsistema de aerodinámica y estructuras; manufactura de compuestos; gestión de proyecto y enlace institucional con la Dirección de la Facultad de Ciencias.</p>
-            <p data-lang-block="en">Multidisciplinary student team of 41 members dedicated to the design and manufacture of suborbital sounding rockets; one of six participants from the Faculty of Sciences and the only one from the Mathematics programme. One- to three-degree-of-freedom trajectory simulators in Python and MATLAB; co-lead of the aerodynamics and structures subsystem; composite manufacturing; project management and institutional liaison with the Office of the Dean of the Facultad de Ciencias.</p>
+            <p class="tl-org">Propulsión UNAM, <span data-lang-block="es">Asociación Aeroespacial, Facultad de Ingeniería, UNAM · Ciudad de México</span><span data-lang-block="en">Aerospace Association, Facultad de Ingeniería, UNAM · Mexico City</span></p>
+            <p data-lang-block="es">Miembro fundadora de un equipo estudiantil multidisciplinario de 41 integrantes de varias facultades de la UNAM, dedicado al diseño y manufactura de cohetes sonda suborbitales; una de seis participantes de la Facultad de Ciencias y la única de la carrera de Matemáticas.</p>
+            <p data-lang-block="en">Founding member of a multidisciplinary student team of 41 members drawn from several UNAM faculties, dedicated to the design and manufacture of suborbital sounding rockets; one of six participants from the Faculty of Sciences and the only one from the Mathematics programme.</p>
+            <ul class="feats">
+              <li>
+                <strong data-lang-block="es">Simulación.</strong><strong data-lang-block="en">Simulation.</strong>
+                <span data-lang-block="es">Diseño e implementación de simuladores de trayectoria de uno a tres grados de libertad en Python y MATLAB; comparación de ocho integradores explícitos y adaptativos, de Euler a DOP853, LSODA y BDF, balanceando estabilidad numérica y costo computacional; validación contra telemetría de vuelo, soluciones analíticas y el software de referencia OpenRocket.</span>
+                <span data-lang-block="en">Designed and implemented one- to three-degree-of-freedom trajectory simulators in Python and MATLAB; benchmarked eight explicit and adaptive integrators, from Euler through DOP853, LSODA and BDF, balancing numerical stability against computational cost; validated the models against flight telemetry, analytical solutions and the OpenRocket reference software.</span>
+              </li>
+              <li>
+                <strong data-lang-block="es">Aerodinámica y estructuras.</strong><strong data-lang-block="en">Aerodynamics and structures.</strong>
+                <span data-lang-block="es">Co-liderazgo del subsistema: estudios paramétricos e informes técnicos para validar configuraciones óptimas del vehículo; validación numérica de los diseños aerodinámicos que sostuvieron el vuelo del <em>Xitle II</em> hasta un apogeo de 6.5&nbsp;km.</span>
+                <span data-lang-block="en">Co-lead of the subsystem: parametric studies and technical reporting to validate optimal vehicle configurations; numerical validation of the aerodynamic designs supporting the <em>Xitle II</em> flight to an apogee of 6.5&nbsp;km.</span>
+              </li>
+              <li>
+                <strong data-lang-block="es">Manufactura.</strong><strong data-lang-block="en">Manufacturing.</strong>
+                <span data-lang-block="es">Fabricación de componentes de fuselaje en materiales compuestos —tubo, aletas y cono— en fibra de vidrio y fibra de carbono mediante laminado manual.</span>
+                <span data-lang-block="en">Fabrication of composite airframe components — body tube, fins and nose cone — in fibreglass and carbon fibre using hand lay-up techniques.</span>
+              </li>
+              <li>
+                <strong data-lang-block="es">Gestión de proyecto.</strong><strong data-lang-block="en">Project management.</strong>
+                <span data-lang-block="es">Planes de reclutamiento y capacitación, asignación de presupuesto y calendarios de Gantt, definición de hitos y plazos, y obtención de patrocinio corporativo e instalaciones institucionales.</span>
+                <span data-lang-block="en">Recruitment and training plans, budget allocation and Gantt-based scheduling, definition of milestones and deadlines, and acquisition of corporate sponsorship and institutional facilities.</span>
+              </li>
+              <li>
+                <strong data-lang-block="es">Enlace institucional.</strong><strong data-lang-block="en">Institutional liaison.</strong>
+                <span data-lang-block="es">Contraparte oficial del equipo ante la Dirección de la Facultad de Ciencias, UNAM, coordinando apoyo institucional, autorizaciones y la representación del proyecto ante la Facultad.</span>
+                <span data-lang-block="en">Served as the team's official counterpart with the Office of the Dean of the Facultad de Ciencias, UNAM, coordinating institutional support, authorizations and representation of the project before the Faculty.</span>
+              </li>
+            </ul>
           </div>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2023</div>
+          <div class="tl-date"><span data-lang-block="es">ago — sep 2023</span><span data-lang-block="en">Aug — Sept 2023</span></div>
           <div class="tl-body">
             <h4 data-lang-block="es">Participante — Escuela Internacional de Verano Espacial</h4>
             <h4 data-lang-block="en">Trainee — International Summer Space School</h4>
             <p class="tl-org">Samara National Research University · Samara, <span data-lang-block="es">Rusia</span><span data-lang-block="en">Russia</span></p>
-            <p data-lang-block="es">Desarrollo de un concepto completo de misión de nanosatélite, de la idea al proyecto: viabilidad de la carga útil, arquitectura de misión y mecánica orbital.</p>
-            <p data-lang-block="en">Developed a complete nanosatellite mission concept — from mission idea to nanosatellite project — covering payload feasibility, mission architecture and orbital mechanics.</p>
+            <p data-lang-block="es">Desarrollo de un concepto completo de misión de nanosatélite («de la idea de misión al proyecto de nanosatélite»): viabilidad de la carga útil, arquitectura de misión y mecánica orbital. Formación especializada impartida por expertos de la Academia Rusa de Cosmonáutica y de la Oficina de Naciones Unidas para Asuntos del Espacio Ultraterrestre (UNOOSA).</p>
+            <p data-lang-block="en">Developed a complete nanosatellite mission concept (“from mission idea to nanosatellite project”), covering payload feasibility, mission architecture and orbital mechanics. Specialized training delivered by experts of the Russian Academy of Cosmonautics and the United Nations Office for Outer Space Affairs (UNOOSA).</p>
           </div>
         </div>
         <div class="tl-item">
-          <div class="tl-date">2022</div>
+          <div class="tl-date"><span data-lang-block="es">jun — jul 2022</span><span data-lang-block="en">Jun — Jul 2022</span></div>
           <div class="tl-body">
             <h4 data-lang-block="es">Estancia de investigación — Programa ENLACE</h4>
             <h4 data-lang-block="en">Research Intern — ENLACE Summer Research Program</h4>
-            <p class="tl-org">Multi-Agent Robotics Lab, University of California, San Diego</p>
-            <p data-lang-block="es">Diseño e implementación de filtros de Kalman extendidos y filtros de partículas en Python para fusionar mediciones de rango UWB en localización precisa en tiempo real, desplegados y validados en plataformas autónomas TurtleBot.</p>
-            <p data-lang-block="en">Designed and implemented Extended Kalman Filters and particle filters in Python to fuse ultra-wideband range measurements for precise real-time localization, deployed and validated on autonomous TurtleBot platforms.</p>
+            <p class="tl-org">Multi-Agent Robotics Laboratory (MURO Lab), University of California San Diego · San Diego, <span data-lang-block="es">EE.&nbsp;UU.</span><span data-lang-block="en">USA</span></p>
+            <p data-lang-block="es">Proyecto <em>Particle and EKF design for range measurements</em>: estimación del estado de robots móviles a partir de mediciones de rango ruidosas producidas por balizas de ultrasonido fijas (sistema de posicionamiento en interiores Marvelmind). Implementación en Python de un filtro de partículas con predicción sobre un modelo de movimiento de uniciclo, actualización por el modelo de observación y remuestreo estratificado, comparado contra filtros de Kalman y de Kalman extendido, que se degradan ante la no linealidad de las mediciones de rango. El lazo de estimación se cerró con seguimiento de trayectoria por control PID y se validó en plataformas autónomas TurtleBot en tareas de navegación cooperativa.</p>
+            <p data-lang-block="en">Project <em>Particle and EKF design for range measurements</em>: estimation of the state of mobile robots from noisy range data produced by fixed ultrasound beacons (Marvelmind indoor positioning system). Implemented in Python a particle filter with prediction on a unicycle motion model, measurement update through the observation model and stratified resampling, and compared it against Kalman and Extended Kalman filters, which degrade under the nonlinearity of range measurements. Closed the estimation loop with PID trajectory tracking and validated the full pipeline on autonomous TurtleBot platforms in cooperative navigation tasks.</p>
+            <p class="tl-extra" data-lang-block="es">Alojada en el Departamento de Ingeniería Mecánica y Aeroespacial de la UCSD, con tutoría diaria del Dr. Parth Paritosh, entonces candidato a doctor en el grupo. Programa binacional competitivo de la Jacobs School of Engineering, dirigido por la Dra. Olivia A. Graeve.</p>
+            <p class="tl-extra" data-lang-block="en">Hosted by the Department of Mechanical and Aerospace Engineering, UCSD, with day-to-day mentoring by Dr. Parth Paritosh, then a doctoral candidate in the group. Competitive binational research programme of the Jacobs School of Engineering, directed by Dr. Olivia A. Graeve.</p>
           </div>
         </div>
       </div>
 
-      <h3 class="subhead" data-lang-block="es">Distinciones y becas</h3>
-      <h3 class="subhead" data-lang-block="en">Honors and fellowships</h3>
-      <ul class="awards">
-        <li>
-          <span class="aw-year">2026</span>
-          <span data-lang-block="es"><strong>Mención Honorífica, Premio Mixbaal 2026</strong> — premio nacional a la mejor tesis de licenciatura en matemáticas aplicadas, otorgado por la Sociedad Mexicana de Computación Científica y sus Aplicaciones (SMCCA) en el marco de la XXXIV Escuela Nacional de Optimización y Análisis Numérico; seleccionada entre trece tesis evaluadas a nivel nacional.</span>
-          <span data-lang-block="en"><strong>Honorable Mention, Premio Mixbaal 2026</strong> — national prize for the best undergraduate thesis in applied mathematics, awarded by the Sociedad Mexicana de Computación Científica y sus Aplicaciones (SMCCA) within the XXXIV National School of Optimization and Numerical Analysis; selected from among thirteen theses evaluated nationally.</span>
-        </li>
-        <li>
-          <span class="aw-year">2025</span>
-          <span data-lang-block="es"><strong>Premio a la Mejor Tesis de Licenciatura 2025</strong> — Instituto de Ciencias Nucleares (ICN), UNAM. Premio institucional anual, otorgado en tres categorías (licenciatura, maestría y doctorado); única galardonada en la categoría de licenciatura.</span>
-          <span data-lang-block="en"><strong>Best Undergraduate Thesis Award 2025</strong> — Instituto de Ciencias Nucleares (ICN), UNAM. Annual institutional prize awarded in three categories (undergraduate, master's and doctoral); sole recipient in the undergraduate category.</span>
-        </li>
-        <li>
-          <span class="aw-year">2025</span>
-          <span data-lang-block="es"><strong>Beca Nacional de Posgrado</strong> — SECIHTI (antes CONAHCYT); beca completa para los estudios de maestría, 2025 a la fecha.</span>
-          <span data-lang-block="en"><strong>National Graduate Scholarship</strong> — SECIHTI (formerly CONAHCYT); full scholarship supporting M.Sc. studies, 2025–present.</span>
-        </li>
-        <li>
-          <span class="aw-year">2025</span>
-          <span data-lang-block="es"><strong>Mención Honorífica</strong> en el examen profesional — Facultad de Ciencias, UNAM, 23 de junio de 2025.</span>
-          <span data-lang-block="en"><strong>Mención Honorífica</strong> (Highest Honors) at the thesis defence — Facultad de Ciencias, UNAM, 23 June 2025.</span>
-        </li>
-        <li>
-          <span class="aw-year">2024</span>
-          <span data-lang-block="es"><strong>Premio a la Excelencia Académica “Justa Hernández Farfán”</strong> — Alcaldía Tlalpan, Ciudad de México, marzo de 2024.</span>
-          <span data-lang-block="en"><strong>“Justa Hernández Farfán” Academic Excellence Award</strong> — Alcaldía Tlalpan, Mexico City, March 2024.</span>
-        </li>
-        <!-- Proyecto identificado en el reporte SIIA-UNAM (01-01-2023 a 31-12-2024).
-             Falta sólo la clave PAPIIT (formato IN1_____): está en tu constancia
-             DGAPA, o pídesela a la Dra. Ursula. Cuando la tengas, añádela después
-             del título del proyecto. -->
-        <li>
-          <span class="aw-year">2023 · 2024</span>
-          <span data-lang-block="es"><strong>Beca de investigación PAPIIT</strong> (ayudante de investigador), DGAPA–UNAM — ayudantía de licenciatura dentro del proyecto <em>Aproximación de derivadas parciales en mallas triangulares usando polinomios multivariados para solución numérica de ecuaciones diferenciales parciales</em>, dirigido por la Dra. Ursula X. Iturrarán-Viveros.</span>
-          <span data-lang-block="en"><strong>PAPIIT Research Fellowship</strong> (<em>Beca de Ayudante de Investigador</em>), DGAPA–UNAM — undergraduate research assistantship within the project <em>Aproximación de derivadas parciales en mallas triangulares usando polinomios multivariados para solución numérica de ecuaciones diferenciales parciales</em>, led by Dr. Ursula X. Iturrarán-Viveros.</span>
-        </li>
-        <li>
-          <span class="aw-year">2020</span>
-          <span data-lang-block="es"><strong>Mención honorífica</strong> en el simposio de clausura del <em>Taller para Jóvenes Mujeres hacia la Ciencia</em>, Asociación de Mujeres en la Ciencia y la Tecnología “Alejandra Jáidar” — presentación en equipo sobre fractales implementados en <em>Mathematica</em>.</span>
-          <span data-lang-block="en"><strong>Honorable Mention</strong> at the closing symposium of the <em>Workshop for Young Women Towards Science</em>, “Alejandra Jáidar” Association of Women in Science and Technology — team presentation on fractals implemented in <em>Mathematica</em>.</span>
-        </li>
-        <li>
-          <span class="aw-year">2018</span>
-          <span data-lang-block="es"><strong>Primer lugar</strong> en el concurso de proyecto final de la <em>Tercera Escuela de Verano en Programación</em>, ENES Morelia, UNAM, julio de 2018.</span>
-          <span data-lang-block="en"><strong>First Place</strong> in the final-project competition of the <em>Third Summer School in Programming</em>, ENES Morelia, UNAM, July 2018.</span>
-        </li>
-      </ul>
-
-      <h3 class="subhead" data-lang-block="es">Competencias aeroespaciales (resultados de equipo)</h3>
-      <h3 class="subhead" data-lang-block="en">Aerospace competitions (team results)</h3>
-      <ul class="awards">
-        <li>
-          <span class="aw-year">2024</span>
-          <span data-lang-block="es"><strong>Segundo lugar — Spaceport America Cup</strong>, Nuevo México, EE.&nbsp;UU. Cohete de motor híbrido <em>Xitle II</em>, apogeo 6.5&nbsp;km, entre 152 equipos internacionales. Primer equipo estudiantil mexicano en volar un vehículo de motor híbrido y en ser premiado en la mayor competencia intercolegial de ingeniería de cohetes del mundo.</span>
-          <span data-lang-block="en"><strong>Second Place — Spaceport America Cup</strong>, New Mexico, USA. Hybrid-motor rocket <em>Xitle II</em>, apogee 6.5&nbsp;km, competing against 152 international teams. First Mexican student team to fly a hybrid-motor vehicle and to be awarded in the world's largest intercollegiate rocket engineering competition.</span>
-        </li>
-        <li>
-          <span class="aw-year">2023</span>
-          <span data-lang-block="es"><strong>Tercer lugar, categoría híbrido/líquido — Spaceport America Cup</strong>, con el cohete híbrido supersónico <em>Xitle</em>, apogeo de diseño 9&nbsp;km.</span>
-          <span data-lang-block="en"><strong>Third Place, hybrid/liquid category — Spaceport America Cup</strong>, with the supersonic hybrid-motor rocket <em>Xitle</em>, design apogee 9&nbsp;km.</span>
-        </li>
-        <li>
-          <span class="aw-year">2023</span>
-          <span data-lang-block="es"><strong>Premio a la Excelencia Técnica — ENMICE 2023</strong>, Encuentro Nacional Mexicano de Ingeniería en Cohetería Experimental, con el cohete <em>Komodo AP</em>.</span>
-          <span data-lang-block="en"><strong>Technical Excellence Award — ENMICE 2023</strong>, Mexican National Meeting of Experimental Rocketry Engineering, with the rocket <em>Komodo AP</em>.</span>
-        </li>
-        <li>
-          <span class="aw-year">2022</span>
-          <span data-lang-block="es"><strong>Primer lugar nacional y Premio a la Excelencia Técnica — ENMICE 2022</strong>, Encuentro Nacional Mexicano de Ingeniería en Cohetería Experimental, con el cohete de motor sólido <em>Insurgente</em>, apogeo de diseño 3&nbsp;km.</span>
-          <span data-lang-block="en"><strong>First Place National and Technical Excellence Award — ENMICE 2022</strong>, Mexican National Meeting of Experimental Rocketry Engineering, with the solid-motor rocket <em>Insurgente</em>, design apogee 3&nbsp;km.</span>
-        </li>
-        <li>
-          <span class="aw-year">2022</span>
-          <span data-lang-block="es"><strong>Segundo lugar de categoría y tercero general — Latin American Space Challenge</strong>, con el cohete <em>Insurgente</em>.</span>
-          <span data-lang-block="en"><strong>Second Place in category and Third Place overall — Latin American Space Challenge</strong>, with the rocket <em>Insurgente</em>.</span>
-        </li>
-      </ul>
+      <h3 class="subhead" data-lang-block="es">Experiencia profesional en ingeniería de software</h3>
+      <h3 class="subhead" data-lang-block="en">Professional experience in software engineering</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date"><span data-lang-block="es">jul 2025 — mar 2026</span><span data-lang-block="en">Jul 2025 — Mar 2026</span></div>
+          <div class="tl-body">
+            <h4 data-lang-block="es">Desarrolladora de software</h4>
+            <h4 data-lang-block="en">Software Developer</h4>
+            <p class="tl-org">SSO Agency (SmartAlly)<span data-lang-block="es"> · Ciudad de México</span><span data-lang-block="en"> · Mexico City</span></p>
+            <p data-lang-block="es">Dirección de la migración arquitectónica del producto a una plataforma empresarial multiinquilino escalable (React, Next.js, MongoDB) con aislamiento estricto de datos entre organizaciones cliente, <em>frontends</em> renderizados en el servidor e integración RESTful de cuatro canales de comunicación en una bandeja única.</p>
+            <p data-lang-block="en">Led the architectural migration of the product to a scalable multi-tenant enterprise platform (React, Next.js, MongoDB) with strict data isolation between client organizations, server-side rendered frontends and RESTful integration of four communication channels into a single inbox.</p>
+            <p class="tl-extra" data-lang-block="es">Ejercida en paralelo a los estudios de posgrado; financió parcialmente el primer año de la maestría.</p>
+            <p class="tl-extra" data-lang-block="en">Position held alongside graduate studies; provided partial self-funding during the first year of the M.Sc.</p>
+          </div>
+        </div>
+      </div>
 
       <h3 class="subhead" data-lang-block="es">Formación avanzada y escuelas</h3>
       <h3 class="subhead" data-lang-block="en">Advanced training and schools</h3>
       <ul class="schools">
         <li>
           <span class="aw-year">2026</span>
-          <span data-lang-block="es"><strong>CELT 2026 — Lógica Epistémica y Perspectivas Topológicas del Cómputo Distribuido</strong>, LIX, École Polytechnique, e IRIF, CNRS / Université Paris Cité, París, Francia, 15–17 de junio de 2026. Organizada por E. Goubault y S. Rajsbaum; sesiones sobre semántica simplicial epistémica, métodos probabilistas y semántica de creencia e hipergrafos. Asistencia como investigación preparatoria de la tesis de maestría.</span>
-          <span data-lang-block="en"><strong>CELT 2026 — Epistemic Logic and Topological Perspectives on Distributed Computing</strong>, LIX, École Polytechnique, and IRIF, CNRS / Université Paris Cité, Paris, France, 15–17 June 2026. Organized by E. Goubault and S. Rajsbaum; sessions on epistemic simplicial semantics, probabilistic methods, and belief and hypergraph semantics. Attended as preparatory research for the M.Sc. thesis.</span>
+          <span data-lang-block="es"><strong>CELT 2026 — Lógica Epistémica y Perspectivas Topológicas del Cómputo Distribuido</strong>. LIX, École Polytechnique, e IRIF, CNRS / Université Paris Cité, París, Francia, 15–17 de junio de 2026; organizada por E. Goubault y S. Rajsbaum. Sesiones sobre semántica simplicial epistémica, métodos probabilistas y semántica de creencia e hipergrafos para el cómputo distribuido. <a href="https://sites.google.com/view/celt2026lix/home" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>CELT 2026 — Epistemic Logic and Topological Perspectives on Distributed Computing</strong>. LIX, École Polytechnique, and IRIF, CNRS / Université Paris Cité, Paris, France, 15–17 June 2026; organized by E. Goubault and S. Rajsbaum. Sessions on epistemic simplicial semantics, probabilistic methods, and belief and hypergraph semantics for distributed computing. <a href="https://sites.google.com/view/celt2026lix/home" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
         </li>
         <li>
           <span class="aw-year">2026</span>
-          <span data-lang-block="es"><strong>4.º Taller de París sobre Teoría de Juegos y Lenguaje</strong> — “Half a Century of Agreeing to Disagree”, CREST, Institut Polytechnique de Paris, Palaiseau, Francia, 11–12 de junio de 2026. Cincuenta aniversario del teorema de acuerdo de Aumann: conocimiento común, conocimiento común aproximado y relajaciones del supuesto de prior común.</span>
-          <span data-lang-block="en"><strong>4th Paris Workshop on Game Theory and Language</strong> — “Half a Century of Agreeing to Disagree”, CREST, Institut Polytechnique de Paris, Palaiseau, France, 11–12 June 2026. Fiftieth anniversary of Aumann's agreement theorem: common knowledge, approximate common knowledge and relaxations of the common prior assumption.</span>
-        </li>
-        <li>
-          <span class="aw-year">2026 · 2023</span>
-          <span data-lang-block="es"><strong>Escuela Nacional de Optimización y Análisis Numérico (ENOAN)</strong> — Facultad de Ingeniería, Universidad Autónoma de Querétaro, julio de 2026; Instituto de Matemáticas, UNAM, Cuernavaca, junio de 2023.</span>
-          <span data-lang-block="en"><strong>National School on Optimization and Numerical Analysis (ENOAN)</strong> — School of Engineering, Universidad Autónoma de Querétaro, July 2026; Institute of Mathematics, UNAM, Cuernavaca, June 2023.</span>
+          <span data-lang-block="es"><strong>4.º Taller de París sobre Teoría de Juegos y Lenguaje</strong> — «Half a Century of Agreeing to Disagree». CREST, Institut Polytechnique de Paris, Palaiseau, Francia, 11–12 de junio de 2026. Cincuentenario del teorema de acuerdo de Aumann: conocimiento común, conocimiento común aproximado y relajaciones del supuesto de prior común. <a href="https://crest.science/event/4th-paris-workshop-on-game-theory-and-language-half-a-century-of-agreeing-to-disagree/" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>4th Paris Workshop on Game Theory and Language</strong> — “Half a Century of Agreeing to Disagree”. CREST, Institut Polytechnique de Paris, Palaiseau, France, 11–12 June 2026. Fiftieth anniversary of Aumann's agreement theorem: common knowledge, approximate common knowledge and relaxations of the common prior assumption. <a href="https://crest.science/event/4th-paris-workshop-on-game-theory-and-language-half-a-century-of-agreeing-to-disagree/" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
         </li>
         <li>
           <span class="aw-year">2023</span>
-          <span data-lang-block="es"><strong>Escuela Conjunta de Dinámica, Combinatoria y Probabilidad</strong> — Instituto de Matemáticas, UNAM, Ciudad de México, julio–agosto de 2023.</span>
-          <span data-lang-block="en"><strong>Joint School on Dynamics, Combinatorics and Probability</strong> — Institute of Mathematics, UNAM, Mexico City, July–August 2023.</span>
+          <span data-lang-block="es"><strong>XXXI Escuela Nacional de Optimización y Análisis Numérico (ENOAN 2023)</strong>. SMCCA, con sede en la Unidad Cuernavaca del Instituto de Matemáticas (UNAM) y la Universidad Autónoma del Estado de Morelos, 26–30 de junio de 2023. Eje temático: matemáticas y finanzas; diez cursos con evaluación —entre ellos métodos variacionales para la determinación de parámetros en ecuaciones diferenciales, diferencias finitas de alto orden y cómputo científico en Python— y seis conferencias plenarias. 182 participantes de 41 instituciones mexicanas y 9 extranjeras. <a href="https://enoan2023.smcca.org.mx/" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>XXXI National School of Optimization and Numerical Analysis (ENOAN 2023)</strong>. SMCCA, hosted by the Cuernavaca Unit of the Institute of Mathematics (UNAM) and the Universidad Autónoma del Estado de Morelos, 26–30 June 2023. Thematic axis: mathematics and finance; ten graded courses — including variational methods for parameter determination in differential equations, high-order finite differences and scientific computing in Python — plus six plenary lectures. 182 participants from 41 Mexican and 9 international institutions. <a href="https://enoan2023.smcca.org.mx/" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2023</span>
+          <span data-lang-block="es"><strong>Primera Escuela Conjunta SLP–Ciudad de México de Dinámica, Combinatoria y Probabilidad (DiCoPro)</strong>. Instituto de Matemáticas e IIMAS (UNAM) con la Universidad Autónoma de San Luis Potosí, Ciudad de México, 31 de julio – 4 de agosto de 2023. Tres minicursos —herramientas analíticas en combinatoria enumerativa (M. Bóna, University of Florida), grupos promediables (M. I. Cortez, PUC Chile) y distribuciones cuasiestacionarias para cadenas de Markov (M. C. Fittipaldi, UNAM)— junto con charlas invitadas sobre percolación, teoría ergódica, universalidad KPZ y sistemas de partículas interactuantes. <a href="https://dicopro.matem.unam.mx/" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>First SLP–Mexico City Joint School on Dynamics, Combinatorics and Probability (DiCoPro)</strong>. Institute of Mathematics and IIMAS (UNAM) with the Universidad Autónoma de San Luis Potosí, Mexico City, 31 July – 4 August 2023. Three minicourses — analytic tools in enumerative combinatorics (M. Bóna, University of Florida), amenable groups (M. I. Cortez, PUC Chile) and quasi-stationary distributions for Markov chains (M. C. Fittipaldi, UNAM) — together with invited talks on percolation, ergodic theory, KPZ universality and interacting particle systems. <a href="https://dicopro.matem.unam.mx/" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
         </li>
         <li>
           <span class="aw-year">2022</span>
-          <span data-lang-block="es"><strong>Escuela de Invierno en Análisis</strong> — Instituto de Matemáticas, UNAM, diciembre de 2022 · <strong>Escuela de Modelación, Métodos Numéricos y Supercómputo</strong>, UNAM, agosto de 2022.</span>
-          <span data-lang-block="en"><strong>Winter School in Analysis</strong> — Institute of Mathematics, UNAM, December 2022 · <strong>School on Modelling, Numerical Methods and Supercomputing</strong>, UNAM, August 2022.</span>
+          <span data-lang-block="es"><strong>Escuela de Invierno en Análisis (EIA22)</strong>. Instituto de Matemáticas, UNAM, Ciudad de México, 5–9 de diciembre de 2022. Minicursos sobre caminatas cuánticas y sus polinomios ortogonales (C. Lardizabal, UFRGS, Brasil) y sobre procesos de nacimiento y muerte y la ecuación del calor semidiscreta (L. Roncal, BCAM, España), con un seminario de investigación en teoría de aproximación, procesos estocásticos y física matemática. <a href="https://www.matem.unam.mx/actividades/escuelas/2022/escuela-de-invierno-de-analisis" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Winter School in Analysis (EIA22)</strong>. Institute of Mathematics, UNAM, Mexico City, 5–9 December 2022. Minicourses on quantum walks and their orthogonal polynomials (C. Lardizabal, UFRGS, Brazil) and on birth–death processes and the semidiscrete heat equation (L. Roncal, BCAM, Spain), with a research seminar on approximation theory, stochastic processes and mathematical physics. <a href="https://www.matem.unam.mx/actividades/escuelas/2022/escuela-de-invierno-de-analisis" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
         </li>
         <li>
-          <span class="aw-year">2021 · 2020</span>
-          <span data-lang-block="es"><strong>XXVIII Escuela de Verano en Física</strong>, Instituto de Ciencias Físicas, UNAM, junio–julio de 2021 · <strong>Instituto Carlos Graef</strong>, UAM Iztapalapa, octubre–noviembre de 2020 · <strong>Taller para Jóvenes Mujeres hacia la Ciencia</strong> (taller de fractales), Asociación “Alejandra Jáidar”, 2020.</span>
-          <span data-lang-block="en"><strong>XXVIII Summer School in Physics</strong>, Institute of Physical Sciences, UNAM, June–July 2021 · <strong>Carlos Graef Institute</strong>, UAM Iztapalapa, October–November 2020 · <strong>Workshop for Young Women Towards Science</strong> (fractals workshop), “Alejandra Jáidar” Association, 2020.</span>
+          <span class="aw-year">2022</span>
+          <span data-lang-block="es"><strong>Escuela de Modelación y Métodos Numéricos — Supercómputo 2022</strong>. Centro de Investigación en Matemáticas (CIMAT), Guanajuato, 3–5 de agosto de 2022. Talleres intensivos de Rust para cómputo numérico, cómputo paralelo con MPI aplicado a optimización aproximada y despliegue de clústeres de alto rendimiento, además de conferencias sobre métodos numéricos en ingeniería y aprendizaje automático. <a href="https://modelacion2022.eventos.cimat.mx/" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>School of Modelling and Numerical Methods — Supercomputing 2022</strong>. Centro de Investigación en Matemáticas (CIMAT), Guanajuato, 3–5 August 2022. Intensive workshops on Rust for numerical computing, parallel computing with MPI applied to approximate optimization, and the deployment of high-performance computing clusters, plus lectures on numerical methods in engineering and machine learning. <a href="https://modelacion2022.eventos.cimat.mx/" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2021</span>
+          <span data-lang-block="es"><strong>XXVIII Escuela de Verano en Física</strong>. Instituto de Física e Instituto de Ciencias Físicas, UNAM, 21 de junio – 2 de julio de 2021 (edición virtual). Nueve cursos cortos y unas cuarenta conferencias de investigación sobre sistemas cuánticos de muchos cuerpos, física a nanoescala, óptica cuántica, sistemas complejos y astronomía. Admisión por concurso mediante solicitud, historial académico y dos cartas de recomendación; 60 estudiantes seleccionados de México, Colombia, Guatemala, Ecuador, Perú y Estados Unidos. <a href="https://www.fis.unam.mx/eventos-academicos/escuelas-de-verano-en-fisica" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>XXVIII Summer School in Physics</strong>. Institute of Physics and Institute of Physical Sciences, UNAM, 21 June – 2 July 2021 (virtual edition). Nine short courses and some forty research lectures on quantum many-body systems, nanoscale physics, quantum optics, complex systems and astronomy. Competitive admission by application, transcript and two letters of recommendation; 60 students selected from Mexico, Colombia, Guatemala, Ecuador, Peru and the United States. <a href="https://www.fis.unam.mx/eventos-academicos/escuelas-de-verano-en-fisica" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
+        </li>
+      </ul>
+
+      <h4 class="subsubhead" data-lang-block="es">Programas preuniversitarios y de inicio de licenciatura</h4>
+      <h4 class="subsubhead" data-lang-block="en">Pre-university and early-undergraduate programmes</h4>
+      <ul class="schools">
+        <li>
+          <span class="aw-year">2020</span>
+          <span data-lang-block="es"><strong>Primer Taller para Jóvenes Mujeres hacia la Ciencia</strong>. Asociación de Mujeres en Ciencia y Tecnología «Alejandra Jáidar» (AMCyT-AJ), Facultad de Ciencias, UNAM, 13–25 de julio de 2020 (en línea). Ejes de matemáticas, física y biología centrados en la práctica de la investigación, con el ciclo de conferencias <em>Noches de Ciencia</em>. <strong>Seleccionada entre unas 400 solicitantes para 115 lugares</strong>; mención honorífica por la presentación final en equipo sobre fractales implementados en <em>Mathematica</em>. <a href="https://sites.google.com/view/tmjcamcyt/inicio" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>First Workshop for Young Women Towards Science</strong>. Asociación de Mujeres en Ciencia y Tecnología “Alejandra Jáidar” (AMCyT-AJ), Facultad de Ciencias, UNAM, 13–25 July 2020 (online). Strands in mathematics, physics and biology focused on research practice, with the lecture series <em>Noches de Ciencia</em>. <strong>Selected among approximately 400 applicants for 115 places</strong>; honorable mention for the closing team presentation on fractals implemented in <em>Mathematica</em>. <a href="https://sites.google.com/view/tmjcamcyt/inicio" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2020</span>
+          <span data-lang-block="es"><strong>Instituto Carlos Graef — «Jóvenes hacia la Ciencia y la Ingeniería»</strong>. División de Ciencias Básicas e Ingeniería, Universidad Autónoma Metropolitana Iztapalapa, 2020. Programa de conferencias y talleres prácticos impartidos por investigadores en activo de las ciencias básicas y la ingeniería. <a href="https://cbi.izt.uam.mx/index.php/difusion/instituto-carlos-graef" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Carlos Graef Institute — “Youth Towards Science and Engineering”</strong>. Division of Basic Sciences and Engineering, Universidad Autónoma Metropolitana Iztapalapa, 2020. Programme of lectures and hands-on workshops delivered by active researchers across the basic sciences and engineering. <a href="https://cbi.izt.uam.mx/index.php/difusion/instituto-carlos-graef" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
         </li>
         <li>
           <span class="aw-year">2018</span>
-          <span data-lang-block="es"><strong>Tercera Escuela de Verano en Programación</strong>, ENES Morelia, UNAM, julio de 2018 · <strong>Taller de Ciencia para Jóvenes</strong>, Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE), Puebla, agosto de 2018.</span>
-          <span data-lang-block="en"><strong>Third Summer School in Programming</strong>, ENES Morelia, UNAM, July 2018 · <strong>Science Workshop for Young People</strong>, Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE), Puebla, August 2018.</span>
+          <span data-lang-block="es"><strong>XVII Taller de Ciencia para Jóvenes (TCJ)</strong>. Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE), Tonantzintla, Puebla, 5–11 de agosto de 2018. Semana residencial de cursos intensivos de astrofísica, óptica, electrónica, cómputo y matemáticas, con prácticas de laboratorio y observación astronómica. <strong>Selección nacional por concurso, aproximadamente uno de cada seis solicitantes</strong>, evaluada sobre todo por la carta de motivos. <a href="https://www.inaoep.mx/~rmujica/taller/taller.html" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>XVII Science Workshop for Young People (TCJ)</strong>. Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE), Tonantzintla, Puebla, 5–11 August 2018. Residential week of intensive courses in astrophysics, optics, electronics, computing and mathematics, with laboratory practicals and astronomical observation. <strong>National competitive selection, approximately one in six applicants admitted</strong>, weighted primarily on the written statement. <a href="https://www.inaoep.mx/~rmujica/taller/taller.html" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
         </li>
-        <!-- El CV tampoco fecha esta actividad. Si recuerdas el año (o el rango),
-             sustituye el guion: es la única fila de la lista sin año. -->
+        <li>
+          <span class="aw-year">2018</span>
+          <span data-lang-block="es"><strong>Tercera Escuela de Verano en Programación</strong>. Licenciatura en Tecnologías para la Información en Ciencias, ENES Unidad Morelia, UNAM, julio de 2018. Semana intensiva de cursos y talleres de programación básica e intermedia, con selección nacional por concurso y beca completa. <strong>Primer lugar en el concurso de proyecto final.</strong> <a href="https://www.enesmorelia.unam.mx/" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Third Summer School in Programming</strong>. Licenciatura en Tecnologías para la Información en Ciencias, ENES Unidad Morelia, UNAM, July 2018. Intensive week of courses and workshops in basic and intermediate programming, with national competitive selection and full scholarship. <strong>First place in the final-project competition.</strong> <a href="https://www.enesmorelia.unam.mx/" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
+        </li>
         <li>
           <span class="aw-year">—</span>
-          <span data-lang-block="es"><strong>Círculos Matemáticos</strong> — Instituto de Matemáticas, UNAM.</span>
-          <span data-lang-block="en"><strong>Mathematical Circles</strong> (<em>Círculos Matemáticos</em>) — Institute of Mathematics, UNAM.</span>
+          <span data-lang-block="es"><strong>Círculos Matemáticos</strong>. Instituto de Matemáticas, UNAM. Programa en el que estudiantes preuniversitarios trabajan periódicamente con matemáticos en activo sobre problemas que exigen abstracción y creatividad, fuera del currículo habitual. <a href="https://www.circulosmatematicos.matem.unam.mx/" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Mathematical Circles</strong>. Institute of Mathematics, UNAM. Programme in which pre-university students work periodically with research mathematicians on problems demanding abstraction and creativity, outside the standard curriculum. <a href="https://www.circulosmatematicos.matem.unam.mx/" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
         </li>
       </ul>
 
-      <h3 class="subhead" data-lang-block="es">Servicio y divulgación</h3>
-      <h3 class="subhead" data-lang-block="en">Service and outreach</h3>
+      <h3 class="subhead" data-lang-block="es">Certificaciones y desarrollo profesional</h3>
+      <h3 class="subhead" data-lang-block="en">Certifications and professional development</h3>
       <ul class="schools">
-        <!-- Matemáticas a Distancia — comentada a propósito: faltan las fechas y,
-             sobre todo, la contribución concreta (¿qué curso, qué material?).
-             Ambas están en tu constancia de servicio social / SIASS.
-             Rellena AÑO y la frase, y descomenta. Si no hay una contribución que
-             puedas nombrar, borra el bloque: una línea que sólo dice "colaboré"
-             resta en vez de sumar.
-
         <li>
-          <span class="aw-year">AÑO</span>
-          <span data-lang-block="es"><strong>Matemáticas a Distancia</strong>, Facultad de Ciencias, UNAM — servicio social en un proyecto de educación matemática de nivel universitario, gratuito y de acceso abierto. QUÉ HICISTE.</span>
-          <span data-lang-block="en"><strong>Matemáticas a Distancia</strong>, Facultad de Ciencias, UNAM — social service in a free, open-access university-level mathematics education project. WHAT YOU DID.</span>
+          <span class="aw-year">2026</span>
+          <span data-lang-block="es"><strong>SAP Analytics Cloud</strong> — seis cursos verificados (SAP, marzo de 2026).</span>
+          <span data-lang-block="en"><strong>SAP Analytics Cloud</strong> — six verified course completions (SAP, March 2026).</span>
         </li>
-        -->
         <li>
-          <span class="aw-year">2023 · 2021</span>
-          <span data-lang-block="es"><strong>Feria Aeroespacial México (FAMEX)</strong>, Santa Lucía, septiembre de 2021 y marzo de 2023 — presentación del trabajo de Propulsión UNAM como parte de la delegación de la UNAM, en colaboración con la Agencia Espacial Mexicana (AEM).</span>
-          <span data-lang-block="en"><strong>Mexican Aerospace Fair (FAMEX)</strong>, Santa Lucía, September 2021 and March 2023 — presented the work of Propulsión UNAM as part of the UNAM delegation, in collaboration with the Mexican Space Agency (AEM).</span>
+          <span class="aw-year">2025</span>
+          <span data-lang-block="es"><strong>Llama Ecosystem for AI Development</strong> — United Latino Students Association, noviembre de 2025.</span>
+          <span data-lang-block="en"><strong>Llama Ecosystem for AI Development</strong> — United Latino Students Association, November 2025.</span>
+        </li>
+        <li>
+          <span class="aw-year">2025</span>
+          <span data-lang-block="es"><strong>Bases de datos, SQL y análisis de datos</strong> — cinco cursos sobre fundamentos de bases de datos, SQL/MySQL y Excel avanzado (Platzi, abril de 2025).</span>
+          <span data-lang-block="en"><strong>Databases, SQL and data analysis</strong> — five courses on database fundamentals, SQL/MySQL and advanced Excel (Platzi, April 2025).</span>
         </li>
         <li>
           <span class="aw-year">2024</span>
-          <span data-lang-block="es"><strong>Cobertura en medios</strong> — reportaje nacional sobre la nueva generación de mexicanas en el sector espacial (<em>A21 / Aviación 21</em>), marzo de 2024.</span>
-          <span data-lang-block="en"><strong>Media coverage</strong> — national feature on the new generation of Mexican women working in the space sector (<em>A21 / Aviación 21</em>), March 2024.</span>
+          <span data-lang-block="es"><strong>Google Cloud Skills Boost</strong> — <em>Create and Manage Cloud Resources</em> y <em>Cloud Computing Fundamentals</em>.</span>
+          <span data-lang-block="en"><strong>Google Cloud Skills Boost</strong> — <em>Create and Manage Cloud Resources</em> and <em>Cloud Computing Fundamentals</em>.</span>
         </li>
       </ul>
 
-      <h3 class="subhead" data-lang-block="es">Habilidades técnicas e idiomas</h3>
-      <h3 class="subhead" data-lang-block="en">Technical skills and languages</h3>
+      <h3 class="subhead" data-lang-block="es">Habilidades técnicas</h3>
+      <h3 class="subhead" data-lang-block="en">Technical skills</h3>
       <div class="skills">
         <div class="skill-group">
           <h4 data-lang-block="es">Cómputo científico</h4><h4 data-lang-block="en">Scientific computing</h4>
@@ -929,11 +1424,169 @@
           <p data-lang-block="en">Vector databases · retrieval-augmented generation pipelines · evaluation of language-model outputs</p>
         </div>
         <div class="skill-group">
-          <h4 data-lang-block="es">Documentación e idiomas</h4><h4 data-lang-block="en">Documentation and languages</h4>
-          <p>LaTeX · Mathematica · Excel <span data-lang-block="es">(avanzado)</span><span data-lang-block="en">(advanced)</span></p>
-          <p><span data-lang-block="es">Español (nativo) · Inglés (C1; TOEFL iBT 96/120) · Francés (A1) · Japonés (A2)</span><span data-lang-block="en">Spanish (native) · English (C1; TOEFL iBT 96/120) · French (A1) · Japanese (A2)</span></p>
+          <h4 data-lang-block="es">Documentación y análisis</h4><h4 data-lang-block="en">Documentation and analysis</h4>
+          <p data-lang-block="es">LaTeX · Mathematica · Microsoft Excel (avanzado) · PowerPoint · redacción de informes técnicos</p>
+          <p data-lang-block="en">LaTeX · Mathematica · Microsoft Excel (advanced) · PowerPoint · technical report writing</p>
         </div>
       </div>
+
+      <h3 class="subhead" data-lang-block="es">Idiomas</h3>
+      <h3 class="subhead" data-lang-block="en">Languages</h3>
+      <p class="idiomas"><span data-lang-block="es">Español (nativo) · Inglés (C1; TOEFL iBT 96/120, mayo de 2025) · Francés (A1) · Japonés (A2)</span><span data-lang-block="en">Spanish (native) · English (C1; TOEFL iBT 96/120, May 2025) · French (A1) · Japanese (A2)</span></p>
+    </div>
+  </section>
+
+  <!-- ══════════════ DISTINCIONES ══════════════ -->
+  <section class="section" id="distinciones">
+    <div class="wrap">
+      <h2 class="section-title">
+        <span data-lang-block="es">Distinciones</span><span data-lang-block="en">Honors and awards</span>
+      </h2>
+
+      <h3 class="subhead" data-lang-block="es">Premios y reconocimientos</h3>
+      <h3 class="subhead" data-lang-block="en">Prizes and distinctions</h3>
+      <ul class="awards">
+        <li>
+          <span class="aw-year">2026</span>
+          <span data-lang-block="es"><strong>Mención Honorífica, Premio Mixbaal 2026</strong> — premio nacional a la mejor tesis de licenciatura en matemáticas aplicadas, otorgado por la Sociedad Mexicana de Computación Científica y sus Aplicaciones (SMCCA) en el marco de la XXXIV Escuela Nacional de Optimización y Análisis Numérico; seleccionada entre trece tesis evaluadas a nivel nacional.</span>
+          <span data-lang-block="en"><strong>Honorable Mention, Premio Mixbaal 2026</strong> — national prize for the best undergraduate thesis in applied mathematics, awarded by the Sociedad Mexicana de Computación Científica y sus Aplicaciones (SMCCA) within the XXXIV National School of Optimization and Numerical Analysis; selected from among thirteen theses evaluated nationally.</span>
+        </li>
+        <li>
+          <span class="aw-year">2025</span>
+          <span data-lang-block="es"><strong>Premio a la Mejor Tesis de Licenciatura 2025</strong> — Instituto de Ciencias Nucleares (ICN), UNAM. Premio institucional anual, otorgado en tres categorías (licenciatura, maestría y doctorado); única galardonada en la categoría de licenciatura.</span>
+          <span data-lang-block="en"><strong>Best Undergraduate Thesis Award 2025</strong> — Instituto de Ciencias Nucleares (ICN), UNAM. Annual institutional prize awarded in three categories (undergraduate, master's and doctoral); sole recipient in the undergraduate category.</span>
+        </li>
+        <li>
+          <span class="aw-year">2025</span>
+          <span data-lang-block="es"><strong>Mención Honorífica</strong> en el examen profesional — Facultad de Ciencias, UNAM, junio de 2025.</span>
+          <span data-lang-block="en"><strong>Mención Honorífica</strong> (Highest Honors distinction) at the thesis defense — Facultad de Ciencias, UNAM, June 2025.</span>
+        </li>
+        <li>
+          <span class="aw-year">2024</span>
+          <span data-lang-block="es"><strong>Premio a la Excelencia Académica «Justa Hernández Farfán»</strong> — Alcaldía Tlalpan, Ciudad de México, marzo de 2024.</span>
+          <span data-lang-block="en"><strong>“Justa Hernández Farfán” Academic Excellence Award</strong> — Alcaldía Tlalpan, Mexico City, March 2024.</span>
+        </li>
+        <li>
+          <span class="aw-year">2020</span>
+          <span data-lang-block="es"><strong>Mención honorífica</strong> por la presentación en equipo sobre fractales implementados en <em>Mathematica</em>, en el simposio del Taller para Jóvenes Mujeres hacia la Ciencia, Asociación de Mujeres en la Ciencia y la Tecnología «Alejandra Jáidar».</span>
+          <span data-lang-block="en"><strong>Honorable Mention</strong> for the team symposium presentation on fractals implemented in <em>Mathematica</em>, Workshop for Young Women Towards Science, “Alejandra Jáidar” Association of Women in Science and Technology, 2020.</span>
+        </li>
+        <li>
+          <span class="aw-year">2018</span>
+          <span data-lang-block="es"><strong>Primer lugar</strong> en el concurso de proyecto final de la Tercera Escuela de Verano en Programación, ENES Morelia, UNAM, julio de 2018.</span>
+          <span data-lang-block="en"><strong>First Place</strong> in the final-project competition of the Third Summer School in Programming, ENES Morelia, UNAM, July 2018.</span>
+        </li>
+      </ul>
+
+      <h3 class="subhead" data-lang-block="es">Competencias aeroespaciales (resultados de equipo)</h3>
+      <h3 class="subhead" data-lang-block="en">Aerospace competitions (team results)</h3>
+      <ul class="awards">
+        <li>
+          <span class="aw-year">2024</span>
+          <span data-lang-block="es"><strong>Segundo lugar — Spaceport America Cup</strong>, Nuevo México, EE.&nbsp;UU. Cohete de motor híbrido <em>Xitle II</em>, apogeo 6.5&nbsp;km, entre 152 equipos internacionales. Primer equipo estudiantil mexicano en volar un vehículo de motor híbrido y en ser premiado en la mayor competencia intercolegial de ingeniería de cohetes del mundo.</span>
+          <span data-lang-block="en"><strong>Second Place — Spaceport America Cup</strong>, New Mexico, USA. Hybrid-motor rocket <em>Xitle II</em>, apogee 6.5&nbsp;km, competing against 152 international teams. First Mexican student team to fly a hybrid-motor vehicle and to be awarded in the world's largest intercollegiate rocket engineering competition.</span>
+        </li>
+        <li>
+          <span class="aw-year">2023</span>
+          <span data-lang-block="es"><strong>Tercer lugar en la categoría híbrido/líquido y quinto lugar en diseño — Spaceport America Cup</strong>, Nuevo México, EE.&nbsp;UU. Cohete híbrido supersónico <em>Xitle</em>, apogeo de diseño 9&nbsp;km; primera participación mexicana en la categoría de propulsión híbrida de 9 kilómetros, entre más de 150 equipos internacionales.</span>
+          <span data-lang-block="en"><strong>Third Place in the hybrid/liquid category and Fifth Place in design — Spaceport America Cup</strong>, New Mexico, USA. Supersonic hybrid-motor rocket <em>Xitle</em>, design apogee 9&nbsp;km; first Mexican entry in the 9-kilometre hybrid propulsion category, competing against more than 150 international teams.</span>
+        </li>
+        <li>
+          <span class="aw-year">2023</span>
+          <span data-lang-block="es"><strong>Premio a la Excelencia Técnica — ENMICE 2023</strong>, Encuentro Nacional Mexicano de Ingeniería en Cohetería Experimental, con el cohete <em>Komodo AP</em>.</span>
+          <span data-lang-block="en"><strong>Technical Excellence Award — ENMICE 2023</strong>, Mexican National Meeting of Experimental Rocketry Engineering, with the rocket <em>Komodo AP</em>.</span>
+        </li>
+        <li>
+          <span class="aw-year">2022</span>
+          <span data-lang-block="es"><strong>Primer lugar nacional y Premio a la Excelencia Técnica — ENMICE 2022</strong>, con el cohete de motor sólido <em>Insurgente</em>, apogeo de diseño 3&nbsp;km.</span>
+          <span data-lang-block="en"><strong>First Place National and Technical Excellence Award — ENMICE 2022</strong>, with the solid-motor rocket <em>Insurgente</em>, design apogee 3&nbsp;km.</span>
+        </li>
+        <li>
+          <span class="aw-year">2022</span>
+          <span data-lang-block="es"><strong>Segundo lugar de categoría y tercero general — Latin American Space Challenge 2022</strong>, con el cohete <em>Insurgente</em>.</span>
+          <span data-lang-block="en"><strong>Second Place in category and Third Place overall — Latin American Space Challenge 2022</strong>, with the rocket <em>Insurgente</em>.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════ DIVULGACIÓN ══════════════ -->
+  <section class="section" id="divulgacion">
+    <div class="wrap">
+      <h2 class="section-title">
+        <span data-lang-block="es">Divulgación y medios</span><span data-lang-block="en">Outreach and media</span>
+      </h2>
+
+      <h3 class="subhead" data-lang-block="es">Servicio y divulgación</h3>
+      <h3 class="subhead" data-lang-block="en">Service and public engagement</h3>
+      <ul class="schools">
+        <li>
+          <span class="aw-year">2023 · 2021</span>
+          <span data-lang-block="es"><strong>Feria Aeroespacial México (FAMEX)</strong>, Santa Lucía, septiembre de 2021 y marzo de 2023 — presentación del trabajo de Propulsión UNAM como parte de la delegación de la UNAM, en colaboración con la Agencia Espacial Mexicana (AEM).</span>
+          <span data-lang-block="en"><strong>Mexican Aerospace Fair (FAMEX)</strong>, Santa Lucía, September 2021 and March 2023 — presented the work of Propulsión UNAM as part of the UNAM delegation, in collaboration with the Mexican Space Agency (AEM).</span>
+        </li>
+        <!-- ⚠ Las tres entradas de abajo están incompletas en el CV (marcadas [TBC]).
+             Las publico con lo que sí está confirmado y sin inventar fechas ni
+             cifras. Cuando tengas los datos, añádelos y quita este comentario:
+               · Matemáticas a Distancia — fechas y qué curso o material hiciste
+               · Noche de las Estrellas — año(s), sede y tu papel
+               · Pi Day — año(s) y tamaño aproximado del público -->
+        <li>
+          <span class="aw-year">—</span>
+          <span data-lang-block="es"><strong>Matemáticas a Distancia</strong>, Facultad de Ciencias, UNAM — colaboradora de servicio social en una plataforma abierta de cursos gratuitos de matemáticas de nivel universitario (COMALes y mini-COMALes, con materiales audiovisuales, ejercicios y evaluaciones interactivas organizados según el plan de estudios oficial de Matemáticas), desarrollada por profesorado y estudiantes bajo el programa UNAM-DGAPA-PAPIME PE104721. <a href="https://www.mdistancia.com/" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Matemáticas a Distancia</strong>, Facultad de Ciencias, UNAM — social service collaborator on an open platform of free university-level mathematics courses (COMALes and mini-COMALes, with audiovisual materials, exercises and interactive assessments organized along the official Mathematics curriculum), developed jointly by faculty and students under the UNAM-DGAPA-PAPIME programme PE104721. <a href="https://www.mdistancia.com/" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">—</span>
+          <span data-lang-block="es"><strong>Noche de las Estrellas</strong> — voluntaria en el mayor festival anual de divulgación astronómica y científica de México, atendiendo actividades para el público general.</span>
+          <span data-lang-block="en"><strong>Noche de las Estrellas</strong> — volunteer at Mexico's largest annual astronomy and science outreach festival, staffing activities for the general public.</span>
+        </li>
+        <li>
+          <span class="aw-year">—</span>
+          <span data-lang-block="es"><strong>Día de Pi</strong> — Liceo Mexicano Japonés, Ciudad de México. Conferencias de divulgación sobre matemáticas y sus aplicaciones para estudiantes de secundaria y bachillerato.</span>
+          <span data-lang-block="en"><strong>Pi Day</strong> — Liceo Mexicano Japonés, Mexico City. Public-engagement lectures on mathematics and its applications for secondary and high-school students.</span>
+        </li>
+      </ul>
+
+      <h3 class="subhead" data-lang-block="es">Cobertura en medios y reconocimiento institucional</h3>
+      <h3 class="subhead" data-lang-block="en">Media coverage and institutional recognition</h3>
+      <ul class="schools medios">
+        <li>
+          <span class="aw-year">2026</span>
+          <span data-lang-block="es"><strong>El Universal — <em>Generación Universitaria</em></strong> (sección de educación superior), 30 de junio de 2026 — «¿Sigue importando la tesis? El requisito universitario que ya no convence a todos», por Israel Rivera. <strong>Entrevistada como voz experta</strong> en un debate nacional sobre el valor de la tesis como vía de titulación: las habilidades que desarrolla, la elección del formato y el papel del asesor. <a href="https://www.generacionuniversitaria.com.mx/campus/sigue-importando-la-tesis-el-requisito-universitario-que-ya-no-convence-a-todos" target="_blank" rel="noopener">Leer&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>El Universal — <em>Generación Universitaria</em></strong> (higher education section), 30 June 2026 — “¿Sigue importando la tesis? El requisito universitario que ya no convence a todos”, by Israel Rivera. <strong>Interviewed as an expert voice</strong> in a national debate on the value of the thesis as a graduation route, discussing the skills it develops, the choice of format and the role of the advisor. <a href="https://www.generacionuniversitaria.com.mx/campus/sigue-importando-la-tesis-el-requisito-universitario-que-ya-no-convence-a-todos" target="_blank" rel="noopener">Read&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2026</span>
+          <span data-lang-block="es"><strong>Sociedad Mexicana de Computación Científica y sus Aplicaciones (SMCCA)</strong> — anuncio oficial de los resultados del Premio Mixbaal 2026. <a href="https://enoan-emmn-2025.eventos.cimat.mx/sites/default/files/enoan-emmn-2025/Carta-ganadores-premio-MIxbaal.pdf" target="_blank" rel="noopener">Acta&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Sociedad Mexicana de Computación Científica y sus Aplicaciones (SMCCA)</strong> — official announcement of the results of the Premio Mixbaal 2026. <a href="https://enoan-emmn-2025.eventos.cimat.mx/sites/default/files/enoan-emmn-2025/Carta-ganadores-premio-MIxbaal.pdf" target="_blank" rel="noopener">Announcement&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2025</span>
+          <span data-lang-block="es"><strong>Instituto de Ciencias Nucleares, UNAM</strong> — anuncio del Premio a la Mejor Tesis de Licenciatura, publicado en el registro oficial de personas premiadas del Instituto. <a href="https://www.nucleares.unam.mx/premios/mejor-tesis/personas-premiadas.php" target="_blank" rel="noopener">Registro&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Instituto de Ciencias Nucleares, UNAM</strong> — announcement of the Best Undergraduate Thesis Award, published in the Institute's official register of awardees. <a href="https://www.nucleares.unam.mx/premios/mejor-tesis/personas-premiadas.php" target="_blank" rel="noopener">Register&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2025</span>
+          <span data-lang-block="es"><strong>Facultad de Ciencias, UNAM</strong> (comunicación institucional), junio de 2025 — anuncio público del examen profesional y la Mención Honorífica. <a href="https://www.facebook.com/fcienciasunam/posts/1045053027830564" target="_blank" rel="noopener">Publicación&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Facultad de Ciencias, UNAM</strong> (institutional communications), June 2025 — public announcement of the thesis defense and <em>Mención Honorífica</em>. <a href="https://www.facebook.com/fcienciasunam/posts/1045053027830564" target="_blank" rel="noopener">Post&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2024</span>
+          <span data-lang-block="es"><strong>Facultad de Ciencias, UNAM</strong> (noticias institucionales), 2024 — «Propulsión UNAM, segundo lugar en la Spaceport America Cup 2024», sobre el premio internacional del equipo, con el nombre de las y los estudiantes participantes de la Facultad de Ciencias. <a href="https://www.fciencias.unam.mx/noticias/2024/propulsion-unam-segundo-lugar-spaceport-america-cup-2024" target="_blank" rel="noopener">Leer&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>Facultad de Ciencias, UNAM</strong> (institutional news), 2024 — “Propulsión UNAM, segundo lugar en la Spaceport America Cup 2024”, reporting the team's international award and naming the participating students of the Faculty of Sciences. <a href="https://www.fciencias.unam.mx/noticias/2024/propulsion-unam-segundo-lugar-spaceport-america-cup-2024" target="_blank" rel="noopener">Read&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2024</span>
+          <span data-lang-block="es"><strong>A21 / Aviación 21</strong> (revista aeroespacial nacional), 11 de marzo de 2024 — «8M: Nuevas generaciones de mujeres con mirada en el espacio». Reportaje sobre la nueva generación de mexicanas en el sector espacial. <a href="https://a21.com.mx/aeronautica/2024/03/11/8m-nuevas-generaciones-de-mujeres-con-mirada-en-el-espacio" target="_blank" rel="noopener">Leer&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>A21 / Aviación 21</strong> (national aerospace magazine), 11 March 2024 — “8M: Nuevas generaciones de mujeres con mirada en el espacio”. Feature on the new generation of Mexican women working in the space sector. <a href="https://a21.com.mx/aeronautica/2024/03/11/8m-nuevas-generaciones-de-mujeres-con-mirada-en-el-espacio" target="_blank" rel="noopener">Read&nbsp;↗</a></span>
+        </li>
+        <li>
+          <span class="aw-year">2023</span>
+          <span data-lang-block="es"><strong>El Universal — <em>Metrópoli</em></strong>, 18 de julio de 2023 — «Cuatro alumnos espaciales: crean cohete y logran quinto lugar internacional», por Frida Sánchez. Perfil de las y los cuatro estudiantes de la UNAM detrás del cohete <em>Xitle</em>, reconocidos por la Alcaldía Tlalpan; incluye declaraciones suyas sobre la capacidad tecnológica de México. <a href="https://www.eluniversal.com.mx/metropoli/demostramos-que-tenemos-capacidad/" target="_blank" rel="noopener">Leer&nbsp;↗</a></span>
+          <span data-lang-block="en"><strong>El Universal — <em>Metrópoli</em></strong>, 18 July 2023 — “Cuatro alumnos espaciales: crean cohete y logran quinto lugar internacional”, by Frida Sánchez. Profile of the four UNAM students behind the <em>Xitle</em> rocket, recognized by the Tlalpan borough; includes her statements on Mexico's technological capacity. <a href="https://www.eluniversal.com.mx/metropoli/demostramos-que-tenemos-capacidad/" target="_blank" rel="noopener">Read&nbsp;↗</a></span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -952,6 +1605,10 @@
           <a href="mailto:nmejia30@ciencias.unam.mx">nmejia30@ciencias.unam.mx</a>
         </div>
         <div>
+          <span class="c-label" data-lang-block="es">Correo alterno</span><span class="c-label" data-lang-block="en">Alternate e-mail</span>
+          <a href="mailto:natalia.mejbau@gmail.com">natalia.mejbau@gmail.com</a>
+        </div>
+        <div>
           <span class="c-label">ORCID</span>
           <a href="https://orcid.org/0009-0004-6119-9938" target="_blank" rel="noopener">0009-0004-6119-9938</a>
         </div>
@@ -964,13 +1621,44 @@
           <a href="https://linkedin.com/in/nataliamejia3008" target="_blank" rel="noopener">in/nataliamejia3008</a>
         </div>
       </div>
+
     </div>
   </section>
 
   <footer class="sheet-foot">
+    <!-- Pasa cada medio minuto y se va. Con prefers-reduced-motion
+         se queda estacionado a la izquierda. -->
+    <svg class="gatobus" viewBox="0 0 220 96" aria-hidden="true" focusable="false">
+      <g class="patas">
+        <g class="pata" stroke-linecap="round">
+          <path d="M46 74 v 14"/><path d="M74 74 v 16"/><path d="M102 74 v 14"/>
+          <path d="M130 74 v 16"/><path d="M158 74 v 14"/><path d="M182 74 v 15"/>
+        </g>
+      </g>
+      <!-- cuerpo -->
+      <path class="carro" d="M36 76 C 18 76, 8 62, 8 46 C 8 28, 22 16, 44 16 h 130 c 22 0, 34 12, 34 30 c 0 18, -12 30, -30 30 z"/>
+      <!-- orejas -->
+      <path class="carro" d="M30 20 l -6 -18 l 22 10 z"/>
+      <path class="carro" d="M62 14 l 2 -18 l 18 16 z"/>
+      <!-- ventanillas -->
+      <g class="ventana">
+        <rect x="96" y="30" width="26" height="20" rx="4"/>
+        <rect x="130" y="30" width="26" height="20" rx="4"/>
+        <rect x="164" y="30" width="24" height="20" rx="4"/>
+      </g>
+      <!-- cara -->
+      <circle class="ojo-g" cx="34" cy="38" r="10"/>
+      <circle class="ojo-g" cx="58" cy="36" r="10"/>
+      <circle class="pupila-g" cx="34" cy="38" r="4.4"/>
+      <circle class="pupila-g" cx="58" cy="36" r="4.4"/>
+      <path class="oscuro" d="M46 50 c 5 0, 7 3, 7 5 c 0 3, -3 5, -7 5 c -4 0, -7 -2, -7 -5 c 0 -2, 2 -5, 7 -5 z"/>
+      <!-- cola -->
+      <path class="cola" d="M204 60 c 14 -4, 18 -14, 14 -22 c -3 -6, -11 -4, -11 3"/>
+    </svg>
+
     <p>© <span id="year">2026</span> Natalia Edith Mejía Bautista</p>
-    <p class="footer-note" data-lang-block="es">Compuesto en Computer Modern, como se debe.</p>
-    <p class="footer-note" data-lang-block="en">Typeset in Computer Modern, as one does.</p>
+    <p class="footer-note" data-lang-block="es">Hecho a mano: sin marcos, sin compilación y sin pedirle nada a ningún servidor.</p>
+    <p class="footer-note" data-lang-block="en">Handmade: no frameworks, no build step, no requests to anyone's server.</p>
   </footer>
 </main>
 

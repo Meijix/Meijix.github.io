@@ -1,10 +1,21 @@
 /* ============================================================
    Natalia Edith Mejía Bautista — sitio personal académico
-   El sitio está tipografiado como un artículo: Computer Modern,
-   secciones y figuras numeradas, hoja de papel sobre azul marino.
+   ------------------------------------------------------------
+   Un cuaderno de campo abierto sobre una ladera.
+
+   La estructura sigue siendo la de un artículo —secciones,
+   figuras y bibliografía numeradas por contadores CSS— pero la
+   superficie es acuarela: cielo, colina, papel crema y bellota.
+
+   Las ilustraciones son dibujos originales de homenaje, hechos
+   en SVG dentro del HTML; no hay imágenes externas ni peticiones
+   a ningún servidor.
    ============================================================ */
 
-/* ---------- Computer Modern (SIL Open Font License) ---------- */
+/* ---------- Computer Modern (SIL Open Font License) ----------
+   Se conserva para las etiquetas de las figuras matemáticas:
+   los dibujos son de acuarela, pero la matemática sigue
+   compuesta en la letra de imprenta que le corresponde. */
 @font-face {
   font-family: "CMU Serif"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("assets/fonts/cmu-serif-500-roman.woff2") format("woff2");
@@ -26,635 +37,961 @@
   src: url("assets/fonts/cmu-typewriter-text-500-roman.woff2") format("woff2");
 }
 
+/* ============================================================
+   1. Paleta — acuarela de ladera
+   ============================================================ */
 :root {
-  /* marca */
-  --navy-900: #06121f;
-  --navy-800: #0b1f3a;
-  --navy-700: #12315b;
-  --navy-500: #2a4d7f;
-  --gold:     #c6a15b;
-  --gold-dim: #9c7c34;
+  /* cielo y aire */
+  --cielo-alto:  #9cc6e0;
+  --cielo-bajo:  #dcebef;
+  --nube:        #fdfcf7;
+  --lluvia:      #b6d1e2;
 
-  /* superficie clara: hoja de papel sobre escritorio azul */
-  --desk:      #1b2c44;
-  --paper:     #fbf9f4;
-  --ink:       #16202e;
-  --ink-soft:  #333d4d;
-  --ink-faint: #58616f;
-  --rule:      #cfc8b8;
+  /* tierra */
+  --colina-lejos: #a6c5ab;
+  --colina-media: #7ba37c;
+  --colina-cerca: #5c8259;
+  --bosque:       #2f4a38;
+  --hoja:         #6e9a62;
+  --musgo:        #8fae7c;
 
-  --accent:  var(--gold-dim);
-  --heading: var(--navy-800);
+  /* madera y criaturas */
+  --bellota:      #a9713f;
+  --bellota-luz:  #c99a63;
+  --hollin:       #232830;
+  --gris:         #8d9196;   /* el espíritu del bosque */
+  --gris-claro:   #b9bcc0;
 
-  --serif: "CMU Serif", "Latin Modern Roman", "Iowan Old Style", Georgia, serif;
+  /* papel y tinta */
+  --paper:     #fbf7ec;
+  --paper-2:   #f3eddd;
+  --ink:       #2b3a33;
+  --ink-soft:  #45544a;
+  --ink-faint: #626e66;
+  --rule:      #ddd7c5;
+
+  /* Un dibujo y un texto no piden lo mismo: una hoja verde clara sobre
+     el papel es bonita, pero un epígrafe del mismo verde no se lee.
+     Estos dos son las versiones «de tinta» de la bellota y de la hoja,
+     oscurecidas conservando el tono hasta cumplir WCAG AA (4.5) tanto
+     sobre el papel como sobre las tarjetas. Los dibujos siguen usando
+     --bellota y --hoja. */
+  --bellota-txt: #906136;
+  --verde-txt:   #527349;
+
+  --accent:  var(--bellota-txt);
+  --heading: var(--bosque);
+
+  /* Storybook humanista para leer; redonda para las etiquetas;
+     Computer Modern sólo dentro de las figuras. */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans:  ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
   --mono:  "CMU Typewriter", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --math:  "CMU Serif", "Latin Modern Roman", Georgia, serif;
 
-  --sheet: 60rem;      /* ancho de la hoja */
-  --measure: 36em;     /* medida de lectura del cuerpo de texto */
+  --sheet: 62rem;      /* ancho del cuaderno */
+  --measure: 36em;     /* medida de lectura */
   --pad: clamp(1.25rem, 5vw, 4.5rem);
   --ease: cubic-bezier(.22, .61, .36, 1);
+  --radio: 14px;
 }
 
+/* ---------- noche: el bosque sigue ahí, con la luz apagada ---------- */
 html[data-theme="dark"] {
-  --desk:      #04101c;
-  --paper:     #0c1b2e;
-  --ink:       #e9edf3;
-  --ink-soft:  #c3cede;
-  --ink-faint: #94a2b5;
-  --rule:      #23395a;
-  --accent:    var(--gold);
-  --heading:   #f3efe6;
+  --cielo-alto:  #0c1524;
+  --cielo-bajo:  #1d2f42;
+  --nube:        #2b3c50;
+  --lluvia:      #43617a;
+
+  --colina-lejos: #223a3c;
+  --colina-media: #1a2e2c;
+  --colina-cerca: #142522;
+  --bosque:       #0d1815;
+  --hoja:         #82ab73;
+  --musgo:        #5f7d57;
+
+  --bellota:     #d5a670;
+  --bellota-luz: #e6c193;
+  --hollin:      #080b10;
+  --gris:        #626a73;
+  --gris-claro:  #838b94;
+
+  --paper:     #14201c;
+  --paper-2:   #1b2823;
+  --ink:       #e9efe6;
+  --ink-soft:  #c4d0c5;
+  --ink-faint: #94a497;
+  --rule:      #2c3d34;
+
+  /* De noche el contraste ya sobra (6.4 el peor), así que la tinta
+     vuelve a ser el mismo color del dibujo. */
+  --bellota-txt: var(--bellota);
+  --verde-txt:   var(--hoja);
+
+  --accent:  var(--bellota-txt);
+  --heading: #f1f5ea;
 }
 
-/* ---------- base ---------- */
+/* ============================================================
+   2. Base
+   ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--desk);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(1.06rem, 1rem + .3vw, 1.19rem);
-  line-height: 1.62;
+  font-size: clamp(1.04rem, 1rem + .28vw, 1.16rem);
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+
+  /* El cielo: nunca es un color plano. Va fijo, así que la hoja
+     parece deslizarse por delante del paisaje. */
+  background:
+    radial-gradient(120% 60% at 50% 100%, color-mix(in srgb, var(--colina-lejos) 55%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, var(--cielo-alto) 0%, var(--cielo-bajo) 72%, color-mix(in srgb, var(--cielo-bajo) 70%, var(--colina-lejos)) 100%);
+  background-attachment: fixed;
 }
 
-h1, h2, h3, h4 { font-family: var(--serif); color: var(--heading); font-weight: 700; line-height: 1.22; margin: 0 0 .4em; }
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--heading); font-weight: 700; line-height: 1.24; margin: 0 0 .4em; }
 p { margin: 0 0 .95em; }
 p:last-child { margin-bottom: 0; }
 strong { font-weight: 700; }
 
-a { color: var(--navy-700); text-decoration: none; }
-html[data-theme="dark"] a { color: #9dbde8; }
+a { color: var(--bosque); text-decoration: none; }
+html[data-theme="dark"] a { color: #a8ccb2; }
 
-/* Texto justificado con partición de palabras, como en un documento compuesto. */
 .justify { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 
-.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--navy-800); color: #fff; padding: .75rem 1.25rem; }
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--bosque); color: var(--paper);
+  font-family: var(--sans); padding: .75rem 1.25rem; border-radius: 0 0 8px 0;
+}
 .skip-link:focus { left: 0; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 
-/* ---------- idioma ---------- */
+/* ---------- idioma: dos versiones conviven, el CSS oculta una ---------- */
 html[data-lang="es"] [data-lang-block="en"],
 html[data-lang="en"] [data-lang-block="es"] { display: none !important; }
 
 /* ============================================================
-   Encabezado — barra de navegación sobre el escritorio
+   3. Encabezado — una rama de la que cuelga la navegación
    ============================================================ */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--desk) 92%, transparent);
-  backdrop-filter: saturate(140%) blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
-  color: #dbe3ee;
+  background: color-mix(in srgb, var(--cielo-bajo) 82%, transparent);
+  backdrop-filter: saturate(140%) blur(12px);
+  color: var(--bosque);
+  transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
 }
+html[data-theme="dark"] .site-header { color: #dfe8dd; }
+.site-header.is-stuck {
+  background: color-mix(in srgb, var(--cielo-bajo) 94%, transparent);
+  box-shadow: 0 6px 24px -18px rgba(20, 40, 30, .9);
+}
+
 .header-inner {
-  display: flex; align-items: center; gap: 1.5rem; min-height: 60px;
-  width: 100%; max-width: calc(var(--sheet) + 8rem); margin-inline: auto;
+  display: flex; align-items: center; gap: 1.5rem; min-height: 62px;
+  width: 100%; max-width: calc(var(--sheet) + 18rem); margin-inline: auto;
   padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
+/* La marca es un paraguas: el logotipo más pequeño posible que siga
+   contando la escena de la portada, en vez de ser una inicial. */
 .brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: inherit; }
-.brand-mark {
-  display: grid; place-items: center; width: 30px; height: 30px; flex: none;
-  border: 1px solid var(--gold); color: var(--gold);
-  font-family: var(--serif); font-size: .82rem; letter-spacing: .04em;
+.brand-mark { display: block; width: 24px; height: 28px; flex: none; }
+.brand-mark .cupula  { fill: var(--bellota); }
+.brand-mark .varilla { fill: none; stroke: var(--bosque); stroke-width: 2.2; stroke-linecap: round; }
+html[data-theme="dark"] .brand-mark .varilla { stroke: #86a98a; }
+/* Al pasar por encima da el brinco de quien esquiva un charco. */
+.brand:hover .brand-mark { animation: paraguas-brinco .5s var(--ease); }
+@keyframes paraguas-brinco {
+  40% { translate: 0 -5px; rotate: -8deg; }
+  70% { translate: 0 0;    rotate: 5deg; }
 }
-.brand-name { font-family: var(--serif); font-size: .98rem; color: #eef2f8; white-space: nowrap; }
+.brand-name { font-family: var(--serif); font-size: 1rem; color: inherit; white-space: nowrap; }
 
-.site-nav { display: flex; gap: 1.25rem; }
+/* `overflow-x: auto` a todos los anchos, no sólo en móvil: con diez
+   entradas es la red que evita que el menú se coma el conmutador
+   de idioma si alguien tiene el texto más grande de lo normal. */
+.site-nav { display: flex; gap: .75rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.site-nav::-webkit-scrollbar { display: none; }
 .site-nav a {
-  position: relative; color: #a9b9cd;
-  font-family: var(--serif); font-size: .92rem;
-  font-variant: small-caps; letter-spacing: .05em;
-  padding: .3rem 0;
+  position: relative; color: color-mix(in srgb, currentColor 72%, transparent);
+  font-family: var(--sans); font-size: .78rem; font-weight: 600;
+  letter-spacing: .01em; padding: .3rem 0; white-space: nowrap;
+  transition: color .25s var(--ease);
 }
+/* El subrayado no es una recta: es una pincelada. */
 .site-nav a::after {
-  content: ""; position: absolute; left: 0; bottom: .12rem; height: 1px; width: 0;
-  background: var(--gold); transition: width .3s var(--ease);
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0;
+  background: var(--accent); border-radius: 2px; opacity: .75;
+  transition: width .32s var(--ease);
 }
-.site-nav a:hover, .site-nav a.is-active { color: #fff; }
+.site-nav a:hover, .site-nav a.is-active { color: var(--heading); }
 .site-nav a:hover::after, .site-nav a.is-active::after { width: 100%; }
 
-.header-tools { display: flex; align-items: center; gap: .45rem; }
+.header-tools { display: flex; align-items: center; gap: .4rem; }
 .lang-toggle, .theme-toggle {
-  font-family: var(--mono); font-size: .74rem; letter-spacing: .04em;
-  background: transparent; color: #8fa0b6;
-  border: 1px solid rgba(255, 255, 255, .18);
-  padding: .38rem .55rem; cursor: pointer; line-height: 1;
-  transition: border-color .25s var(--ease), color .25s var(--ease);
+  font-family: var(--sans); font-size: .74rem; font-weight: 700; letter-spacing: .03em;
+  background: color-mix(in srgb, var(--paper) 45%, transparent);
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bosque) 22%, transparent);
+  border-radius: 999px;
+  padding: .4rem .7rem; cursor: pointer; line-height: 1;
+  transition: border-color .25s var(--ease), color .25s var(--ease), background-color .25s var(--ease);
 }
-.lang-toggle:hover, .theme-toggle:hover { border-color: var(--gold); color: #fff; }
-.lang-sep { opacity: .4; margin: 0 .1rem; }
+.lang-toggle:hover, .theme-toggle:hover {
+  border-color: var(--accent); color: var(--heading);
+  background: color-mix(in srgb, var(--paper) 75%, transparent);
+}
+.lang-sep { opacity: .4; margin: 0 .12rem; }
 html[data-lang="es"] .lang-opt[data-on="es"],
-html[data-lang="en"] .lang-opt[data-on="en"] { color: #fff; }
-.theme-toggle { display: grid; place-items: center; padding: .34rem .4rem; }
+html[data-lang="en"] .lang-opt[data-on="en"] { color: var(--heading); }
+.theme-toggle { display: grid; place-items: center; padding: .38rem .45rem; }
 .theme-toggle svg { display: block; }
 html[data-theme="dark"] .icon-moon { display: none; }
 html:not([data-theme="dark"]) .icon-sun { display: none; }
 
 /* ============================================================
-   La hoja
+   4. El cuaderno
    ============================================================ */
 .sheet {
+  position: relative; z-index: 1;
   width: 100%; max-width: var(--sheet);
-  margin: clamp(1rem, 3vw, 2.5rem) auto;
+  margin: clamp(1rem, 3vw, 2.5rem) auto clamp(2rem, 6vw, 4rem);
   background: var(--paper);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 24px 60px -30px rgba(0, 0, 0, .8);
-  counter-reset: section figura;
+  border-radius: var(--radio);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .5) inset,
+    0 30px 70px -40px rgba(24, 46, 34, .85);
+  counter-reset: section figura cuadro;
+  overflow: hidden;   /* la escena de portada llega a los bordes */
 }
+html[data-theme="dark"] .sheet {
+  box-shadow: 0 0 0 1px rgba(233, 239, 230, .07), 0 30px 70px -40px #000;
+}
+
+/* Aguadas de acuarela en las esquinas, como papel ya pintado. */
+.sheet::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(50% 26% at 3% 34%,  color-mix(in srgb, var(--musgo)   16%, transparent) 0%, transparent 72%),
+    radial-gradient(46% 24% at 100% 58%, color-mix(in srgb, var(--bellota) 12%, transparent) 0%, transparent 72%),
+    radial-gradient(60% 22% at 86% 100%, color-mix(in srgb, var(--hoja)    14%, transparent) 0%, transparent 72%);
+}
+.sheet > * { position: relative; z-index: 1; }
+
 .wrap { padding-inline: var(--pad); }
 
-/* ---------- bloque de título, al modo de \maketitle ---------- */
-.titlepage {
-  padding: clamp(3rem, 8vw, 5.5rem) var(--pad) clamp(2rem, 4vw, 3rem);
-  text-align: center;
-  border-bottom: 1px solid var(--rule);
-}
-.paper-title {
-  font-size: clamp(2.1rem, 5.2vw, 3.2rem);
-  font-weight: 400; line-height: 1.12; letter-spacing: .005em;
-  margin-bottom: .5em;
-}
-.paper-affil { font-size: 1.05rem; color: var(--ink-soft); margin-bottom: .2em; }
-.paper-affil em { font-style: italic; }
-.paper-date { font-size: .98rem; color: var(--ink-faint); margin-bottom: 2.4rem; }
-.paper-date a { color: inherit; border-bottom: 1px solid var(--rule); }
-.paper-date a:hover { border-bottom-color: var(--accent); }
+/* ============================================================
+   5. Portada — la escena y el nombre
+   ============================================================ */
+.titlepage { padding: 0 0 clamp(2rem, 4vw, 3rem); text-align: center; }
 
-/* ---------- resumen ---------- */
-.abstract { max-width: 34rem; margin: 0 auto 1.6rem; text-align: left; }
+/* ---------- la escena ilustrada ---------- */
+.escena {
+  display: block; width: 100%;
+  height: clamp(210px, 30vw, 340px);
+  margin-bottom: clamp(1.6rem, 4vw, 2.6rem);
+}
+/* Se recorta por los lados en pantallas estrechas en vez de encogerse
+   —de eso se encarga el preserveAspectRatio="xMidYMax slice" del SVG—,
+   así el espíritu nunca queda del tamaño de un sello. */
+
+.escena .cielo-1 { stop-color: var(--cielo-alto); }
+.escena .cielo-2 { stop-color: var(--cielo-bajo); }
+.escena .astro   { fill: #fdf6df; opacity: .9; }
+html[data-theme="dark"] .escena .astro { fill: #f3ecd2; }
+/* El resplandor se desvanece: un disco plano se lee como un aro gris. */
+.escena .halo    { fill: url(#gHalo); }
+.escena .halo-1  { stop-color: #fdf6df; stop-opacity: .3; }
+.escena .halo-2  { stop-color: #fdf6df; stop-opacity: 0; }
+html[data-theme="dark"] .escena .halo-1 { stop-opacity: .22; }
+
+.escena .nube-e  { fill: var(--nube); opacity: .85; }
+.escena .colina-a { fill: var(--colina-lejos); }
+.escena .colina-b { fill: var(--colina-media); }
+.escena .colina-c { fill: var(--colina-cerca); }
+.escena .arbol   { fill: var(--bosque); opacity: .85; }
+.escena .copa    { fill: var(--colina-cerca); }
+.escena .tronco  { fill: var(--bosque); }
+.escena .hierba  { stroke: var(--bosque); stroke-width: 2; stroke-linecap: round; fill: none; opacity: .6; }
+.escena .poste   { fill: var(--bosque); opacity: .9; }
+.escena .cartel  { fill: var(--paper-2); stroke: var(--bosque); stroke-width: 2; }
+.escena .cartel-txt { fill: var(--bosque); font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+
+/* el espíritu */
+.escena .cuerpo   { fill: var(--gris); }
+.escena .vientre  { fill: var(--gris-claro); }
+.escena .marca    { stroke: var(--hollin); stroke-width: 2.6; stroke-linecap: round; fill: none; opacity: .55; }
+.escena .ojo      { fill: #fdfcf7; }
+.escena .pupila   { fill: var(--hollin); }
+.escena .nariz    { fill: var(--hollin); }
+.escena .bigote   { stroke: var(--hollin); stroke-width: 1.6; stroke-linecap: round; opacity: .5; fill: none; }
+.escena .hoja-sombrilla { fill: var(--hoja); }
+.escena .peciolo  { stroke: var(--bosque); stroke-width: 3.4; stroke-linecap: round; fill: none; }
+.escena .nervio   { stroke: var(--bosque); stroke-width: 1.6; stroke-linecap: round; fill: none; opacity: .35; }
+
+/* la figura pequeña con paraguas */
+.escena .paraguas { fill: var(--bellota); }
+.escena .mango    { stroke: var(--bosque); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.escena .persona  { fill: var(--bosque); }
+
+/* lluvia y cohete */
+.escena .gota    { stroke: var(--lluvia); stroke-width: 1.8; stroke-linecap: round; fill: none; opacity: .55; }
+.escena .estela  { stroke: var(--paper); stroke-width: 2.4; stroke-linecap: round; fill: none; opacity: .5; stroke-dasharray: 3 9; }
+html[data-theme="dark"] .escena .estela { stroke: #cddbe6; opacity: .4; }
+.escena .cohete  { fill: var(--paper); }
+html[data-theme="dark"] .escena .cohete { fill: #e6eef4; }
+.escena .llama   { fill: var(--bellota-luz); }
+.escena .duende  { fill: var(--hollin); opacity: .8; }
+.escena .duende-ojo { fill: #fdfcf7; }
+.escena .orilla  { fill: var(--paper); }
+
+/* --- animaciones de la escena --- */
+/* Parpadeo: los párpados son dos rectángulos del color del cuerpo
+   que bajan sobre el ojo. Es más creíble que encoger el ojo. */
+.escena .parpado { fill: var(--gris); transform-box: fill-box; transform-origin: top; scale: 1 0; animation: parpadear 6.5s ease-in-out infinite; }
+.escena .parpado-2 { animation-delay: .08s; }
+@keyframes parpadear {
+  0%, 92%, 100% { scale: 1 0; }
+  95%, 97%      { scale: 1 1; }
+}
+
+.escena .lluvia-g { animation: llover 1.15s linear infinite; }
+.escena .lluvia-g-2 { animation-duration: 1.55s; animation-delay: -.5s; }
+@keyframes llover {
+  from { transform: translateY(-26px); }
+  to   { transform: translateY(26px); }
+}
+
+.escena .vuelo { animation: ascender 14s ease-in-out infinite; }
+@keyframes ascender {
+  0%      { transform: translate(0, 40px); opacity: 0; }
+  12%     { opacity: 1; }
+  70%     { transform: translate(26px, -110px); opacity: 1; }
+  85%,100%{ transform: translate(34px, -160px); opacity: 0; }
+}
+
+.escena .respira { transform-box: fill-box; transform-origin: bottom center; animation: respirar 7s ease-in-out infinite; }
+@keyframes respirar {
+  0%, 100% { scale: 1 1; }
+  50%      { scale: 1.012 .994; }
+}
+
+/* ---------- el nombre y el resumen ---------- */
+.paper-title {
+  font-size: clamp(1.85rem, 5.2vw, 3.15rem);
+  font-weight: 400; line-height: 1.14;
+  margin: 0 var(--pad) .45em;
+}
+.paper-affil { font-size: 1.02rem; color: var(--ink-soft); margin: 0 var(--pad) .2em; }
+.paper-affil em { font-style: italic; }
+.paper-date {
+  font-family: var(--sans); font-size: .88rem; color: var(--ink-faint);
+  margin: 0 var(--pad) 2.2rem;
+}
+
+/* El resumen va sobre una tarjeta de papel algo más cálido, con
+   una bellota en el margen: es lo primero que se lee. */
+.abstract {
+  max-width: 36rem; margin: 0 auto 1.5rem; text-align: left;
+  background: var(--paper-2); border-radius: var(--radio);
+  padding: 1.4rem 1.6rem 1.5rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset;
+}
+@media (max-width: 640px) { .abstract { margin-inline: var(--pad); } }
 .abstract-head {
-  text-align: center; font-size: 1rem; font-weight: 700;
-  font-variant: small-caps; letter-spacing: .07em; margin-bottom: .7rem;
+  font-family: var(--sans); font-size: .78rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .6rem;
 }
 .abstract p { font-size: .99em; color: var(--ink-soft); }
 .abstract .qed { color: var(--accent); }
 
 .keywords {
-  max-width: 34rem; margin: 0 auto 2.2rem;
-  font-size: .92em; color: var(--ink-faint); text-align: left;
+  max-width: 36rem; margin: 0 auto 2rem; padding-inline: 1.6rem;
+  font-family: var(--sans); font-size: .82em; line-height: 1.7;
+  color: var(--ink-faint); text-align: left;
 }
-.keywords b { font-weight: 700; font-style: italic; color: var(--ink-soft); }
+@media (max-width: 640px) { .keywords { margin-inline: var(--pad); padding-inline: 0; } }
+.keywords b { font-weight: 700; color: var(--ink-soft); }
 
-.title-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-bottom: 1.2rem; }
+.title-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 0 var(--pad) 1.3rem; }
 .btn {
-  display: inline-block; padding: .5rem 1.15rem;
-  font-family: var(--serif); font-size: .95rem; font-variant: small-caps; letter-spacing: .05em;
-  border: 1px solid var(--navy-800);
-  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .58rem 1.25rem; border-radius: 999px;
+  font-family: var(--sans); font-size: .88rem; font-weight: 700; letter-spacing: .01em;
+  border: 1.5px solid var(--bosque);
+  transition: transform .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
 }
-.btn-primary { background: var(--navy-800); color: #fbf9f4; }
-.btn-primary:hover { background: var(--navy-700); border-color: var(--navy-700); }
-html[data-theme="dark"] .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--navy-900); }
-html[data-theme="dark"] .btn-primary:hover { background: #d8b775; border-color: #d8b775; }
-.btn-ghost { border-color: var(--rule); color: var(--ink-soft); font-variant: normal; font-family: var(--mono); font-size: .85rem; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--bosque); color: var(--paper); }
+.btn-primary:hover { background: color-mix(in srgb, var(--bosque) 82%, var(--hoja)); }
+html[data-theme="dark"] .btn-primary { background: var(--hoja); border-color: var(--hoja); color: #0e1a15; }
+html[data-theme="dark"] .btn-primary:hover { background: #94bb85; border-color: #94bb85; }
+.btn-ghost { border-color: var(--rule); color: var(--ink-soft); font-family: var(--mono); font-weight: 400; font-size: .84rem; }
 .btn-ghost:hover { border-color: var(--accent); color: var(--heading); }
 
 .title-links {
-  display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center;
-  list-style: none; margin: 0; padding: 0;
-  font-family: var(--mono); font-size: .82rem;
+  display: flex; flex-wrap: wrap; gap: 1.1rem; justify-content: center;
+  list-style: none; margin: 0 var(--pad); padding: 0;
+  font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .04em;
 }
-.title-links a { color: var(--ink-faint); border-bottom: 1px solid transparent; }
+.title-links a { color: var(--ink-faint); padding-bottom: 2px; border-bottom: 2px solid transparent; border-radius: 2px; }
 .title-links a:hover { color: var(--heading); border-bottom-color: var(--accent); }
 
 /* ============================================================
-   Secciones numeradas
+   6. Secciones numeradas
    ============================================================ */
-.section { padding: clamp(2.5rem, 5vw, 3.6rem) 0; border-bottom: 1px solid var(--rule); }
-.section:last-of-type { border-bottom: none; }
+.section { padding: clamp(2.6rem, 5vw, 3.8rem) 0; counter-reset: subsection; }
 
+/* El filete entre secciones es una rama con dos hojas, no una regla. */
+.section:not(:last-of-type)::after {
+  content: ""; display: block;
+  height: 26px; margin: clamp(2.4rem, 5vw, 3.4rem) auto 0; width: min(76%, 30rem);
+  background: var(--filete) center / contain no-repeat;
+  opacity: .75;
+}
+:root {
+  --filete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='26' viewBox='0 0 420 26'%3E%3Cg fill='none' stroke='%236e9a62' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 15 C 90 9, 150 17, 210 13 S 330 8, 412 14'/%3E%3C/g%3E%3Cg fill='%236e9a62'%3E%3Cpath d='M186 13 c -9 -9, -22 -9, -28 -2 c 7 8, 20 8, 28 2 z'/%3E%3Cpath d='M234 13 c 9 -9, 22 -9, 28 -2 c -7 8, -20 8, -28 2 z'/%3E%3C/g%3E%3Ccircle cx='210' cy='13' r='3.4' fill='%23a9713f'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] {
+  --filete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='26' viewBox='0 0 420 26'%3E%3Cg fill='none' stroke='%235f7d57' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 15 C 90 9, 150 17, 210 13 S 330 8, 412 14'/%3E%3C/g%3E%3Cg fill='%235f7d57'%3E%3Cpath d='M186 13 c -9 -9, -22 -9, -28 -2 c 7 8, 20 8, 28 2 z'/%3E%3Cpath d='M234 13 c 9 -9, 22 -9, 28 -2 c -7 8, -20 8, -28 2 z'/%3E%3C/g%3E%3Ccircle cx='210' cy='13' r='3.4' fill='%23d5a670'/%3E%3C/svg%3E");
+}
+
+/* El número de sección va suelto, sin figura detrás: la misma cifra
+   desnuda que llevan las subsecciones, para que los tres niveles se
+   lean como una sola numeración. */
 .section-title {
   counter-increment: section;
-  display: flex; align-items: baseline; gap: .8rem;
-  font-size: clamp(1.5rem, 3vw, 1.95rem); font-weight: 700;
-  margin-bottom: 1.6rem;
+  display: flex; align-items: baseline; gap: .7rem;
+  font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700;
+  margin-bottom: 1.7rem;
 }
 .section-title::before {
   content: counter(section);
-  font-weight: 700; color: var(--accent);
-  font-variant-numeric: lining-nums;
+  flex: none;
+  font-family: var(--sans); font-size: .58em; font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--accent);
 }
 
 .subhead {
-  font-size: 1.16rem; font-weight: 700; color: var(--heading);
-  margin: 2.4rem 0 1rem;
+  font-size: 1.14rem; font-weight: 700; color: var(--heading);
+  margin: 2.5rem 0 1rem;
 }
 .subhead::before {
   content: counter(section) "." counter(subsection) "\00a0\00a0";
-  counter-increment: subsection; color: var(--accent);
+  counter-increment: subsection;
+  font-family: var(--sans); font-size: .88em; color: var(--verde-txt);
 }
-.section { counter-reset: subsection; }
-.subhead:first-of-type { margin-top: 0; }
+/* Sólo se le quita el margen cuando va pegado al título de sección.
+   Con `:first-of-type` se lo quitaba también al primer epígrafe que
+   aparece después de otro contenido —Referencias, tras la rejilla de
+   contacto— y quedaba encima del párrafo anterior. */
+.section-title + .subhead { margin-top: 0; }
 
 /* ---------- figuras numeradas ---------- */
-.figura {
-  margin: 0 0 2rem; padding: 1.4rem 0 0;
-  text-align: center;
-}
+.figura { margin: 0 0 2.2rem; padding: 1.2rem 0 0; text-align: center; }
 .figura svg { display: block; margin: 0 auto; width: min(100%, 30rem); height: auto; }
 .figura figcaption {
   counter-increment: figura;
-  max-width: 34rem; margin: .9rem auto 0;
-  font-size: .88em; line-height: 1.5; color: var(--ink-faint); text-align: left;
+  max-width: 34rem; margin: 1rem auto 0;
+  font-size: .87em; line-height: 1.6; color: var(--ink-faint); text-align: left;
 }
 html[data-lang="es"] .figura figcaption::before { content: "Figura " counter(figura) ": "; }
 html[data-lang="en"] .figura figcaption::before { content: "Figure " counter(figura) ": "; }
-.figura figcaption::before { font-weight: 700; color: var(--ink-soft); }
+.figura figcaption::before { font-family: var(--sans); font-weight: 700; color: var(--verde-txt); }
 
-/* Trazo común de los diagramas: heredan el color del texto. */
+/* Trazo de los diagramas matemáticos. Siguen siendo diagramas
+   —líneas finas, letra de imprenta—, sólo cambia el tintero. */
 .dia { color: var(--ink-soft); }
-.dia .axis   { stroke: currentColor; stroke-width: 1; opacity: .55; fill: none; }
-.dia .curve  { stroke: var(--navy-700); stroke-width: 1.8; fill: none; }
-html[data-theme="dark"] .dia .curve { stroke: #8fb4e6; }
+.dia .axis    { stroke: currentColor; stroke-width: 1; opacity: .5; fill: none; }
+.dia .curve   { stroke: var(--bosque); stroke-width: 1.9; fill: none; stroke-linecap: round; }
+html[data-theme="dark"] .dia .curve { stroke: #93bd85; }
 .dia .curve-2 { stroke: var(--accent); stroke-width: 1.6; fill: none; stroke-dasharray: 4 4; }
-.dia .fill-a { fill: var(--navy-500); opacity: .16; }
-.dia .fill-b { fill: var(--accent); opacity: .24; }
-/* Sobre fondo oscuro el oro pesa más que el azul: se reequilibran. */
-html[data-theme="dark"] .dia .fill-a { opacity: .26; }
-html[data-theme="dark"] .dia .fill-b { opacity: .15; }
-.dia .edge   { stroke: var(--navy-700); stroke-width: 1.4; fill: none; }
-html[data-theme="dark"] .dia .edge { stroke: #8fb4e6; }
-.dia .node   { fill: var(--navy-800); }
-html[data-theme="dark"] .dia .node { fill: #cfe0f7; }
-.dia .node-o { fill: var(--paper); stroke: var(--navy-700); stroke-width: 1.4; }
-html[data-theme="dark"] .dia .node-o { stroke: #8fb4e6; }
-.dia .accent { stroke: var(--accent); }
+.dia .fill-a  { fill: var(--musgo); opacity: .28; }
+.dia .fill-b  { fill: var(--bellota); opacity: .26; }
+html[data-theme="dark"] .dia .fill-a { opacity: .3; }
+html[data-theme="dark"] .dia .fill-b { opacity: .22; }
+.dia .edge    { stroke: var(--bosque); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+html[data-theme="dark"] .dia .edge { stroke: #93bd85; }
+.dia .node    { fill: var(--bosque); }
+html[data-theme="dark"] .dia .node { fill: #b9d9ac; }
+.dia .node-o  { fill: var(--paper); stroke: var(--bosque); stroke-width: 1.5; }
+html[data-theme="dark"] .dia .node-o { stroke: #93bd85; }
+.dia .accent   { stroke: var(--accent); }
 .dia .accent-f { fill: var(--accent); }
-.dia text {
-  font-family: var(--serif); font-size: 13px; fill: var(--ink-soft);
-}
+.dia text { font-family: var(--math); font-size: 13px; fill: var(--ink-soft); }
 .dia text.lbl-i { font-style: italic; }
 .dia text.lbl-s { font-size: 11px; fill: var(--ink-faint); }
 .dia .tick { stroke: currentColor; stroke-width: 1; opacity: .45; }
 
-/* ---------- cuadro (tabla con reglas al modo booktabs) ---------- */
-.cuadro { margin: 0 0 2rem; }
+/* ---------- cuadros ---------- */
+/* Numerados por contador, igual que las figuras: hay más de uno. */
+.cuadro { counter-increment: cuadro; margin: 0 0 2rem; overflow-x: auto; }
 .cuadro table { width: 100%; border-collapse: collapse; font-size: .95em; }
 .cuadro thead th {
-  text-align: left; font-weight: 700; font-variant: small-caps; letter-spacing: .04em;
-  padding: .45rem .6rem; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule);
+  text-align: left; font-family: var(--sans); font-size: .76em; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint);
+  padding: .5rem .7rem; border-bottom: 1.5px solid var(--rule);
 }
-.cuadro tbody td { padding: .5rem .6rem; vertical-align: baseline; color: var(--ink-soft); }
-.cuadro tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
-.cuadro td.num { font-variant-numeric: lining-nums; color: var(--heading); white-space: nowrap; font-size: 1.05em; }
-.cuadro caption {
-  caption-side: bottom; text-align: left; font-size: .88em; color: var(--ink-faint);
-  padding-top: .7rem;
-}
-html[data-lang="es"] .cuadro caption::before { content: "Cuadro 1: "; font-weight: 700; color: var(--ink-soft); }
-html[data-lang="en"] .cuadro caption::before { content: "Table 1: "; font-weight: 700; color: var(--ink-soft); }
+.cuadro tbody td { padding: .6rem .7rem; vertical-align: baseline; color: var(--ink-soft); border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+.cuadro tbody tr:last-child td { border-bottom: 1.5px solid var(--rule); }
+.cuadro td.num { font-family: var(--sans); font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 1.08em; }
+.cuadro th.num-col { text-align: right; }
+/* El cuadro de cursos tiene cinco columnas: pide letra algo menor y
+   se desplaza en horizontal dentro de su caja si no cabe. */
+.cuadro-cursos table { font-size: .87em; min-width: 40rem; }
+.cuadro-cursos td.num { font-size: 1em; }
+.cuadro-cursos td:last-child, .cuadro-cursos th:last-child { text-align: right; }
+.cuadro caption { caption-side: bottom; text-align: left; font-size: .87em; color: var(--ink-faint); padding-top: .8rem; }
+html[data-lang="es"] .cuadro caption::before { content: "Cuadro " counter(cuadro) ": "; }
+html[data-lang="en"] .cuadro caption::before { content: "Table " counter(cuadro) ": "; }
+.cuadro caption::before { font-family: var(--sans); font-weight: 700; color: var(--verde-txt); }
 
-/* ---------- perfil ---------- */
+/* ============================================================
+   7. Bloques de contenido
+   ============================================================ */
 .profile-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .profile-text { max-width: var(--measure); }
 .profile-text p { color: var(--ink-soft); }
-.lede { font-size: 1.1em; color: var(--ink) !important; }
+.lede { font-size: 1.12em; color: var(--ink) !important; }
 
-/* ---------- entorno destacado, al modo de un enunciado ---------- */
+/* Enunciado destacado: hoja de papel con una rama al margen. */
 .statement {
-  border-left: 2px solid var(--accent);
-  padding: .1rem 0 .1rem 1.2rem; margin-bottom: 2rem;
+  position: relative;
+  background: var(--paper-2); border-radius: var(--radio);
+  padding: 1.2rem 1.4rem 1.3rem 1.6rem; margin-bottom: 2rem;
+  overflow: hidden;
 }
-.statement .tag {
-  font-variant: small-caps; letter-spacing: .06em; font-weight: 700;
-  color: var(--accent); font-size: .92em; margin-bottom: .25rem;
+.statement::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--hoja); opacity: .75;
 }
-.statement h3 { font-size: 1.16rem; font-style: italic; font-weight: 400; max-width: var(--measure); }
+.tag {
+  font-family: var(--sans); font-size: .72em; font-weight: 700;
+  letter-spacing: .11em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .35rem;
+}
+.statement h3 { font-size: 1.18rem; font-style: italic; font-weight: 400; max-width: var(--measure); }
 .statement p { color: var(--ink-soft); max-width: var(--measure); }
-.meta { font-size: .9em !important; color: var(--ink-faint) !important; margin-top: .7rem; }
+.meta { font-size: .89em !important; color: var(--ink-faint) !important; margin-top: .8rem; }
 
-/* ---------- bloques de contenido ---------- */
-.cards-4 { display: grid; grid-template-columns: 1fr; gap: 1.5rem 2.5rem; }
+.cards-4 { display: grid; grid-template-columns: 1fr; gap: 1.6rem 2.5rem; }
 @media (min-width: 720px) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.card h3 {
-  font-size: 1.05rem; font-weight: 700; margin-bottom: .25rem;
-}
+.card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: .3rem; }
 .card p { color: var(--ink-soft); font-size: .96em; }
-.card .tag { font-variant: small-caps; letter-spacing: .06em; color: var(--accent); font-weight: 700; font-size: .9em; margin-bottom: .2rem; }
+
+/* Cada tarjeta de investigación lleva su propia hoja de árbol. */
+.cards-4 .card > h3::before {
+  content: ""; display: inline-block; vertical-align: -1px;
+  width: 15px; height: 15px; margin-right: .45rem;
+  background: var(--hojita) center / contain no-repeat;
+}
+:root { --hojita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14 2 C 6 2, 2 6, 2 11 c 0 1.5, .5 2.6, 1 3 C 4 9, 8 6, 12 5 C 9 7, 5.5 9.5, 4.5 14.5 C 6 15, 8 14.6, 9.6 13.4 C 13 10.8, 14.4 6, 14 2 z' fill='%236e9a62'/%3E%3C/svg%3E"); }
+html[data-theme="dark"] { --hojita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14 2 C 6 2, 2 6, 2 11 c 0 1.5, .5 2.6, 1 3 C 4 9, 8 6, 12 5 C 9 7, 5.5 9.5, 4.5 14.5 C 6 15, 8 14.6, 9.6 13.4 C 13 10.8, 14.4 6, 14 2 z' fill='%2382ab73'/%3E%3C/svg%3E"); }
+
+/* ---------- citas en BibTeX ---------- */
+/* Plegadas por omisión: quien las quiere sabe buscarlas, y quien no,
+   no debería tropezarse con veinte líneas de llaves. */
+.cita { margin: .7rem 0 0; max-width: var(--measure); }
+.cita summary {
+  display: inline-flex; align-items: center; gap: .4rem; cursor: pointer;
+  font-family: var(--sans); font-size: .72em; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+  list-style: none;
+}
+.cita summary::-webkit-details-marker { display: none; }
+.cita summary::before {
+  content: ""; width: 0; height: 0; flex: none;
+  border: .3em solid transparent; border-left-color: currentColor;
+  transition: rotate .2s var(--ease);
+  transform-origin: 30% 50%;
+}
+.cita[open] summary::before { rotate: 90deg; }
+.cita summary:hover { color: var(--heading); }
+
+.cita-caja { position: relative; margin-top: .55rem; }
+.cita pre {
+  margin: 0; overflow-x: auto;
+  background: var(--paper-2); border-radius: 10px;
+  padding: .95rem 1.05rem;
+  font-family: var(--mono); font-size: .78em; line-height: 1.6;
+  color: var(--ink-soft);
+  -webkit-overflow-scrolling: touch;
+}
+.cita code { font: inherit; }
+.cita-copiar {
+  position: absolute; top: .5rem; right: .5rem;
+  font-family: var(--sans); font-size: .68rem; font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--ink-faint); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 999px;
+  padding: .28rem .7rem; cursor: pointer; line-height: 1;
+  transition: color .2s var(--ease), border-color .2s var(--ease);
+}
+.cita-copiar:hover { color: var(--heading); border-color: var(--accent); }
+.cita-copiar[data-ok] { color: var(--verde-txt); border-color: var(--verde-txt); }
+
+/* ---------- novedades ---------- */
+/* Una hoja marca cada entrada y un hilo verde las enhebra: es la única
+   lista del sitio que se lee de arriba abajo como una línea de tiempo. */
+.novedades { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.novedades li {
+  position: relative;
+  display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem;
+  padding: .85rem 0 .85rem 1.6rem;
+}
+.novedades li::before {
+  content: ""; position: absolute; left: 0; top: 1.05rem;
+  width: 13px; height: 13px;
+  background: var(--hojita) center / contain no-repeat;
+}
+.novedades li::after {
+  content: ""; position: absolute; left: 6px; top: 2.1rem; bottom: -.2rem;
+  border-left: 1px solid var(--rule);
+}
+.novedades li:last-child::after { display: none; }
+.nv-fecha { font-family: var(--sans); font-size: .84em; font-weight: 700; color: var(--accent); padding-top: .22rem; }
+.novedades p { font-size: .96em; color: var(--ink-soft); margin: 0; max-width: var(--measure); }
+.novedades a { border-bottom: 1px solid var(--rule); }
+.novedades a:hover { border-bottom-color: var(--accent); }
 
 /* ---------- bibliografía ---------- */
 .pubs { list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: bib; }
 .pub {
   counter-increment: bib;
-  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .6rem;
-  padding: .9rem 0;
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .7rem;
+  padding: 1rem 0;
 }
 .pub::before {
   content: "[" counter(bib) "]";
-  font-variant-numeric: lining-nums; color: var(--ink-faint); padding-top: .05rem;
+  font-family: var(--sans); font-size: .84em; font-weight: 700;
+  color: var(--ink-faint); padding-top: .25rem;
 }
-.pub-body h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: .2rem; max-width: var(--measure); }
-.pub-body p { font-size: .95em; color: var(--ink-soft); margin-bottom: .3rem; max-width: var(--measure); }
+.pub-body h3 { font-size: 1.06rem; font-weight: 700; line-height: 1.38; margin-bottom: .25rem; max-width: var(--measure); }
+.pub-body p { font-size: .95em; color: var(--ink-soft); margin-bottom: .35rem; max-width: var(--measure); }
 .authors { color: var(--ink) !important; }
 .venue { font-style: italic; color: var(--ink-faint) !important; }
-.pub .tag { font-variant: small-caps; letter-spacing: .05em; color: var(--accent); font-weight: 700; font-size: .9em; margin-bottom: .1rem; }
 .pub-links a, .doi { font-family: var(--mono); font-size: .82em; }
 .pub-links a { border-bottom: 1px solid var(--rule); }
 .pub-links a:hover { border-bottom-color: var(--accent); }
 
-/* charlas: lista con el año en el margen */
 .talks { list-style: none; margin: 0; padding: 0; }
 .talks li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0; }
-.talks .yr { color: var(--accent); font-variant-numeric: lining-nums; }
-.talks h3 { font-size: 1.02rem; margin-bottom: .15rem; }
+.talks .yr { font-family: var(--sans); font-weight: 700; font-size: .9em; color: var(--accent); padding-top: .2rem; }
+.talks h3 { font-size: 1.02rem; margin-bottom: .2rem; }
 .talks p { font-size: .95em; color: var(--ink-soft); margin-bottom: .25rem; max-width: var(--measure); }
 
 /* ---------- proyectos ---------- */
-.projects { display: grid; gap: 2.2rem; }
-.project > header { margin-bottom: .8rem; }
-.project h3 { font-size: 1.22rem; margin-bottom: .15rem; }
+.projects { display: grid; gap: 2.4rem; }
+.project > header { margin-bottom: .9rem; }
+.project h3 { font-size: 1.24rem; margin-bottom: .2rem; }
 .project-sub { font-size: .93em; color: var(--ink-faint); font-style: italic; margin: 0; max-width: var(--measure); }
-.feats { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .55rem; }
-.feats li { position: relative; padding-left: 1.1rem; font-size: .96em; color: var(--ink-soft); max-width: var(--measure); }
-.feats li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
+
+/* La viñeta es un paraguas diminuto: el mango va dibujado antes que
+   la cúpula, para que ésta le tape el arranque. */
+.feats { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .6rem; }
+.feats li { position: relative; padding-left: 1.5rem; font-size: .96em; color: var(--ink-soft); max-width: var(--measure); }
+.feats li::before {
+  content: ""; position: absolute; left: 0; top: .4em;
+  width: 13px; height: 15px;
+  background: var(--paraguita) center / contain no-repeat;
+}
+:root { --paraguita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 11 V 21 c 0 3.2, -4.2 3.2, -4.2 0' fill='none' stroke='%232f4a38' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M1.2 13.4 C 1.2 6.2, 5.6 1, 11 1 C 16.4 1, 20.8 6.2, 20.8 13.4 C 17.6 9.8, 15 14.4, 12 11.6 C 11.4 13.2, 10.6 13.2, 10 11.6 C 7 14.4, 4.4 9.8, 1.2 13.4 z' fill='%23a9713f'/%3E%3C/svg%3E"); }
+html[data-theme="dark"] { --paraguita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 11 V 21 c 0 3.2, -4.2 3.2, -4.2 0' fill='none' stroke='%235f7d57' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M1.2 13.4 C 1.2 6.2, 5.6 1, 11 1 C 16.4 1, 20.8 6.2, 20.8 13.4 C 17.6 9.8, 15 14.4, 12 11.6 C 11.4 13.2, 10.6 13.2, 10 11.6 C 7 14.4, 4.4 9.8, 1.2 13.4 z' fill='%23d5a670'/%3E%3C/svg%3E"); }
+
 .feats strong { margin-right: .25rem; }
 .project-note { font-size: .93em; color: var(--ink-faint); font-style: italic; margin-bottom: .6rem; max-width: var(--measure); }
 .project-links a, .repo { font-family: var(--mono); font-size: .82em; color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
 .project-links a:hover { color: var(--heading); border-bottom-color: var(--accent); }
 
 /* ---------- docencia ---------- */
-.teaching-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem 2.5rem; align-items: start; }
+.teaching-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem 2.5rem; align-items: start; }
+.teaching-grid .card {
+  background: var(--paper-2); border-radius: var(--radio); padding: 1.3rem 1.4rem;
+}
 
-/* ---------- trayectoria ---------- */
+/* ============================================================
+   8. Trayectoria — el alcanfor
+   ============================================================ */
 .timeline { display: grid; }
-.tl-item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: .9rem 0; }
-.tl-date { font-size: .92em; color: var(--accent); font-variant-numeric: lining-nums; padding-top: .12rem; }
-.tl-body h4 { font-size: 1.04rem; margin-bottom: .1rem; }
-.tl-org { font-size: .93em; color: var(--ink-faint); font-style: italic; margin-bottom: .35rem; }
+.tl-item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; }
+.tl-date { font-family: var(--sans); font-size: .86em; font-weight: 700; color: var(--accent); padding-top: .25rem; }
+.tl-body h4 { font-size: 1.05rem; margin-bottom: .12rem; }
+.tl-org { font-size: .93em; color: var(--ink-faint); font-style: italic; margin-bottom: .4rem; }
 .tl-body p:not(.tl-org) { font-size: .95em; color: var(--ink-soft); max-width: var(--measure); margin-bottom: 0; }
+
+/* El árbol crece con el desplazamiento: main.js escribe --crecer
+   entre 0 y 1, y de ahí salen el trazo del tronco y las copas.
+   Los caminos llevan pathLength="1", así que el dasharray es 1
+   sin importar su longitud real. */
+.arbol-fig { --crecer: 0; }
+/* Si main.js nunca respondió, el árbol se dibuja entero de una vez
+   en lugar de quedarse en un tronco invisible. */
+html.sin-js .arbol-fig { --crecer: 1; }
+.arbol-svg .rama {
+  fill: none; stroke: var(--bosque); stroke-linecap: round; stroke-width: 3.4;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--crecer));
+}
+html[data-theme="dark"] .arbol-svg .rama { stroke: #7c9c72; }
+.arbol-svg .rama-tronco { stroke-width: 5.6; }
+.arbol-svg .rama-fina { stroke-width: 2.4; }
+.arbol-svg .copa {
+  fill: var(--hoja); transform-box: fill-box; transform-origin: center bottom;
+  opacity: clamp(0, (var(--crecer) - .45) * 3.2, 1);
+  scale: clamp(.2, (var(--crecer) - .45) * 3.2, 1);
+  transition: opacity .5s var(--ease), scale .5s var(--ease);
+}
+.arbol-svg .copa-2 { fill: var(--musgo); opacity: clamp(0, (var(--crecer) - .58) * 3.2, .95); scale: clamp(.2, (var(--crecer) - .58) * 3.2, 1); }
+.arbol-svg .copa-3 { fill: var(--colina-cerca); opacity: clamp(0, (var(--crecer) - .7) * 3.4, .9); scale: clamp(.2, (var(--crecer) - .7) * 3.4, 1); }
+/* Halo del color del papel: los años caen a veces sobre la copa y
+   sin él quedarían verde sobre verde. */
+.arbol-svg .anio {
+  font-family: var(--sans); font-size: 11px; font-weight: 700; fill: var(--ink-faint);
+  paint-order: stroke fill; stroke: var(--paper); stroke-width: 3.6px; stroke-linejoin: round;
+  opacity: clamp(0, (var(--crecer) - .3) * 2.6, 1);
+}
+.arbol-svg .bellota-fruto { fill: var(--bellota); opacity: clamp(0, (var(--crecer) - .82) * 6, 1); }
+.arbol-svg .suelo { stroke: var(--musgo); stroke-width: 2.4; stroke-linecap: round; fill: none; opacity: .55; }
+
+/* Un cuarto nivel, sin número: sirve para partir una lista larga
+   (las escuelas de posgrado y las preuniversitarias) sin inflar el
+   índice con una subsección más. */
+.subsubhead {
+  font-family: var(--sans); font-size: .74rem; font-weight: 700;
+  letter-spacing: .11em; text-transform: uppercase;
+  color: var(--ink-faint); margin: 1.8rem 0 .8rem;
+}
+
+/* Detalle secundario de una entrada de la línea de tiempo: se lee
+   después del párrafo principal, no compite con él. */
+.tl-extra { font-size: .89em !important; color: var(--ink-faint) !important; margin-top: .6rem !important; }
+.tl-dur { display: inline-block; font-weight: 400; color: var(--ink-faint); font-size: .92em; }
+.tl-body .feats { margin-top: .7rem; }
+
+.idiomas { color: var(--ink-soft); }
+
+/* Cobertura en medios: los enlaces se separan del texto para que se vea
+   de un vistazo cuáles tienen fuente consultable. */
+.medios a { font-family: var(--sans); font-size: .82em; font-weight: 700; white-space: nowrap; }
 
 .awards, .schools { list-style: none; margin: 0; padding: 0; }
 .awards li, .schools li {
-  /* 5.6rem para que quepan en una línea los rangos tipo «2023 · 2024». */
   display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem;
-  padding: .55rem 0; font-size: .95em; color: var(--ink-soft);
+  padding: .65rem 0; font-size: .95em; color: var(--ink-soft);
 }
-.aw-year { color: var(--accent); font-variant-numeric: lining-nums; white-space: nowrap; }
+.aw-year { font-family: var(--sans); font-size: .84em; font-weight: 700; color: var(--accent); white-space: nowrap; padding-top: .28rem; }
 .awards li > span:last-child, .schools li > span:last-child { max-width: var(--measure); }
 
-.skills { display: grid; grid-template-columns: 1fr; gap: 1.2rem 2.5rem; }
+.skills { display: grid; grid-template-columns: 1fr; gap: 1.3rem 2.5rem; }
 @media (min-width: 720px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.skill-group h4 { font-size: 1rem; font-variant: small-caps; letter-spacing: .05em; color: var(--accent); margin-bottom: .2rem; }
+.skill-group h4 {
+  font-family: var(--sans); font-size: .76rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem;
+}
 .skill-group p { font-size: .94em; color: var(--ink-soft); margin-bottom: .3rem; }
 
-/* ---------- contacto ---------- */
-.contact-lede { font-style: italic; color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.6rem; }
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
-.c-label { display: block; font-variant: small-caps; letter-spacing: .06em; color: var(--accent); font-size: .92em; }
+/* ============================================================
+   9. Contacto
+   ============================================================ */
+.contact-lede { font-style: italic; color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.7rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.3rem; }
+.c-label {
+  display: block; font-family: var(--sans); font-size: .72em; font-weight: 700;
+  letter-spacing: .11em; text-transform: uppercase; color: var(--accent); margin-bottom: .15rem;
+}
 .contact-grid a { font-family: var(--mono); font-size: .84em; color: var(--ink); word-break: break-word; border-bottom: 1px solid var(--rule); }
 .contact-grid a:hover { border-bottom-color: var(--accent); }
 
-/* ---------- pie: nota al pie de la hoja ---------- */
+/* ============================================================
+   10. Pie — la parada del bosque
+   ============================================================ */
 .sheet-foot {
-  padding: 1.6rem var(--pad) 2.4rem;
-  border-top: 1px solid var(--rule);
-  font-size: .85em; color: var(--ink-faint);
-  display: flex; flex-wrap: wrap; gap: .4rem 2rem; justify-content: space-between;
+  position: relative;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  /* El relleno de abajo deja un carril libre para la hierba y el
+     autobús, para que no pasen por encima del texto. */
+  padding: 3.4rem var(--pad) 4.6rem;
+  font-family: var(--sans); font-size: .82em; color: var(--ink-faint);
+  display: flex; flex-wrap: wrap; gap: .4rem 2rem; justify-content: space-between; align-items: flex-end;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--musgo) 14%, transparent) 100%);
+  overflow: hidden;
 }
 .sheet-foot p { margin: 0; }
 .footer-note { font-style: italic; }
 
+/* La hierba del borde inferior, dibujada de una vez. */
+.sheet-foot::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
+  background: var(--pasto) repeat-x bottom center; background-size: auto 26px;
+  opacity: .5; pointer-events: none;
+}
+:root { --pasto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26'%3E%3Cg fill='none' stroke='%236e9a62' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 26 C 5 18, 2 13, 0 10'/%3E%3Cpath d='M14 26 C 14 17, 16 11, 20 7'/%3E%3Cpath d='M22 26 C 21 19, 22 14, 24 11'/%3E%3Cpath d='M40 26 C 39 17, 36 12, 32 9'/%3E%3Cpath d='M48 26 C 49 18, 52 13, 56 10'/%3E%3Cpath d='M56 26 C 56 19, 55 15, 54 12'/%3E%3Cpath d='M74 26 C 73 17, 70 12, 66 8'/%3E%3Cpath d='M82 26 C 83 18, 86 13, 90 10'/%3E%3Cpath d='M92 26 C 92 19, 91 14, 90 11'/%3E%3Cpath d='M108 26 C 107 17, 104 13, 100 10'/%3E%3Cpath d='M116 26 C 117 18, 119 14, 120 12'/%3E%3C/g%3E%3C/svg%3E"); }
+html[data-theme="dark"] { --pasto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26'%3E%3Cg fill='none' stroke='%235f7d57' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 26 C 5 18, 2 13, 0 10'/%3E%3Cpath d='M14 26 C 14 17, 16 11, 20 7'/%3E%3Cpath d='M22 26 C 21 19, 22 14, 24 11'/%3E%3Cpath d='M40 26 C 39 17, 36 12, 32 9'/%3E%3Cpath d='M48 26 C 49 18, 52 13, 56 10'/%3E%3Cpath d='M56 26 C 56 19, 55 15, 54 12'/%3E%3Cpath d='M74 26 C 73 17, 70 12, 66 8'/%3E%3Cpath d='M82 26 C 83 18, 86 13, 90 10'/%3E%3Cpath d='M92 26 C 92 19, 91 14, 90 11'/%3E%3Cpath d='M108 26 C 107 17, 104 13, 100 10'/%3E%3Cpath d='M116 26 C 117 18, 119 14, 120 12'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* El autobús-gato cruza el pie de vez en cuando y se va. */
+.gatobus {
+  position: absolute; left: 0; bottom: 22px; width: 132px; height: auto;
+  opacity: .55; pointer-events: none;
+  animation: cruzar 34s linear infinite;
+}
+.gatobus .carro { fill: var(--bellota); }
+.gatobus .oscuro { fill: var(--bosque); }
+.gatobus .ventana { fill: var(--paper); opacity: .85; }
+.gatobus .ojo-g { fill: #fdfcf7; }
+.gatobus .pupila-g { fill: var(--hollin); }
+.gatobus .pata { stroke: var(--bosque); stroke-width: 3.4; stroke-linecap: round; fill: none; }
+.gatobus .cola { stroke: var(--bellota); stroke-width: 9; stroke-linecap: round; fill: none; }
+.gatobus .patas { animation: trotar .3s steps(2, jump-none) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes trotar { 50% { translate: 0 -2.5px; } }
+@keyframes cruzar {
+  from { transform: translateX(-170px); }
+  to   { transform: translateX(calc(var(--sheet) + 200px)); }
+}
+
 /* ============================================================
-   Aparición progresiva
+   11. Escenografía — el aire alrededor del cuaderno
    ============================================================ */
-html.js-reveal .section-title,
-html.js-reveal .figura,
-html.js-reveal .cuadro,
-html.js-reveal .profile-text,
-html.js-reveal .statement,
-html.js-reveal .card,
-html.js-reveal .pub,
-html.js-reveal .talks li,
-html.js-reveal .project,
-html.js-reveal .tl-item,
-html.js-reveal .awards li,
-html.js-reveal .schools li,
-html.js-reveal .skill-group,
-html.js-reveal .contact-grid {
+.escenografia { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+/* ---------- nubes ---------- */
+.nube { position: absolute; color: var(--nube); opacity: .8; width: 34rem; height: auto; filter: blur(.5px); will-change: transform; }
+html[data-theme="dark"] .nube { opacity: .32; }
+.nube-1 { top: 7vh;  left: -15rem; animation: derivar 82s ease-in-out infinite alternate; }
+.nube-2 { top: 30vh; right: -13rem; width: 24rem; opacity: .62; animation: derivar 104s ease-in-out infinite alternate-reverse; }
+.nube-3 { top: 62vh; left: -17rem; width: 19rem; opacity: .5; animation: derivar 128s ease-in-out infinite alternate; }
+html[data-theme="dark"] .nube-2, html[data-theme="dark"] .nube-3 { opacity: .24; }
+@keyframes derivar { from { translate: 0 0; } to { translate: 5vw -1.5vh; } }
+
+/* ---------- hojas que caen ---------- */
+/* Caen por los márgenes exteriores, nunca sobre el texto. */
+.hoja-cae {
+  position: absolute; top: -4vh;
+  width: 16px; height: 16px;
+  background: var(--hojita) center / contain no-repeat;
+  opacity: .7;
+  will-change: transform;
+  animation: caer linear infinite;
+}
+.h1 { left: 4vw;  animation-duration: 19s; animation-delay: -3s; }
+.h2 { left: 11vw; animation-duration: 26s; animation-delay: -12s; scale: .75; }
+.h3 { right: 5vw; animation-duration: 22s; animation-delay: -7s; }
+.h4 { right: 12vw; animation-duration: 30s; animation-delay: -19s; scale: .8; }
+@keyframes caer {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  8%   { opacity: .7; }
+  50%  { transform: translate(3vw, 52vh) rotate(200deg); }
+  92%  { opacity: .55; }
+  100% { transform: translate(-1vw, 108vh) rotate(400deg); opacity: 0; }
+}
+
+/* ---------- duendes del hollín ---------- */
+/* Sólo en los márgenes exteriores: nunca se cruzan con el texto. */
+/* El color se hereda hacia dentro del <use>: ver el comentario del HTML. */
+.susuwatari { position: absolute; width: 22px; height: 22px; color: var(--hollin); opacity: .88; will-change: transform; }
+.s1 { top: 22vh; left: 4vw;  animation: flotar 11s ease-in-out infinite; }
+.s2 { top: 52vh; left: 8vw;  animation: flotar 14s ease-in-out infinite 2.5s; scale: .8; }
+.s3 { top: 77vh; left: 3vw;  animation: flotar  9s ease-in-out infinite 1.2s; }
+.s4 { top: 33vh; right: 5vw; animation: flotar 13s ease-in-out infinite 3.4s; }
+.s5 { top: 65vh; right: 9vw; animation: flotar 10s ease-in-out infinite .8s; scale: .75; }
+@keyframes flotar {
+  0%, 100% { translate: 0 0; }
+  25%      { translate: 4px -9px; }
+  50%      { translate: -2px -17px; }
+  75%      { translate: 3px -8px; }
+}
+
+/* ============================================================
+   12. Aparición progresiva
+   ============================================================ */
+/* La lista va dentro de :where() por una razón concreta, no por estilo.
+   Escrita como selectores sueltos, los que terminan en un elemento
+   —`.awards li`, `.schools li`, `.talks li`…— pesan (0,2,1), y la regla
+   que destapa, `html.js-reveal .is-visible`, sólo (0,2,0). Ganaba la que
+   oculta y esas listas no aparecían NUNCA: secciones enteras en blanco.
+   `:where()` aporta especificidad cero, así que todo el bloque pesa
+   (0,1,1) y la regla de abajo siempre puede con él, hoy y cuando añadas
+   selectores nuevos a la lista. */
+html.js-reveal :where(
+  .section-title, .figura, .cuadro, .profile-text, .statement, .card,
+  .pub, .novedades li, .talks li, .project, .tl-item,
+  .awards li, .schools li, .skill-group, .contact-grid
+) {
   opacity: var(--reveal-o, 0);
-  transform: translateY(var(--reveal-y, 14px));
-  transition: opacity .6s var(--ease), transform .6s var(--ease);
+  transform: translateY(var(--reveal-y, 16px));
+  transition: opacity .65s var(--ease), transform .65s var(--ease);
 }
 html.js-reveal .is-visible { opacity: 1; transform: none; }
 
 /* ============================================================
-   Adaptativo
+   13. Adaptativo
    ============================================================ */
-@media (max-width: 1000px) {
+@media (max-width: 1250px) {
   html { scroll-padding-top: 7.5rem; }
   .header-inner { flex-wrap: wrap; gap: .4rem 1rem; padding-block: .55rem; }
-  .site-nav { order: 3; width: 100%; gap: 1rem; overflow-x: auto; scrollbar-width: none; }
+  .site-nav { order: 3; width: 100%; gap: .95rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .2rem; }
   .site-nav::-webkit-scrollbar { display: none; }
-  .site-nav a { white-space: nowrap; font-size: .88rem; }
+  .site-nav a { white-space: nowrap; font-size: .82rem; }
   .profile-grid { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 1180px) {
+  /* El cuaderno ya ocupa el ancho: las criaturas se cruzarían con el texto. */
+  .susuwatari, .hoja-cae { display: none; }
+  .nube { opacity: .5; }
+  html[data-theme="dark"] .nube { opacity: .2; }
+}
+
 @media (max-width: 640px) {
-  .sheet { margin: 0; box-shadow: none; }
+  .sheet { margin: 0; border-radius: 0; box-shadow: none; }
   .brand-name { display: none; }
-  .pub, .tl-item, .awards li, .schools li, .talks li { grid-template-columns: 1fr; gap: .2rem; }
-  .pub::before { padding-top: 0; }
-  .title-actions .btn { width: 100%; text-align: center; }
+  .pub, .tl-item, .awards li, .schools li, .talks li, .novedades li { grid-template-columns: 1fr; gap: .25rem; }
+  .pub::before, .aw-year, .tl-date, .talks .yr, .nv-fecha { padding-top: 0; }
+  .title-actions .btn { width: 100%; justify-content: center; }
   .justify { text-align: left; }
+  .gatobus { width: 96px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
   :root { --reveal-o: 1; --reveal-y: 0px; }
+  /* Sin movimiento, el autobús se queda estacionado a la izquierda
+     y el árbol aparece ya crecido (main.js fija --crecer en 1). */
+  .gatobus { animation: none; transform: translateX(6%); }
+  .escena .parpado { animation: none; scale: 1 0; }
 }
 
 /* ============================================================
-   Impresión — la hoja ya es una hoja
+   14. Impresión — el cuaderno vuelve a ser papel
    ============================================================ */
 @media print {
-  .site-header, .title-actions { display: none !important; }
-  body { background: #fff; color: #000; font-size: 10.5pt; }
-  .sheet { box-shadow: none; margin: 0; max-width: none; }
+  .site-header, .title-actions, .escenografia, .escena, .gatobus, .cita-copiar { display: none !important; }
+  /* Los BibTeX se imprimen desplegados: en papel no hay nada que plegar. */
+  .cita summary { list-style: none; }
+  .cita summary::before { display: none; }
+  .cita pre { background: transparent; padding: .4rem 0; border-left: 2px solid #ccc; padding-left: .8rem; }
+  .novedades li::after { display: none; }
+  body { background: #fff !important; color: #000; font-size: 10.5pt; }
+  .sheet { box-shadow: none; margin: 0; max-width: none; border-radius: 0; overflow: visible; }
+  .sheet::before, .sheet-foot::after { display: none !important; }
+  .abstract, .statement, .teaching-grid .card { background: transparent; padding-inline: 0; }
   .section { padding: .8rem 0; break-inside: auto; }
-  .figura, .cuadro, .pub, .project { break-inside: avoid; }
+  .section:not(:last-of-type)::after { background: none; height: 0; border-bottom: 1px solid #ccc; margin-block: 1rem 0; }
+  .figura, .cuadro, .pub, .project, .arbol-fig { break-inside: avoid; }
+  .arbol-fig { --crecer: 1; }
+  .sheet-foot { background: none; padding-top: 1.4rem; border-top: 1px solid #ccc; }
   :root { --reveal-o: 1; --reveal-y: 0px; }
-}
-
-/* ════════════════════════════════════════════════════════════
-   Ghibli — toques de escenografía
-   ────────────────────────────────────────────────────────────
-   Todo lo de aquí es ornamental y aditivo: no altera la retícula,
-   la tipografía ni el contraste del texto. Para volver al sitio
-   sobrio, borra este bloque y la <div class="escenografia"> del
-   HTML; nada más depende de ellos.
-   ════════════════════════════════════════════════════════════ */
-
-:root {
-  --sage:  #7d9471;   /* verde de ladera */
-  --sky:   #a8c6dd;   /* azul de mediodía */
-  --dawn:  #d8a679;   /* calor del horizonte */
-}
-html[data-theme="dark"] {
-  --sage: #6f8768;
-  --sky:  #4d6a8a;
-  --dawn: #8a5f42;
-}
-
-/* ---------- el cielo: el escritorio deja de ser plano ---------- */
-body {
-  background:
-    radial-gradient(120% 78% at 50% 106%, color-mix(in srgb, var(--dawn) 42%, transparent) 0%, transparent 62%),
-    radial-gradient(90% 60% at 82% 4%, color-mix(in srgb, var(--sky) 26%, transparent) 0%, transparent 58%),
-    linear-gradient(180deg, var(--navy-900) 0%, var(--desk) 46%, color-mix(in srgb, var(--desk) 82%, var(--dawn)) 100%);
-  background-attachment: fixed;
-}
-
-/* En oscuro el cielo se acerca demasiado al valor del papel y el canto de la
-   hoja se pierde: se atenúa el rescoldo del horizonte y se le da un filo. */
-html[data-theme="dark"] body {
-  background:
-    radial-gradient(120% 78% at 50% 106%, color-mix(in srgb, var(--dawn) 22%, transparent) 0%, transparent 58%),
-    radial-gradient(90% 60% at 82% 4%, color-mix(in srgb, var(--sky) 16%, transparent) 0%, transparent 55%),
-    linear-gradient(180deg, #030b14 0%, var(--desk) 52%, color-mix(in srgb, var(--desk) 88%, var(--dawn)) 100%);
-  background-attachment: fixed;
-}
-html[data-theme="dark"] .sheet {
-  box-shadow: 0 0 0 1px rgba(233, 237, 243, .09), 0 24px 60px -30px #000;
-}
-
-/* ---------- capa ornamental ---------- */
-.escenografia {
-  position: fixed; inset: 0; z-index: 0;
-  pointer-events: none; overflow: hidden;
-}
-/* La hoja y el encabezado siempre por encima del cielo. */
-.sheet { position: relative; z-index: 1; }
-
-/* ---------- nubes ---------- */
-.nube {
-  position: absolute;
-  color: #f4f1ea;
-  opacity: .10;
-  width: 34rem; height: auto;
-  filter: blur(1.5px);
-  will-change: transform;
-}
-html[data-theme="dark"] .nube { opacity: .055; }
-
-/* Las nubes viven en los márgenes, asomando por detrás de la hoja: la hoja
-   ocupa el centro, así que una nube que cruzara la pantalla iría escondida
-   casi todo el rato. En vez de cruzar, derivan en vaivén — siempre visibles,
-   sin salto al reiniciar el ciclo. */
-.nube-1 { top: 8vh;  left: -15rem; animation: derivar 82s ease-in-out infinite alternate; }
-.nube-2 { top: 31vh; left: auto; right: -13rem; width: 24rem; opacity: .085;
-          animation: derivar 104s ease-in-out infinite alternate-reverse; }
-.nube-3 { top: 63vh; left: -17rem; width: 19rem; opacity: .07;
-          animation: derivar 128s ease-in-out infinite alternate; }
-html[data-theme="dark"] .nube-2,
-html[data-theme="dark"] .nube-3 { opacity: .05; }
-
-@keyframes derivar {
-  from { translate: 0    0; }
-  to   { translate: 5vw -1.5vh; }
-}
-
-/* ---------- duendes del hollín ---------- */
-/* Viven en los márgenes exteriores de la hoja: por eso desaparecen
-   en cuanto la hoja ocupa todo el ancho (ver consulta de abajo). */
-.susuwatari {
-  position: absolute;
-  width: 18px; height: 18px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #3b4552 0%, #141a24 62%, rgba(20, 26, 36, 0) 78%);
-  opacity: .42;
-  will-change: transform;
-}
-/* los dos ojitos: sin ellos son motas de polvo, no criaturas */
-.susuwatari::before, .susuwatari::after {
-  content: ""; position: absolute; top: 5.5px;
-  width: 4px; height: 4px; border-radius: 50%;
-  background: #f4f1ea; opacity: .9;
-}
-.susuwatari::before { left: 3.5px; }
-.susuwatari::after  { right: 3.5px; }
-
-html[data-theme="dark"] .susuwatari {
-  background: radial-gradient(circle at 38% 34%, #2a3340 0%, #0a0f18 62%, rgba(10, 15, 24, 0) 78%);
-  opacity: .45;
-}
-
-.s1 { top: 22vh; left: 4vw;  animation: flotar 11s ease-in-out infinite; }
-.s2 { top: 52vh; left: 7vw;  animation: flotar 14s ease-in-out infinite 2.5s; transform: scale(.8); }
-.s3 { top: 76vh; left: 3vw;  animation: flotar  9s ease-in-out infinite 1.2s; }
-.s4 { top: 33vh; right: 5vw; animation: flotar 13s ease-in-out infinite 3.4s; }
-.s5 { top: 64vh; right: 8vw; animation: flotar 10s ease-in-out infinite .8s; transform: scale(.75); }
-
-@keyframes flotar {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 3px -14px; }
-}
-
-/* ---------- acuarela sobre la hoja ---------- */
-/* Dos aguadas muy tenues en las esquinas, como papel ya pintado.
-   Van en ::before para no tocar el fondo sólido de .sheet. */
-.sheet::before {
-  content: ""; position: absolute; inset: 0; z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(58% 34% at 4% 0%,   color-mix(in srgb, var(--sage) 20%, transparent) 0%, transparent 70%),
-    radial-gradient(48% 30% at 100% 30%, color-mix(in srgb, var(--dawn) 17%, transparent) 0%, transparent 70%),
-    radial-gradient(60% 26% at 88% 100%, color-mix(in srgb, var(--sky)  20%, transparent) 0%, transparent 70%);
-}
-html[data-theme="dark"] .sheet::before { opacity: .55; }
-.sheet > * { position: relative; z-index: 1; }
-
-/* ---------- el filete de sección, trazado a mano ---------- */
-/* Sustituye la regla recta por una línea con ondulación mínima,
-   dibujada en SVG. El color se hereda vía currentColor. */
-.section {
-  border-bottom: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='3' viewBox='0 0 1200 3' preserveAspectRatio='none'%3E%3Cpath d='M0 1.6 C 150 .5, 300 2.4, 450 1.3 S 750 .4, 900 1.8 S 1120 1.1, 1200 1.5' fill='none' stroke='%23cfc8b8' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: bottom center;
-  background-size: 100% 3px;
-}
-html[data-theme="dark"] .section {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='3' viewBox='0 0 1200 3' preserveAspectRatio='none'%3E%3Cpath d='M0 1.6 C 150 .5, 300 2.4, 450 1.3 S 750 .4, 900 1.8 S 1120 1.1, 1200 1.5' fill='none' stroke='%2323395a' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-.section:last-of-type { background-image: none; }
-
-/* ---------- un brote de hierba en el pie ---------- */
-.sheet-foot { position: relative; }
-.sheet-foot::before {
-  content: ""; position: absolute; left: 50%; top: -1.35rem;
-  translate: -50% 0;
-  width: 46px; height: 22px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='22' viewBox='0 0 46 22'%3E%3Cg fill='none' stroke='%237d9471' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M23 22 C 22 14, 20 9, 15 5'/%3E%3Cpath d='M23 22 C 24 13, 27 8, 32 4'/%3E%3Cpath d='M23 22 C 23 15, 23 10, 23 7'/%3E%3Cpath d='M23 22 C 21 17, 16 14, 9 13'/%3E%3Cpath d='M23 22 C 25 17, 30 14, 37 13'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: .55;
-}
-
-/* ---------- acentos suaves ---------- */
-/* El número de subsección toma el verde de ladera: es el único
-   punto donde la paleta Ghibli entra en la tipografía. */
-.subhead::before { color: var(--sage); }
-.figura figcaption::before { color: var(--sage); }
-
-/* ---------- respeto por las preferencias ---------- */
-@media (max-width: 1100px) {
-  /* La hoja ya ocupa el ancho: los duendes se cruzarían con el texto. */
-  .susuwatari { display: none; }
-  .nube { opacity: .06; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* Las posiciones base ya son visibles: basta con detener la deriva. */
-  .nube, .susuwatari { animation: none; }
-}
-
-@media print {
-  .escenografia { display: none !important; }
-  .sheet::before, .sheet-foot::before { display: none !important; }
-  body { background: #fff !important; }
-  .section { background-image: none; border-bottom: 1px solid #ccc; }
 }
