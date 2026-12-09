@@ -1,135 +1,122 @@
 /* ============================================================
    Natalia Edith Mejía Bautista — sitio personal académico
    ------------------------------------------------------------
-   Un cuaderno de campo abierto sobre una ladera.
+   Estilo: la marca Naty Meijix llevada a lo académico. Es la
+   plantilla de «documento de estudio» de la marca hecha página:
+   portada en la noche con un complejo simplicial vivo, el papel
+   rasgado, e interior de revista en
+   blanco con Fraunces, etiquetas en mono («// 03 · …») y el
+   trazo de marcador lima sobre lo que hay que recordar.
 
-   La estructura sigue siendo la de un artículo —secciones,
-   figuras y bibliografía numeradas por contadores CSS— pero la
-   superficie es acuarela: cielo, colina, papel crema y bellota.
+   Reglas de la marca que se respetan aquí (libro de marca):
+   · Sólo dos acentos: lima (pensar, el dato) y lavanda.
+     Nunca juntos en la misma frase.
+   · Sobre papel, lima y lavanda sólo como resaltador DETRÁS de
+     la tinta; como letra no se leen. En la noche pueden ser letra.
+   · Los resaltados son trazos de marcador, nunca rectángulos.
+   · Nada de degradados, brillos ni neón. La noche nunca es negra.
+   · Caveat sólo para notas de dos a cuatro palabras.
 
-   Las ilustraciones son dibujos originales de homenaje, hechos
-   en SVG dentro del HTML; no hay imágenes externas ni peticiones
-   a ningún servidor.
+   La estructura sigue siendo la de un artículo: secciones,
+   figuras, cuadros y bibliografía numerados por contadores CSS.
    ============================================================ */
 
-/* ---------- Computer Modern (SIL Open Font License) ----------
-   Se conserva para las etiquetas de las figuras matemáticas:
-   los dibujos son de acuarela, pero la matemática sigue
-   compuesta en la letra de imprenta que le corresponde. */
-@font-face {
-  font-family: "CMU Serif"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("assets/fonts/cmu-serif-500-roman.woff2") format("woff2");
-}
-@font-face {
-  font-family: "CMU Serif"; font-style: italic; font-weight: 400; font-display: swap;
-  src: url("assets/fonts/cmu-serif-500-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "CMU Serif"; font-style: normal; font-weight: 700; font-display: swap;
-  src: url("assets/fonts/cmu-serif-700-roman.woff2") format("woff2");
-}
-@font-face {
-  font-family: "CMU Serif"; font-style: italic; font-weight: 700; font-display: swap;
-  src: url("assets/fonts/cmu-serif-700-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "CMU Typewriter"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("assets/fonts/cmu-typewriter-text-500-roman.woff2") format("woff2");
-}
+/* ---------- letras (SIL Open Font License, en assets/fonts) ---------- */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/Fraunces.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("assets/fonts/Fraunces-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/InterTight.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("assets/fonts/JetBrainsMono.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/Caveat.woff2") format("woff2"); }
 
 /* ============================================================
-   1. Paleta — acuarela de ladera
+   1. Tokens — los mismos nombres y valores del tokens.json
    ============================================================ */
 :root {
-  /* cielo y aire */
-  --cielo-alto:  #9cc6e0;
-  --cielo-bajo:  #dcebef;
-  --nube:        #fdfcf7;
-  --lluvia:      #b6d1e2;
+  /* fijos: la noche de la portada y del pie no cambia con el tema */
+  --noche:        #070b15;
+  --noche-alta:   #141d31;
+  --noche-linea:  #1f2a42;
+  --crema:        #f3ecdf;
+  --crema-suave:  #a3a9b5;
+  --lima:         #ccff3a;
+  --lavanda:      #c9b8ff;
+  --sobre-lima:   #0c1322;
+  --fibra:        #f1ede4;
+  --borde-tarjeta:#fffdf8;
 
-  /* tierra */
-  --colina-lejos: #a6c5ab;
-  --colina-media: #7ba37c;
-  --colina-cerca: #5c8259;
-  --bosque:       #2f4a38;
-  --hoja:         #6e9a62;
-  --musgo:        #8fae7c;
+  /* tema claro: interior de revista en blanco puro */
+  --fondo:        #ffffff;
+  --tarjeta:      #f5f5f7;
+  --tinta:        #0c1322;
+  --tinta-suave:  #4f5460;
+  --linea:        #d4d4dc;
+  --linea-suave:  #ececf0;
+  --lila-letra:   #5440ad;   /* «piensa conmigo» y notas a mano sobre papel */
+  --sombra:       0 16px 40px rgba(12, 19, 34, .14);
+  --hondo:        #070b15;   /* portada, cabecera y pie: el mismo azul noche que el modo oscuro */
+  --glifos:       url("assets/glifos.svg");
 
-  /* madera y criaturas */
-  --bellota:      #a9713f;
-  --bellota-luz:  #c99a63;
-  --hollin:       #232830;
-  --gris:         #8d9196;   /* el espíritu del bosque */
-  --gris-claro:   #b9bcc0;
+  /* La portada. En claro es la noche sobre el interior blanco; en oscuro
+     se invierte —papel blanco con la malla en tinta— para que la sección
+     del nombre siga contrastando con el interior azul. main.js lee los
+     colores de la malla de estas variables. */
+  --portada-fondo: var(--hondo);
+  --portada-tinta: var(--crema);
+  --portada-suave: var(--crema-suave);
+  --malla-linea:   rgba(201, 184, 255, .17);
+  --malla-vertice: rgba(201, 184, 255, .5);
+  --malla-vecino:  rgba(201, 184, 255, .16);
+  --malla-sel:     rgba(204, 255, 58, .92);
+  --malla-tenue:   rgba(201, 184, 255, .28);
+  --malla-texto:   #f3ecdf;
+  --malla-glifo:   201, 184, 255;
+  --rasgado-fibra: #e4e4ea;
 
-  /* papel y tinta */
-  --paper:     #fbf7ec;
-  --paper-2:   #f3eddd;
-  --ink:       #2b3a33;
-  --ink-soft:  #45544a;
-  --ink-faint: #626e66;
-  --rule:      #ddd7c5;
+  --titulo: "Fraunces", Georgia, serif;
+  --texto:  "Fraunces", Georgia, serif;
+  --ui:     "Inter Tight", system-ui, sans-serif;
+  --mono:   "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --nota:   "Caveat", cursive;
 
-  /* Un dibujo y un texto no piden lo mismo: una hoja verde clara sobre
-     el papel es bonita, pero un epígrafe del mismo verde no se lee.
-     Estos dos son las versiones «de tinta» de la bellota y de la hoja,
-     oscurecidas conservando el tono hasta cumplir WCAG AA (4.5) tanto
-     sobre el papel como sobre las tarjetas. Los dibujos siguen usando
-     --bellota y --hoja. */
-  --bellota-txt: #906136;
-  --verde-txt:   #527349;
-
-  --accent:  var(--bellota-txt);
-  --heading: var(--bosque);
-
-  /* Storybook humanista para leer; redonda para las etiquetas;
-     Computer Modern sólo dentro de las figuras. */
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans:  ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
-  --mono:  "CMU Typewriter", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --math:  "CMU Serif", "Latin Modern Roman", Georgia, serif;
-
-  --sheet: 62rem;      /* ancho del cuaderno */
-  --measure: 36em;     /* medida de lectura */
-  --pad: clamp(1.25rem, 5vw, 4.5rem);
+  --ancho: 62rem;
+  --medida: 38em;
+  --pad: clamp(1.25rem, 5vw, 3rem);
+  --radio: 22px;
   --ease: cubic-bezier(.22, .61, .36, 1);
-  --radio: 14px;
+
+  /* El trazo de marcador: bordes irregulares, puntas desiguales y una
+     inclinación de -1.5° ya dibujada en la forma (sube hacia la derecha). */
+  --trazo-lima: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M1.5 10 L4 6 L46 6 L98 4 L152 4 L198 2 L196.5 11 L200 18 L197 27 L199 34 L151 36 L99 38 L48 38 L3 39 L4.5 31 L0 24 L3 17 Z' fill='%23CCFF3A'/%3E%3C/svg%3E");
+  --trazo-lavanda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M1.5 10 L4 6 L46 6 L98 4 L152 4 L198 2 L196.5 11 L200 18 L197 27 L199 34 L151 36 L99 38 L48 38 L3 39 L4.5 31 L0 24 L3 17 Z' fill='%23C9B8FF'/%3E%3C/svg%3E");
 }
 
-/* ---------- noche: el bosque sigue ahí, con la luz apagada ---------- */
+/* tema oscuro: el interior pasa al azul medianoche y la portada y el
+   pie se hunden un tono más, para que el rasgado se siga leyendo */
 html[data-theme="dark"] {
-  --cielo-alto:  #0c1524;
-  --cielo-bajo:  #1d2f42;
-  --nube:        #2b3c50;
-  --lluvia:      #43617a;
+  /* Todo en noche profunda: cabecera, interior, tarjetas y figuras
+     comparten el mismo fondo y se separan sólo con bordes finos. La
+     portada se invierte a blanco (ver --portada-fondo más abajo). */
+  --hondo:       #070b15;
+  --fondo:       #070b15;
+  --tarjeta:     #070b15;
+  --tinta:       #f3ecdf;
+  --tinta-suave: #a9afbb;
+  --linea:       #2c3854;
+  --linea-suave: #1c263c;
+  --lila-letra:  #c9b8ff;
+  --sombra:      0 18px 44px rgba(0, 0, 0, .4);
 
-  --colina-lejos: #223a3c;
-  --colina-media: #1a2e2c;
-  --colina-cerca: #142522;
-  --bosque:       #0d1815;
-  --hoja:         #82ab73;
-  --musgo:        #5f7d57;
-
-  --bellota:     #d5a670;
-  --bellota-luz: #e6c193;
-  --hollin:      #080b10;
-  --gris:        #626a73;
-  --gris-claro:  #838b94;
-
-  --paper:     #14201c;
-  --paper-2:   #1b2823;
-  --ink:       #e9efe6;
-  --ink-soft:  #c4d0c5;
-  --ink-faint: #94a497;
-  --rule:      #2c3d34;
-
-  /* De noche el contraste ya sobra (6.4 el peor), así que la tinta
-     vuelve a ser el mismo color del dibujo. */
-  --bellota-txt: var(--bellota);
-  --verde-txt:   var(--hoja);
-
-  --accent:  var(--bellota-txt);
-  --heading: #f1f5ea;
+  --portada-fondo: #ffffff;
+  --portada-tinta: #0c1322;
+  --portada-suave: #4f5460;
+  --malla-linea:   rgba(12, 19, 34, .13);
+  --malla-vertice: rgba(84, 64, 173, .55);
+  --malla-vecino:  rgba(201, 184, 255, .5);
+  --malla-sel:     rgba(204, 255, 58, .95);
+  --malla-tenue:   rgba(201, 184, 255, .45);
+  --malla-texto:   #0c1322;
+  --malla-glifo:   84, 64, 173;
+  --rasgado-fibra: #2a3653;
 }
 
 /* ============================================================
@@ -137,828 +124,677 @@ html[data-theme="dark"] {
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+html {
+  scroll-behavior: smooth; scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(1.04rem, 1rem + .28vw, 1.16rem);
-  line-height: 1.68;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: clamp(1.02rem, .98rem + .22vw, 1.12rem);
+  line-height: 1.62;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-
-  /* El cielo: nunca es un color plano. Va fijo, así que la hoja
-     parece deslizarse por delante del paisaje. */
-  background:
-    radial-gradient(120% 60% at 50% 100%, color-mix(in srgb, var(--colina-lejos) 55%, transparent) 0%, transparent 60%),
-    linear-gradient(180deg, var(--cielo-alto) 0%, var(--cielo-bajo) 72%, color-mix(in srgb, var(--cielo-bajo) 70%, var(--colina-lejos)) 100%);
-  background-attachment: fixed;
+  overflow-x: clip;
 }
-
-h1, h2, h3, h4 { font-family: var(--serif); color: var(--heading); font-weight: 700; line-height: 1.24; margin: 0 0 .4em; }
+h1, h2, h3, h4 { font-family: var(--titulo); color: var(--tinta); line-height: 1.15; margin: 0 0 .4em; }
 p { margin: 0 0 .95em; }
 p:last-child { margin-bottom: 0; }
-strong { font-weight: 700; }
+strong, b { font-weight: 700; }
+em { font-style: italic; }
 
-a { color: var(--bosque); text-decoration: none; }
-html[data-theme="dark"] a { color: #a8ccb2; }
+a { color: inherit; text-decoration: none; }
 
-.justify { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+/* Enlaces en el texto: subrayado fino; al pasar, el marcador lima. */
+main p a, main li a {
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: .18em; text-decoration-color: var(--linea);
+  transition: background-size .25s var(--ease);
+}
+main p a:hover, main li a:hover {
+  background: var(--trazo-lima) center / 100% 90% no-repeat;
+  color: var(--sobre-lima); text-decoration-color: transparent;
+}
+
+/* El resaltador. Funciona igual en papel y en noche: el trazo va
+   detrás y la letra encima es siempre la tinta noche. */
+.marca {
+  background: var(--trazo-lima) center / 100% 92% no-repeat;
+  color: var(--sobre-lima);
+  padding: .02em .32em .06em;
+  margin: 0 -.12em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.marca-lavanda { background-image: var(--trazo-lavanda); }
+/* En cursiva las letras se inclinan fuera de su caja: el trazo necesita más aire. */
+.entrada .marca, .contact-lede .marca, em .marca { padding-inline: .45em; margin-inline: -.2em; }
 
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 100;
-  background: var(--bosque); color: var(--paper);
-  font-family: var(--sans); padding: .75rem 1.25rem; border-radius: 0 0 8px 0;
+  background: var(--lima); color: var(--sobre-lima);
+  font-family: var(--ui); font-weight: 600; padding: .75rem 1.25rem;
 }
 .skip-link:focus { left: 0; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--lila-letra); outline-offset: 3px; border-radius: 3px; }
 
 /* ---------- idioma: dos versiones conviven, el CSS oculta una ---------- */
 html[data-lang="es"] [data-lang-block="en"],
 html[data-lang="en"] [data-lang-block="es"] { display: none !important; }
 
+.wrap { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: var(--pad); }
+
 /* ============================================================
-   3. Encabezado — una rama de la que cuelga la navegación
+   3. Encabezado — una franja de noche
    ============================================================ */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--cielo-bajo) 82%, transparent);
-  backdrop-filter: saturate(140%) blur(12px);
-  color: var(--bosque);
-  transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
+  background: var(--hondo); color: var(--crema);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s var(--ease);
 }
-html[data-theme="dark"] .site-header { color: #dfe8dd; }
-.site-header.is-stuck {
-  background: color-mix(in srgb, var(--cielo-bajo) 94%, transparent);
-  box-shadow: 0 6px 24px -18px rgba(20, 40, 30, .9);
-}
+.site-header.is-stuck { border-bottom-color: var(--noche-linea); }
 
 .header-inner {
-  display: flex; align-items: center; gap: 1.5rem; min-height: 62px;
-  width: 100%; max-width: calc(var(--sheet) + 18rem); margin-inline: auto;
+  display: flex; align-items: center; gap: 1.6rem; min-height: 60px;
+  width: 100%; max-width: calc(var(--ancho) + 14rem); margin-inline: auto;
   padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
-/* La marca es un paraguas: el logotipo más pequeño posible que siga
-   contando la escena de la portada, en vez de ser una inicial. */
-.brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: inherit; }
-.brand-mark { display: block; width: 24px; height: 28px; flex: none; }
-.brand-mark .cupula  { fill: var(--bellota); }
-.brand-mark .varilla { fill: none; stroke: var(--bosque); stroke-width: 2.2; stroke-linecap: round; }
-html[data-theme="dark"] .brand-mark .varilla { stroke: #86a98a; }
-/* Al pasar por encima da el brinco de quien esquiva un charco. */
-.brand:hover .brand-mark { animation: paraguas-brinco .5s var(--ease); }
-@keyframes paraguas-brinco {
-  40% { translate: 0 -5px; rotate: -8deg; }
-  70% { translate: 0 0;    rotate: 5deg; }
+/* La firma tipográfica, como en la marca: el nombre en tinta y los
+   apellidos sobre el trazo lima. */
+.brand { margin-right: auto; flex: none; }
+.brand-name {
+  font-family: var(--titulo); font-weight: 800; font-size: 1.02rem;
+  color: var(--crema); white-space: nowrap; letter-spacing: -.005em;
 }
-.brand-name { font-family: var(--serif); font-size: 1rem; color: inherit; white-space: nowrap; }
 
-/* `overflow-x: auto` a todos los anchos, no sólo en móvil: con diez
-   entradas es la red que evita que el menú se coma el conmutador
-   de idioma si alguien tiene el texto más grande de lo normal. */
-.site-nav { display: flex; gap: .75rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.site-nav { display: flex; gap: 1.05rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .site-nav::-webkit-scrollbar { display: none; }
 .site-nav a {
-  position: relative; color: color-mix(in srgb, currentColor 72%, transparent);
-  font-family: var(--sans); font-size: .78rem; font-weight: 600;
-  letter-spacing: .01em; padding: .3rem 0; white-space: nowrap;
+  position: relative; color: var(--crema-suave);
+  font-family: var(--ui); font-size: .82rem; font-weight: 500;
+  padding: .35rem 0; white-space: nowrap;
   transition: color .25s var(--ease);
 }
-/* El subrayado no es una recta: es una pincelada. */
 .site-nav a::after {
-  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0;
-  background: var(--accent); border-radius: 2px; opacity: .75;
-  transition: width .32s var(--ease);
+  content: ""; position: absolute; left: -2px; right: -2px; bottom: 0; height: 5px;
+  background: var(--trazo-lima) center / 100% 100% no-repeat;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s var(--ease);
 }
-.site-nav a:hover, .site-nav a.is-active { color: var(--heading); }
-.site-nav a:hover::after, .site-nav a.is-active::after { width: 100%; }
+.site-nav a:hover, .site-nav a.is-active { color: var(--crema); }
+.site-nav a:hover::after, .site-nav a.is-active::after { transform: scaleX(1); }
 
-.header-tools { display: flex; align-items: center; gap: .4rem; }
+.header-tools { display: flex; align-items: center; gap: .4rem; flex: none; }
 .lang-toggle, .theme-toggle {
-  font-family: var(--sans); font-size: .74rem; font-weight: 700; letter-spacing: .03em;
-  background: color-mix(in srgb, var(--paper) 45%, transparent);
-  color: color-mix(in srgb, currentColor 70%, transparent);
-  border: 1px solid color-mix(in srgb, var(--bosque) 22%, transparent);
-  border-radius: 999px;
-  padding: .4rem .7rem; cursor: pointer; line-height: 1;
-  transition: border-color .25s var(--ease), color .25s var(--ease), background-color .25s var(--ease);
+  font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  background: transparent; color: var(--crema-suave);
+  border: 1px solid var(--noche-linea); border-radius: 999px;
+  padding: .42rem .7rem; cursor: pointer; line-height: 1;
+  transition: border-color .25s var(--ease), color .25s var(--ease);
 }
-.lang-toggle:hover, .theme-toggle:hover {
-  border-color: var(--accent); color: var(--heading);
-  background: color-mix(in srgb, var(--paper) 75%, transparent);
-}
-.lang-sep { opacity: .4; margin: 0 .12rem; }
+.lang-toggle:hover, .theme-toggle:hover { border-color: var(--crema-suave); color: var(--crema); }
+.lang-sep { opacity: .45; margin: 0 .15rem; }
 html[data-lang="es"] .lang-opt[data-on="es"],
-html[data-lang="en"] .lang-opt[data-on="en"] { color: var(--heading); }
-.theme-toggle { display: grid; place-items: center; padding: .38rem .45rem; }
+html[data-lang="en"] .lang-opt[data-on="en"] { color: var(--lima); }
+.theme-toggle { display: grid; place-items: center; padding: .36rem .45rem; }
 .theme-toggle svg { display: block; }
 html[data-theme="dark"] .icon-moon { display: none; }
 html:not([data-theme="dark"]) .icon-sun { display: none; }
 
 /* ============================================================
-   4. El cuaderno
+   4. Portada — la noche, la constelación y el rasgado
    ============================================================ */
-.sheet {
-  position: relative; z-index: 1;
-  width: 100%; max-width: var(--sheet);
-  margin: clamp(1rem, 3vw, 2.5rem) auto clamp(2rem, 6vw, 4rem);
-  background: var(--paper);
-  border-radius: var(--radio);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, .5) inset,
-    0 30px 70px -40px rgba(24, 46, 34, .85);
-  counter-reset: section figura cuadro;
-  overflow: hidden;   /* la escena de portada llega a los bordes */
-}
-html[data-theme="dark"] .sheet {
-  box-shadow: 0 0 0 1px rgba(233, 239, 230, .07), 0 30px 70px -40px #000;
+.sheet { counter-reset: section figura cuadro; }
+
+.noche {
+  position: relative; overflow: hidden;
+  background: var(--portada-fondo); color: var(--portada-tinta);
+  padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(7.5rem, 14vw, 11rem);
 }
 
-/* Aguadas de acuarela en las esquinas, como papel ya pintado. */
-.sheet::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(50% 26% at 3% 34%,  color-mix(in srgb, var(--musgo)   16%, transparent) 0%, transparent 72%),
-    radial-gradient(46% 24% at 100% 58%, color-mix(in srgb, var(--bellota) 12%, transparent) 0%, transparent 72%),
-    radial-gradient(60% 22% at 86% 100%, color-mix(in srgb, var(--hoja)    14%, transparent) 0%, transparent 72%);
+/* El complejo simplicial vivo: lo dibuja main.js en este lienzo. */
+.malla { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+.portada-texto { position: relative; z-index: 1; }
+.etiqueta {
+  font-family: var(--mono); font-size: .8rem; color: var(--portada-suave);
+  margin-bottom: 1.4rem; letter-spacing: .01em;
 }
-.sheet > * { position: relative; z-index: 1; }
-
-.wrap { padding-inline: var(--pad); }
-
-/* ============================================================
-   5. Portada — la escena y el nombre
-   ============================================================ */
-.titlepage { padding: 0 0 clamp(2rem, 4vw, 3rem); text-align: center; }
-
-/* ---------- la escena ilustrada ---------- */
-.escena {
-  display: block; width: 100%;
-  height: clamp(210px, 30vw, 340px);
-  margin-bottom: clamp(1.6rem, 4vw, 2.6rem);
+.nombre {
+  font-family: var(--titulo); font-weight: 900; color: var(--portada-tinta);
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: .9; letter-spacing: -.04em;
+  margin: 0 0 1.7rem; max-width: 9em;
 }
-/* Se recorta por los lados en pantallas estrechas en vez de encogerse
-   —de eso se encarga el preserveAspectRatio="xMidYMax slice" del SVG—,
-   así el espíritu nunca queda del tamaño de un sello. */
-
-.escena .cielo-1 { stop-color: var(--cielo-alto); }
-.escena .cielo-2 { stop-color: var(--cielo-bajo); }
-.escena .astro   { fill: #fdf6df; opacity: .9; }
-html[data-theme="dark"] .escena .astro { fill: #f3ecd2; }
-/* El resplandor se desvanece: un disco plano se lee como un aro gris. */
-.escena .halo    { fill: url(#gHalo); }
-.escena .halo-1  { stop-color: #fdf6df; stop-opacity: .3; }
-.escena .halo-2  { stop-color: #fdf6df; stop-opacity: 0; }
-html[data-theme="dark"] .escena .halo-1 { stop-opacity: .22; }
-
-.escena .nube-e  { fill: var(--nube); opacity: .85; }
-.escena .colina-a { fill: var(--colina-lejos); }
-.escena .colina-b { fill: var(--colina-media); }
-.escena .colina-c { fill: var(--colina-cerca); }
-.escena .arbol   { fill: var(--bosque); opacity: .85; }
-.escena .copa    { fill: var(--colina-cerca); }
-.escena .tronco  { fill: var(--bosque); }
-.escena .hierba  { stroke: var(--bosque); stroke-width: 2; stroke-linecap: round; fill: none; opacity: .6; }
-.escena .poste   { fill: var(--bosque); opacity: .9; }
-.escena .cartel  { fill: var(--paper-2); stroke: var(--bosque); stroke-width: 2; }
-.escena .cartel-txt { fill: var(--bosque); font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: .04em; }
-
-/* el espíritu */
-.escena .cuerpo   { fill: var(--gris); }
-.escena .vientre  { fill: var(--gris-claro); }
-.escena .marca    { stroke: var(--hollin); stroke-width: 2.6; stroke-linecap: round; fill: none; opacity: .55; }
-.escena .ojo      { fill: #fdfcf7; }
-.escena .pupila   { fill: var(--hollin); }
-.escena .nariz    { fill: var(--hollin); }
-.escena .bigote   { stroke: var(--hollin); stroke-width: 1.6; stroke-linecap: round; opacity: .5; fill: none; }
-.escena .hoja-sombrilla { fill: var(--hoja); }
-.escena .peciolo  { stroke: var(--bosque); stroke-width: 3.4; stroke-linecap: round; fill: none; }
-.escena .nervio   { stroke: var(--bosque); stroke-width: 1.6; stroke-linecap: round; fill: none; opacity: .35; }
-
-/* la figura pequeña con paraguas */
-.escena .paraguas { fill: var(--bellota); }
-.escena .mango    { stroke: var(--bosque); stroke-width: 2.4; stroke-linecap: round; fill: none; }
-.escena .persona  { fill: var(--bosque); }
-
-/* lluvia y cohete */
-.escena .gota    { stroke: var(--lluvia); stroke-width: 1.8; stroke-linecap: round; fill: none; opacity: .55; }
-.escena .estela  { stroke: var(--paper); stroke-width: 2.4; stroke-linecap: round; fill: none; opacity: .5; stroke-dasharray: 3 9; }
-html[data-theme="dark"] .escena .estela { stroke: #cddbe6; opacity: .4; }
-.escena .cohete  { fill: var(--paper); }
-html[data-theme="dark"] .escena .cohete { fill: #e6eef4; }
-.escena .llama   { fill: var(--bellota-luz); }
-.escena .duende  { fill: var(--hollin); opacity: .8; }
-.escena .duende-ojo { fill: #fdfcf7; }
-.escena .orilla  { fill: var(--paper); }
-
-/* --- animaciones de la escena --- */
-/* Parpadeo: los párpados son dos rectángulos del color del cuerpo
-   que bajan sobre el ojo. Es más creíble que encoger el ojo. */
-.escena .parpado { fill: var(--gris); transform-box: fill-box; transform-origin: top; scale: 1 0; animation: parpadear 6.5s ease-in-out infinite; }
-.escena .parpado-2 { animation-delay: .08s; }
-@keyframes parpadear {
-  0%, 92%, 100% { scale: 1 0; }
-  95%, 97%      { scale: 1 1; }
+.apellidos { display: block; }
+.nombre .marca { padding: 0 .12em; margin: 0 -.04em; }
+/* El trazo lima se dibuja detrás de «Mejía» al cargar, como el
+   resaltador de los videos. */
+.marca-anim { background-position: left center; }
+html.js-reveal .marca-anim:not(.marcada) { background-size: 0% 88%; color: var(--portada-tinta); }
+.marca-anim { transition: background-size .55s cubic-bezier(.3, .7, .2, 1), color .25s .2s; }
+.entrada {
+  font-family: var(--titulo); font-style: italic; font-weight: 500;
+  font-size: clamp(1.15rem, 2.1vw, 1.5rem); line-height: 1.45;
+  color: var(--portada-tinta); max-width: 24em; margin-bottom: 1.2rem;
 }
-
-.escena .lluvia-g { animation: llover 1.15s linear infinite; }
-.escena .lluvia-g-2 { animation-duration: 1.55s; animation-delay: -.5s; }
-@keyframes llover {
-  from { transform: translateY(-26px); }
-  to   { transform: translateY(26px); }
+/* El texto deja pasar el cursor a la malla de abajo. */
+.portada-texto { pointer-events: none; }
+.entrada .marca { font-style: italic; }
+.afiliacion {
+  font-family: var(--ui); font-size: .93rem; line-height: 1.5;
+  color: var(--portada-suave); max-width: 38rem;
 }
-
-.escena .vuelo { animation: ascender 14s ease-in-out infinite; }
-@keyframes ascender {
-  0%      { transform: translate(0, 40px); opacity: 0; }
-  12%     { opacity: 1; }
-  70%     { transform: translate(26px, -110px); opacity: 1; }
-  85%,100%{ transform: translate(34px, -160px); opacity: 0; }
+/* Lo que busca, dicho arriba: un punto lima y una línea. */
+.busca {
+  position: relative; padding-left: 1.3rem; margin-top: 1.1rem; max-width: 38rem;
+  font-family: var(--ui); font-size: .95rem; line-height: 1.5; color: var(--portada-tinta);
 }
+.busca strong { font-weight: 600; }
+.busca .punto { position: absolute; left: 0; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 0 1.5px var(--portada-fondo), 0 0 0 2.5px var(--lima); }
 
-.escena .respira { transform-box: fill-box; transform-origin: bottom center; animation: respirar 7s ease-in-out infinite; }
-@keyframes respirar {
-  0%, 100% { scale: 1 1; }
-  50%      { scale: 1.012 .994; }
+/* El papel rasgado: el borde de fibra asoma por encima de la hoja. */
+.rasgado {
+  position: absolute; left: 0; bottom: -1px; z-index: 1;
+  display: block; width: 100%; height: clamp(64px, 9vw, 124px);
 }
+.rasgado-fibra { fill: var(--rasgado-fibra); }
+.rasgado-hoja  { fill: var(--fondo); }
 
-/* ---------- el nombre y el resumen ---------- */
-.paper-title {
-  font-size: clamp(1.85rem, 5.2vw, 3.15rem);
-  font-weight: 400; line-height: 1.14;
-  margin: 0 var(--pad) .45em;
-}
-.paper-affil { font-size: 1.02rem; color: var(--ink-soft); margin: 0 var(--pad) .2em; }
-.paper-affil em { font-style: italic; }
-.paper-date {
-  font-family: var(--sans); font-size: .88rem; color: var(--ink-faint);
-  margin: 0 var(--pad) 2.2rem;
-}
+/* ---------- bajo el rasgado ---------- */
+.papel { position: relative; padding-bottom: clamp(1.5rem, 4vw, 3rem); }
 
-/* El resumen va sobre una tarjeta de papel algo más cálido, con
-   una bellota en el margen: es lo primero que se lee. */
+.papel-texto { position: relative; z-index: 1; }
+
 .abstract {
-  max-width: 36rem; margin: 0 auto 1.5rem; text-align: left;
-  background: var(--paper-2); border-radius: var(--radio);
-  padding: 1.4rem 1.6rem 1.5rem;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset;
+  max-width: 44rem;
+  background: var(--tarjeta); border-radius: var(--radio);
+  padding: 1.6rem 1.8rem 1.7rem;
+  margin: 0 0 1.4rem;
 }
-@media (max-width: 640px) { .abstract { margin-inline: var(--pad); } }
-.abstract-head {
-  font-family: var(--sans); font-size: .78rem; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: .6rem;
-}
-.abstract p { font-size: .99em; color: var(--ink-soft); }
-.abstract .qed { color: var(--accent); }
+.abstract-head { font-family: var(--mono); font-size: .78rem; color: var(--tinta-suave); margin-bottom: .7rem; }
+.abstract p:not(.abstract-head) { font-size: 1.04em; line-height: 1.65; }
 
 .keywords {
-  max-width: 36rem; margin: 0 auto 2rem; padding-inline: 1.6rem;
-  font-family: var(--sans); font-size: .82em; line-height: 1.7;
-  color: var(--ink-faint); text-align: left;
+  max-width: 44rem; margin: 0 0 2rem;
+  font-family: var(--ui); font-size: .88rem; line-height: 1.7; color: var(--tinta-suave);
 }
-@media (max-width: 640px) { .keywords { margin-inline: var(--pad); padding-inline: 0; } }
-.keywords b { font-weight: 700; color: var(--ink-soft); }
+.keywords b { font-family: var(--mono); font-weight: 500; font-size: .92em; color: var(--tinta); margin-right: .5rem; }
 
-.title-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 0 var(--pad) 1.3rem; }
+.title-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0 0 1.4rem; }
 .btn {
   display: inline-flex; align-items: center; gap: .45rem;
-  padding: .58rem 1.25rem; border-radius: 999px;
-  font-family: var(--sans); font-size: .88rem; font-weight: 700; letter-spacing: .01em;
-  border: 1.5px solid var(--bosque);
-  transition: transform .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+  padding: .66rem 1.35rem; border-radius: 999px;
+  font-family: var(--ui); font-size: .9rem; font-weight: 600;
+  border: 1.5px solid var(--tinta);
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--bosque); color: var(--paper); }
-.btn-primary:hover { background: color-mix(in srgb, var(--bosque) 82%, var(--hoja)); }
-html[data-theme="dark"] .btn-primary { background: var(--hoja); border-color: var(--hoja); color: #0e1a15; }
-html[data-theme="dark"] .btn-primary:hover { background: #94bb85; border-color: #94bb85; }
-.btn-ghost { border-color: var(--rule); color: var(--ink-soft); font-family: var(--mono); font-weight: 400; font-size: .84rem; }
-.btn-ghost:hover { border-color: var(--accent); color: var(--heading); }
+.btn-primary { background: var(--tinta); color: var(--fondo); }
+.btn-primary:hover { background: var(--lima); border-color: var(--lima); color: var(--sobre-lima); }
+html[data-theme="dark"] .btn-primary { background: var(--lima); border-color: var(--lima); color: var(--sobre-lima); }
+html[data-theme="dark"] .btn-primary:hover { background: var(--crema); border-color: var(--crema); }
+.btn-ghost { border-color: var(--linea); color: var(--tinta); font-family: var(--mono); font-weight: 500; font-size: .82rem; }
+.btn-ghost:hover { border-color: var(--tinta); }
 
 .title-links {
-  display: flex; flex-wrap: wrap; gap: 1.1rem; justify-content: center;
-  list-style: none; margin: 0 var(--pad); padding: 0;
-  font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  display: flex; flex-wrap: wrap; gap: 1.3rem;
+  list-style: none; margin: 0; padding: 0;
+  font-family: var(--mono); font-size: .8rem;
 }
-.title-links a { color: var(--ink-faint); padding-bottom: 2px; border-bottom: 2px solid transparent; border-radius: 2px; }
-.title-links a:hover { color: var(--heading); border-bottom-color: var(--accent); }
+.title-links a { color: var(--tinta-suave); padding: .1rem .15rem; }
+.title-links a:hover { color: var(--sobre-lima); background: var(--trazo-lima) center / 100% 95% no-repeat; }
 
 /* ============================================================
-   6. Secciones numeradas
+   5. Secciones numeradas — «// 03 · investigación»
    ============================================================ */
-.section { padding: clamp(2.6rem, 5vw, 3.8rem) 0; counter-reset: subsection; }
+.section { padding: clamp(3rem, 6vw, 4.6rem) 0; counter-reset: subsection; }
+.section + .section > .wrap { border-top: 1px solid var(--linea-suave); padding-top: clamp(3rem, 6vw, 4.6rem); }
+.section + .section { padding-top: 0; }
 
-/* El filete entre secciones es una rama con dos hojas, no una regla. */
-.section:not(:last-of-type)::after {
-  content: ""; display: block;
-  height: 26px; margin: clamp(2.4rem, 5vw, 3.4rem) auto 0; width: min(76%, 30rem);
-  background: var(--filete) center / contain no-repeat;
-  opacity: .75;
-}
-:root {
-  --filete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='26' viewBox='0 0 420 26'%3E%3Cg fill='none' stroke='%236e9a62' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 15 C 90 9, 150 17, 210 13 S 330 8, 412 14'/%3E%3C/g%3E%3Cg fill='%236e9a62'%3E%3Cpath d='M186 13 c -9 -9, -22 -9, -28 -2 c 7 8, 20 8, 28 2 z'/%3E%3Cpath d='M234 13 c 9 -9, 22 -9, 28 -2 c -7 8, -20 8, -28 2 z'/%3E%3C/g%3E%3Ccircle cx='210' cy='13' r='3.4' fill='%23a9713f'/%3E%3C/svg%3E");
-}
-html[data-theme="dark"] {
-  --filete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='26' viewBox='0 0 420 26'%3E%3Cg fill='none' stroke='%235f7d57' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 15 C 90 9, 150 17, 210 13 S 330 8, 412 14'/%3E%3C/g%3E%3Cg fill='%235f7d57'%3E%3Cpath d='M186 13 c -9 -9, -22 -9, -28 -2 c 7 8, 20 8, 28 2 z'/%3E%3Cpath d='M234 13 c 9 -9, 22 -9, 28 -2 c -7 8, -20 8, -28 2 z'/%3E%3C/g%3E%3Ccircle cx='210' cy='13' r='3.4' fill='%23d5a670'/%3E%3C/svg%3E");
-}
-
-/* El número de sección va suelto, sin figura detrás: la misma cifra
-   desnuda que llevan las subsecciones, para que los tres niveles se
-   lean como una sola numeración. */
 .section-title {
   counter-increment: section;
-  display: flex; align-items: baseline; gap: .7rem;
-  font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700;
-  margin-bottom: 1.7rem;
+  font-family: var(--titulo); font-weight: 900;
+  font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.02; letter-spacing: -.022em;
+  margin-bottom: 2rem;
 }
 .section-title::before {
-  content: counter(section);
-  flex: none;
-  font-family: var(--sans); font-size: .58em; font-weight: 700;
-  letter-spacing: .02em;
-  color: var(--accent);
+  content: "// " counter(section, decimal-leading-zero);
+  display: block; margin-bottom: .9rem;
+  font-family: var(--mono); font-size: .8rem; font-weight: 500; letter-spacing: .01em;
+  color: var(--tinta-suave);
 }
 
 .subhead {
-  font-size: 1.14rem; font-weight: 700; color: var(--heading);
-  margin: 2.5rem 0 1rem;
+  font-family: var(--titulo); font-weight: 800; font-size: 1.35rem; letter-spacing: -.01em;
+  margin: 3rem 0 1.1rem;
 }
 .subhead::before {
-  content: counter(section) "." counter(subsection) "\00a0\00a0";
+  content: counter(section, decimal-leading-zero) "." counter(subsection) "\00a0\00a0";
   counter-increment: subsection;
-  font-family: var(--sans); font-size: .88em; color: var(--verde-txt);
+  font-family: var(--mono); font-size: .62em; font-weight: 500; color: var(--tinta-suave);
+  vertical-align: .18em;
 }
-/* Sólo se le quita el margen cuando va pegado al título de sección.
-   Con `:first-of-type` se lo quitaba también al primer epígrafe que
-   aparece después de otro contenido —Referencias, tras la rejilla de
-   contacto— y quedaba encima del párrafo anterior. */
 .section-title + .subhead { margin-top: 0; }
 
-/* ---------- figuras numeradas ---------- */
-.figura { margin: 0 0 2.2rem; padding: 1.2rem 0 0; text-align: center; }
-.figura svg { display: block; margin: 0 auto; width: min(100%, 30rem); height: auto; }
+.subsubhead {
+  font-family: var(--mono); font-size: .76rem; font-weight: 500;
+  color: var(--tinta-suave); margin: 2rem 0 .8rem;
+}
+
+/* Etiquetas en mono: «// tesis de maestría · en curso» */
+.tag, .section p.tag {
+  font-family: var(--mono); font-size: .76rem; font-weight: 500;
+  color: var(--tinta-suave); margin-bottom: .45rem;
+}
+
+/* ============================================================
+   6. Figuras — diagramas a mano de la marca
+   ============================================================ */
+.figura { margin: 0 0 2.6rem; padding: 1rem 0 0; }
+.figura svg { display: block; margin: 0 auto; width: min(100%, 31rem); height: auto; overflow: visible; }
 .figura figcaption {
   counter-increment: figura;
-  max-width: 34rem; margin: 1rem auto 0;
-  font-size: .87em; line-height: 1.6; color: var(--ink-faint); text-align: left;
+  max-width: 36rem; margin: 1.1rem auto 0;
+  font-family: var(--mono); font-size: .76rem; line-height: 1.7; color: var(--tinta-suave);
 }
-html[data-lang="es"] .figura figcaption::before { content: "Figura " counter(figura) ": "; }
-html[data-lang="en"] .figura figcaption::before { content: "Figure " counter(figura) ": "; }
-.figura figcaption::before { font-family: var(--sans); font-weight: 700; color: var(--verde-txt); }
+html[data-lang="es"] .figura figcaption::before { content: "Figura " counter(figura) " · "; }
+html[data-lang="en"] .figura figcaption::before { content: "Figure " counter(figura) " · "; }
+.figura figcaption::before { color: var(--tinta); font-weight: 600; }
+.figura figcaption em { font-family: var(--titulo); font-size: 1.12em; }
 
-/* Trazo de los diagramas matemáticos. Siguen siendo diagramas
-   —líneas finas, letra de imprenta—, sólo cambia el tintero. */
-.dia { color: var(--ink-soft); }
-.dia .axis    { stroke: currentColor; stroke-width: 1; opacity: .5; fill: none; }
-.dia .curve   { stroke: var(--bosque); stroke-width: 1.9; fill: none; stroke-linecap: round; }
-html[data-theme="dark"] .dia .curve { stroke: #93bd85; }
-.dia .curve-2 { stroke: var(--accent); stroke-width: 1.6; fill: none; stroke-dasharray: 4 4; }
-.dia .fill-a  { fill: var(--musgo); opacity: .28; }
-.dia .fill-b  { fill: var(--bellota); opacity: .26; }
-html[data-theme="dark"] .dia .fill-a { opacity: .3; }
-html[data-theme="dark"] .dia .fill-b { opacity: .22; }
-.dia .edge    { stroke: var(--bosque); stroke-width: 1.5; fill: none; stroke-linecap: round; }
-html[data-theme="dark"] .dia .edge { stroke: #93bd85; }
-.dia .node    { fill: var(--bosque); }
-html[data-theme="dark"] .dia .node { fill: #b9d9ac; }
-.dia .node-o  { fill: var(--paper); stroke: var(--bosque); stroke-width: 1.5; }
-html[data-theme="dark"] .dia .node-o { stroke: #93bd85; }
-.dia .accent   { stroke: var(--accent); }
-.dia .accent-f { fill: var(--accent); }
-.dia text { font-family: var(--math); font-size: 13px; fill: var(--ink-soft); }
+/* Tinta noche sobre papel, crema sobre la noche. Lima lo que hay que
+   recordar, lavanda la otra idea. Letra de las notas en Caveat. */
+.dia { color: var(--tinta); }
+.dia .axis    { stroke: currentColor; stroke-width: 1.2; opacity: .55; fill: none; stroke-linecap: round; }
+.dia .curve   { stroke: var(--tinta); stroke-width: 2.3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dia .curve-2 { stroke: var(--lila-letra); stroke-width: 1.6; fill: none; stroke-dasharray: 4 4; }
+.dia .fill-a  { fill: var(--lavanda); opacity: .55; }
+.dia .fill-b  { fill: var(--lima); opacity: .9; }
+.dia .edge    { stroke: var(--tinta); stroke-width: 1.7; fill: none; stroke-linecap: round; }
+.dia .edge.accent { stroke: var(--lila-letra); stroke-width: 3; }
+.dia .node    { fill: var(--tinta); }
+.dia .arista-bc { stroke: var(--lila-letra); fill: none; stroke-linecap: round; }
+.dia .node-o  { fill: var(--fondo); stroke: var(--tinta); stroke-width: 1.7; }
+.dia .accent   { stroke: var(--lila-letra); }
+.dia .accent-f { fill: var(--lima); stroke: var(--tinta); stroke-width: 1.4; }
+.dia .tick { stroke: currentColor; stroke-width: 1.1; opacity: .5; }
+.dia text { font-family: var(--titulo); font-size: 14px; fill: var(--tinta); }
 .dia text.lbl-i { font-style: italic; }
-.dia text.lbl-s { font-size: 11px; fill: var(--ink-faint); }
-.dia .tick { stroke: currentColor; stroke-width: 1; opacity: .45; }
+.dia text.lbl-s { font-family: var(--nota); font-weight: 700; font-size: 16px; fill: var(--lila-letra); }
+
+/* ---------- figuras con la estética de Propulsión UNAM ----------
+   La paleta sale del simulador de vuelo (Simulador/GUI/propulsion/tema.py).
+   En claro van sobre blanco, con el amarillo oscurecido para que se lea;
+   en oscuro, sobre el panel negro del simulador. Los SVG usan clases
+   (.s-am, .f-az, .t-eje…) para que el tema les cambie los colores. */
+:root{
+  --p-fondo:#FFFFFF; --p-borde:#E4E4E7; --p-reja:#EEEEF0; --p-eje:#9A9AA3; --p-texto:#141414; --p-texto2:#55555E; --p-suave:#C9C9D2;
+  --p-am:#F5E63B; --p-amt:#8A7A00; --p-amlinea:#D9BE00; --p-az:#2F6BFF; --p-ro:#E5484D; --p-ve:#16A34A; --p-na:#EA6A1A;
+  --p-lect:#F6F6F7; --p-banda:rgba(20,20,20,.04);
+}
+html[data-theme="dark"]{
+  --p-fondo:#070b15; --p-borde:#1c263c; --p-reja:#161f33; --p-eje:#4c5875; --p-texto:#FFFFFF; --p-texto2:#b3b9c5; --p-suave:#33405e;
+  --p-am:#F5E63B; --p-amt:#F5E63B; --p-amlinea:#F5E63B; --p-az:#5B8CFF; --p-ro:#FF6A5A; --p-ve:#3DDC4A; --p-na:#FF8A3A;
+  --p-lect:#0d1424; --p-banda:rgba(255,255,255,.04);
+}
+.panel{position:relative;max-width:36rem;margin:0 auto;background:var(--p-fondo);border:1px solid var(--p-borde);border-radius:16px;padding:1rem 1.1rem .8rem;color:var(--p-texto)}
+.panel::after{content:"";position:absolute;top:.7rem;right:.8rem;width:64px;height:20px;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23999'/%3E%3C/svg%3E")}
+.panel.sobrio{background:transparent;border-color:transparent;padding-inline:0}
+.panel.sobrio::after{display:none}
+html[data-theme="dark"] .panel.sobrio{background:var(--p-fondo);border-color:var(--p-borde);padding-inline:1.1rem}
+.panel svg{display:block;width:100%;height:auto;overflow:visible}
+.prop text{font-family:var(--mono)}
+.prop .t-tit{font-family:var(--ui);font-size:13px;font-weight:600;fill:var(--p-texto);text-anchor:middle}
+.prop .t-eje{font-size:10.5px;fill:var(--p-texto2);text-anchor:middle}
+.prop .t-chica{font-size:9.5px;fill:var(--p-texto2)}
+.prop .t-val{font-size:12.5px;font-weight:700}
+.prop .t-nota{font-size:10.5px;font-weight:600;fill:var(--p-texto)}
+.prop .t-et{font-family:var(--titulo);font-style:italic;font-size:14px;fill:var(--p-texto)}
+.prop .s-reja{stroke:var(--p-reja);stroke-width:1}
+.prop .s-eje{stroke:var(--p-eje)}
+.prop .s-tx{stroke:var(--p-texto)} .prop .s-tx2{stroke:var(--p-texto2)}
+.prop .s-am{stroke:var(--p-amlinea)} .prop .s-az{stroke:var(--p-az)} .prop .s-ro{stroke:var(--p-ro)} .prop .s-ve{stroke:var(--p-ve)} .prop .s-na{stroke:var(--p-na)}
+.prop .f-am{fill:var(--p-am)} .prop .f-amt{fill:var(--p-amt)} .prop .f-az{fill:var(--p-az)} .prop .f-ro{fill:var(--p-ro)} .prop .f-ve{fill:var(--p-ve)} .prop .f-na{fill:var(--p-na)}
+.prop .f-tx{fill:var(--p-texto)} .prop .f-tx2{fill:var(--p-suave)} .prop .f-suave{fill:var(--p-suave)} .prop .f-fondo{fill:var(--p-fondo)}
+.prop .m{stroke:var(--p-texto);stroke-width:1.4}
+html[data-theme="dark"] .prop .m{stroke:#FFFFFF}
+.prop .lect{fill:var(--p-lect);stroke:var(--p-borde)}
+.prop .lect-dest{stroke:var(--p-amlinea);stroke-width:1.5}
+.prop .banda{fill:var(--p-banda)}
+.prop .tok{fill:var(--p-lect);stroke:var(--p-borde)}
+.prop .tok-sol{fill:var(--p-am);stroke:var(--p-amlinea)}
+
+.profile-grid .panel{max-width:44rem}
+.figura .panel svg{width:100%;max-width:none}
+
+/* ---------- la línea de tiempo de la Trayectoria ---------- */
+.ruta-fig { --crecer: 0; }
+html.sin-js .ruta-fig { --crecer: 1; }
+.ruta-fig svg { width: min(100%, 44rem); }
+.ruta-linea {
+  fill: none; stroke: var(--tinta); stroke-width: 2.4; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--crecer));
+}
+.ruta-punta {
+  fill: none; stroke: var(--tinta); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  opacity: clamp(0, (var(--crecer) - .94) * 18, 1);
+}
+.hito {
+  opacity: clamp(0, (var(--crecer) - var(--i) * .16 - .03) * 9, 1);
+  transition: opacity .3s var(--ease);
+}
+.hito circle { fill: var(--fondo); stroke: var(--tinta); stroke-width: 2.2; }
+.hito-tema circle { fill: var(--lima); }
+.h-anio { font-family: var(--titulo); font-weight: 900; font-size: 19px; fill: var(--tinta); text-anchor: middle; }
+.h-nota { font-family: var(--nota); font-weight: 700; font-size: 17px; fill: var(--lila-letra); text-anchor: middle; }
 
 /* ---------- cuadros ---------- */
-/* Numerados por contador, igual que las figuras: hay más de uno. */
-.cuadro { counter-increment: cuadro; margin: 0 0 2rem; overflow-x: auto; }
+.cuadro { counter-increment: cuadro; margin: 0 0 2.4rem; overflow-x: auto; }
 .cuadro table { width: 100%; border-collapse: collapse; font-size: .95em; }
 .cuadro thead th {
-  text-align: left; font-family: var(--sans); font-size: .76em; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint);
-  padding: .5rem .7rem; border-bottom: 1.5px solid var(--rule);
+  text-align: left; font-family: var(--mono); font-size: .72em; font-weight: 500;
+  color: var(--tinta-suave); padding: .55rem .7rem; border-bottom: 1.5px solid var(--tinta);
 }
-.cuadro tbody td { padding: .6rem .7rem; vertical-align: baseline; color: var(--ink-soft); border-bottom: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
-.cuadro tbody tr:last-child td { border-bottom: 1.5px solid var(--rule); }
-.cuadro td.num { font-family: var(--sans); font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 1.08em; }
+.cuadro tbody td { padding: .7rem .7rem; vertical-align: baseline; border-bottom: 1px solid var(--linea-suave); }
+.cuadro tbody tr:last-child td { border-bottom: 1.5px solid var(--tinta); }
+.cuadro td.num { font-family: var(--titulo); font-weight: 800; white-space: nowrap; font-size: 1.12em; }
 .cuadro th.num-col { text-align: right; }
-/* El cuadro de cursos tiene cinco columnas: pide letra algo menor y
-   se desplaza en horizontal dentro de su caja si no cabe. */
-.cuadro-cursos table { font-size: .87em; min-width: 40rem; }
-.cuadro-cursos td.num { font-size: 1em; }
+.cuadro-cursos table { font-size: .9em; min-width: 40rem; }
+.cuadro-cursos td.num { font-family: var(--mono); font-weight: 500; font-size: .9em; }
 .cuadro-cursos td:last-child, .cuadro-cursos th:last-child { text-align: right; }
-.cuadro caption { caption-side: bottom; text-align: left; font-size: .87em; color: var(--ink-faint); padding-top: .8rem; }
-html[data-lang="es"] .cuadro caption::before { content: "Cuadro " counter(cuadro) ": "; }
-html[data-lang="en"] .cuadro caption::before { content: "Table " counter(cuadro) ": "; }
-.cuadro caption::before { font-family: var(--sans); font-weight: 700; color: var(--verde-txt); }
+.cuadro caption {
+  caption-side: bottom; text-align: left; padding-top: .9rem;
+  font-family: var(--mono); font-size: .76rem; line-height: 1.7; color: var(--tinta-suave);
+}
+html[data-lang="es"] .cuadro caption::before { content: "Cuadro " counter(cuadro) " · "; }
+html[data-lang="en"] .cuadro caption::before { content: "Table " counter(cuadro) " · "; }
+.cuadro caption::before { color: var(--tinta); font-weight: 600; }
 
 /* ============================================================
    7. Bloques de contenido
    ============================================================ */
-.profile-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
-.profile-text { max-width: var(--measure); }
-.profile-text p { color: var(--ink-soft); }
-.lede { font-size: 1.12em; color: var(--ink) !important; }
+.profile-grid { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 4vw, 2.4rem); align-items: start; }
+.profile-grid { margin-bottom: 2.6rem; }
+.profile-text { max-width: var(--medida); }
+.lede { font-size: 1.25em; line-height: 1.45; font-weight: 500; }
 
-/* Enunciado destacado: hoja de papel con una rama al margen. */
+/* Tarjeta de noche: lo técnico (la tesis, el puesto docente). */
 .statement {
-  position: relative;
-  background: var(--paper-2); border-radius: var(--radio);
-  padding: 1.2rem 1.4rem 1.3rem 1.6rem; margin-bottom: 2rem;
-  overflow: hidden;
+  position: relative; overflow: hidden;
+  background: var(--noche) var(--glifos) 0 0 / 480px;
+  color: var(--crema);
+  border-radius: var(--radio);
+  padding: clamp(1.5rem, 3.5vw, 2.3rem);
+  margin-bottom: 2.4rem;
+  box-shadow: var(--sombra);
 }
-.statement::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-  background: var(--hoja); opacity: .75;
-}
-.tag {
-  font-family: var(--sans); font-size: .72em; font-weight: 700;
-  letter-spacing: .11em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: .35rem;
-}
-.statement h3 { font-size: 1.18rem; font-style: italic; font-weight: 400; max-width: var(--measure); }
-.statement p { color: var(--ink-soft); max-width: var(--measure); }
-.meta { font-size: .89em !important; color: var(--ink-faint) !important; margin-top: .8rem; }
+html[data-theme="dark"] .statement { background-color: var(--fondo); border: 1px solid var(--linea); box-shadow: none; }
+.statement .tag { color: var(--crema-suave); }
+.statement h3 { color: var(--crema); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.6rem); letter-spacing: -.01em; max-width: 30em; margin-bottom: .7rem; }
+.statement p { max-width: var(--medida); }
+.meta { font-family: var(--ui); font-size: .88rem !important; color: var(--crema-suave); margin-top: 1rem; }
 
-.cards-4 { display: grid; grid-template-columns: 1fr; gap: 1.6rem 2.5rem; }
+.cards-4 { display: grid; grid-template-columns: 1fr; gap: 2rem 2.6rem; counter-reset: tarjeta; }
 @media (min-width: 720px) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: .3rem; }
-.card p { color: var(--ink-soft); font-size: .96em; }
-
-/* Cada tarjeta de investigación lleva su propia hoja de árbol. */
-.cards-4 .card > h3::before {
-  content: ""; display: inline-block; vertical-align: -1px;
-  width: 15px; height: 15px; margin-right: .45rem;
-  background: var(--hojita) center / contain no-repeat;
+.cards-4 .card { counter-increment: tarjeta; }
+.cards-4 .card::before {
+  content: counter(tarjeta, decimal-leading-zero);
+  display: block; font-family: var(--titulo); font-weight: 900; font-size: 1.6rem; line-height: 1;
+  margin-bottom: .6rem;
 }
-:root { --hojita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14 2 C 6 2, 2 6, 2 11 c 0 1.5, .5 2.6, 1 3 C 4 9, 8 6, 12 5 C 9 7, 5.5 9.5, 4.5 14.5 C 6 15, 8 14.6, 9.6 13.4 C 13 10.8, 14.4 6, 14 2 z' fill='%236e9a62'/%3E%3C/svg%3E"); }
-html[data-theme="dark"] { --hojita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14 2 C 6 2, 2 6, 2 11 c 0 1.5, .5 2.6, 1 3 C 4 9, 8 6, 12 5 C 9 7, 5.5 9.5, 4.5 14.5 C 6 15, 8 14.6, 9.6 13.4 C 13 10.8, 14.4 6, 14 2 z' fill='%2382ab73'/%3E%3C/svg%3E"); }
+.cards-4 .card:first-child::before { display: inline-block; background: var(--trazo-lima) center / 100% 100% no-repeat; color: var(--sobre-lima); padding: .1rem .35rem; }
+.card h3 { font-weight: 800; font-size: 1.15rem; margin-bottom: .35rem; }
+.card p { font-size: .97em; color: var(--tinta-suave); }
 
 /* ---------- citas en BibTeX ---------- */
-/* Plegadas por omisión: quien las quiere sabe buscarlas, y quien no,
-   no debería tropezarse con veinte líneas de llaves. */
-.cita { margin: .7rem 0 0; max-width: var(--measure); }
+.cita { margin: .8rem 0 0; max-width: var(--medida); }
 .cita summary {
-  display: inline-flex; align-items: center; gap: .4rem; cursor: pointer;
-  font-family: var(--sans); font-size: .72em; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer;
+  font-family: var(--mono); font-size: .76rem; color: var(--tinta-suave);
   list-style: none;
 }
 .cita summary::-webkit-details-marker { display: none; }
-.cita summary::before {
-  content: ""; width: 0; height: 0; flex: none;
-  border: .3em solid transparent; border-left-color: currentColor;
-  transition: rotate .2s var(--ease);
-  transform-origin: 30% 50%;
-}
-.cita[open] summary::before { rotate: 90deg; }
-.cita summary:hover { color: var(--heading); }
-
-.cita-caja { position: relative; margin-top: .55rem; }
+.cita summary::before { content: "+"; font-weight: 600; transition: rotate .2s var(--ease); }
+.cita[open] summary::before { rotate: 45deg; }
+.cita summary:hover { color: var(--tinta); }
+.cita-caja { position: relative; margin-top: .6rem; }
 .cita pre {
   margin: 0; overflow-x: auto;
-  background: var(--paper-2); border-radius: 10px;
-  padding: .95rem 1.05rem;
-  font-family: var(--mono); font-size: .78em; line-height: 1.6;
-  color: var(--ink-soft);
-  -webkit-overflow-scrolling: touch;
+  background: var(--tarjeta); border-radius: 12px;
+  padding: 1rem 1.1rem;
+  font-family: var(--mono); font-size: .76em; line-height: 1.65; color: var(--tinta);
 }
 .cita code { font: inherit; }
 .cita-copiar {
-  position: absolute; top: .5rem; right: .5rem;
-  font-family: var(--sans); font-size: .68rem; font-weight: 700;
-  letter-spacing: .04em;
-  color: var(--ink-faint); background: var(--paper);
-  border: 1px solid var(--rule); border-radius: 999px;
-  padding: .28rem .7rem; cursor: pointer; line-height: 1;
-  transition: color .2s var(--ease), border-color .2s var(--ease);
+  position: absolute; top: .55rem; right: .55rem;
+  font-family: var(--mono); font-size: .68rem;
+  color: var(--tinta-suave); background: var(--fondo);
+  border: 1px solid var(--linea); border-radius: 999px;
+  padding: .3rem .7rem; cursor: pointer; line-height: 1;
 }
-.cita-copiar:hover { color: var(--heading); border-color: var(--accent); }
-.cita-copiar[data-ok] { color: var(--verde-txt); border-color: var(--verde-txt); }
+.cita-copiar:hover { color: var(--tinta); border-color: var(--tinta); }
+.cita-copiar[data-ok] { background: var(--lima); color: var(--sobre-lima); border-color: var(--lima); }
 
-/* ---------- novedades ---------- */
-/* Una hoja marca cada entrada y un hilo verde las enhebra: es la única
-   lista del sitio que se lee de arriba abajo como una línea de tiempo. */
-.novedades { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
-.novedades li {
-  position: relative;
-  display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem;
-  padding: .85rem 0 .85rem 1.6rem;
+/* ---------- plegables: lo secundario, a un clic ---------- */
+.plegable { margin: 1rem 0 .4rem; border-top: 1px solid var(--linea-suave); }
+.plegable summary {
+  display: flex; align-items: center; gap: .55rem; cursor: pointer; list-style: none;
+  padding: .85rem 0; font-family: var(--mono); font-size: .8rem; color: var(--tinta-suave);
 }
-.novedades li::before {
-  content: ""; position: absolute; left: 0; top: 1.05rem;
-  width: 13px; height: 13px;
-  background: var(--hojita) center / contain no-repeat;
+.plegable summary::-webkit-details-marker { display: none; }
+.plegable summary::before {
+  content: "+"; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; flex: none;
+  border: 1px solid var(--linea); border-radius: 50%; font-weight: 600; color: var(--tinta);
+  transition: rotate .2s var(--ease), background-color .2s var(--ease);
 }
-.novedades li::after {
-  content: ""; position: absolute; left: 6px; top: 2.1rem; bottom: -.2rem;
-  border-left: 1px solid var(--rule);
-}
-.novedades li:last-child::after { display: none; }
-.nv-fecha { font-family: var(--sans); font-size: .84em; font-weight: 700; color: var(--accent); padding-top: .22rem; }
-.novedades p { font-size: .96em; color: var(--ink-soft); margin: 0; max-width: var(--measure); }
-.novedades a { border-bottom: 1px solid var(--rule); }
-.novedades a:hover { border-bottom-color: var(--accent); }
+.plegable[open] summary::before { rotate: 45deg; background: var(--lima); border-color: var(--lima); color: var(--sobre-lima); }
+.plegable summary:hover { color: var(--tinta); }
+.plegable > :not(summary) { margin-bottom: 1rem; }
+.contacto-cv { margin: 0 0 2rem; }
 
 /* ---------- bibliografía ---------- */
-.pubs { list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: bib; }
+.pubs { list-style: none; margin: 0 0 1rem; padding: 0; }
+#publicaciones { counter-reset: subsection bib; }
 .pub {
   counter-increment: bib;
-  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .7rem;
-  padding: 1rem 0;
+  display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: .8rem;
+  padding: 1.15rem 0; border-bottom: 1px solid var(--linea-suave);
 }
+.pub:last-child { border-bottom: 0; }
 .pub::before {
   content: "[" counter(bib) "]";
-  font-family: var(--sans); font-size: .84em; font-weight: 700;
-  color: var(--ink-faint); padding-top: .25rem;
+  font-family: var(--mono); font-size: .82em; color: var(--tinta-suave); padding-top: .3rem;
 }
-.pub-body h3 { font-size: 1.06rem; font-weight: 700; line-height: 1.38; margin-bottom: .25rem; max-width: var(--measure); }
-.pub-body p { font-size: .95em; color: var(--ink-soft); margin-bottom: .35rem; max-width: var(--measure); }
-.authors { color: var(--ink) !important; }
-.venue { font-style: italic; color: var(--ink-faint) !important; }
-.pub-links a, .doi { font-family: var(--mono); font-size: .82em; }
-.pub-links a { border-bottom: 1px solid var(--rule); }
-.pub-links a:hover { border-bottom-color: var(--accent); }
+.pub-body h3 { font-weight: 800; font-size: 1.15rem; line-height: 1.32; margin-bottom: .35rem; max-width: var(--medida); }
+.pub-body p { font-size: .96em; margin-bottom: .4rem; max-width: var(--medida); }
+.authors { font-family: var(--ui); font-size: .9em !important; }
+.venue { font-style: italic; color: var(--tinta-suave); }
+.pub-links a, .doi { font-family: var(--mono); font-size: .8em; }
 
 .talks { list-style: none; margin: 0; padding: 0; }
-.talks li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .8rem; padding: .8rem 0; }
-.talks .yr { font-family: var(--sans); font-weight: 700; font-size: .9em; color: var(--accent); padding-top: .2rem; }
-.talks h3 { font-size: 1.02rem; margin-bottom: .2rem; }
-.talks p { font-size: .95em; color: var(--ink-soft); margin-bottom: .25rem; max-width: var(--measure); }
+.talks li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .8rem; padding: .9rem 0; }
+.talks .yr { font-family: var(--mono); font-size: .82em; color: var(--tinta-suave); padding-top: .28rem; }
+.talks h3 { font-weight: 800; font-size: 1.06rem; margin-bottom: .25rem; }
+.talks p { font-size: .96em; margin-bottom: .3rem; max-width: var(--medida); }
 
 /* ---------- proyectos ---------- */
-.projects { display: grid; gap: 2.4rem; }
-.project > header { margin-bottom: .9rem; }
-.project h3 { font-size: 1.24rem; margin-bottom: .2rem; }
-.project-sub { font-size: .93em; color: var(--ink-faint); font-style: italic; margin: 0; max-width: var(--measure); }
+.projects { display: grid; gap: 2.8rem; }
+.project > header { margin-bottom: 1rem; }
+.project h3 { font-weight: 900; font-size: 1.55rem; letter-spacing: -.015em; margin-bottom: .3rem; }
+.project-sub { font-style: italic; color: var(--tinta-suave); margin: 0; max-width: var(--medida); }
 
-/* La viñeta es un paraguas diminuto: el mango va dibujado antes que
-   la cúpula, para que ésta le tape el arranque. */
-.feats { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .6rem; }
-.feats li { position: relative; padding-left: 1.5rem; font-size: .96em; color: var(--ink-soft); max-width: var(--measure); }
+/* Viñetas: los vértices de la constelación. */
+.feats { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .65rem; }
+.feats li { position: relative; padding-left: 1.4rem; font-size: .98em; max-width: var(--medida); }
 .feats li::before {
-  content: ""; position: absolute; left: 0; top: .4em;
-  width: 13px; height: 15px;
-  background: var(--paraguita) center / contain no-repeat;
+  content: ""; position: absolute; left: 0; top: .58em;
+  width: 7px; height: 7px; border-radius: 50%;
+  border: 1.6px solid var(--tinta);
 }
-:root { --paraguita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 11 V 21 c 0 3.2, -4.2 3.2, -4.2 0' fill='none' stroke='%232f4a38' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M1.2 13.4 C 1.2 6.2, 5.6 1, 11 1 C 16.4 1, 20.8 6.2, 20.8 13.4 C 17.6 9.8, 15 14.4, 12 11.6 C 11.4 13.2, 10.6 13.2, 10 11.6 C 7 14.4, 4.4 9.8, 1.2 13.4 z' fill='%23a9713f'/%3E%3C/svg%3E"); }
-html[data-theme="dark"] { --paraguita: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cpath d='M11 11 V 21 c 0 3.2, -4.2 3.2, -4.2 0' fill='none' stroke='%235f7d57' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M1.2 13.4 C 1.2 6.2, 5.6 1, 11 1 C 16.4 1, 20.8 6.2, 20.8 13.4 C 17.6 9.8, 15 14.4, 12 11.6 C 11.4 13.2, 10.6 13.2, 10 11.6 C 7 14.4, 4.4 9.8, 1.2 13.4 z' fill='%23d5a670'/%3E%3C/svg%3E"); }
-
 .feats strong { margin-right: .25rem; }
-.project-note { font-size: .93em; color: var(--ink-faint); font-style: italic; margin-bottom: .6rem; max-width: var(--measure); }
-.project-links a, .repo { font-family: var(--mono); font-size: .82em; color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
-.project-links a:hover { color: var(--heading); border-bottom-color: var(--accent); }
+.project-note { font-style: italic; color: var(--tinta-suave); margin-bottom: .7rem; max-width: var(--medida); }
+.project-links a, .repo { font-family: var(--mono); font-size: .8em; }
 
 /* ---------- docencia ---------- */
 .teaching-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem 2.5rem; align-items: start; }
-.teaching-grid .card {
-  background: var(--paper-2); border-radius: var(--radio); padding: 1.3rem 1.4rem;
-}
+.teaching-grid .card { background: var(--tarjeta); border-radius: var(--radio); padding: 1.5rem 1.6rem; }
 
 /* ============================================================
-   8. Trayectoria — el alcanfor
+   8. Trayectoria
    ============================================================ */
 .timeline { display: grid; }
-.tl-item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; }
-.tl-date { font-family: var(--sans); font-size: .86em; font-weight: 700; color: var(--accent); padding-top: .25rem; }
-.tl-body h4 { font-size: 1.05rem; margin-bottom: .12rem; }
-.tl-org { font-size: .93em; color: var(--ink-faint); font-style: italic; margin-bottom: .4rem; }
-.tl-body p:not(.tl-org) { font-size: .95em; color: var(--ink-soft); max-width: var(--measure); margin-bottom: 0; }
+.tl-item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--linea-suave); }
+.timeline .tl-item:last-child { border-bottom: 0; }
+.tl-date { font-family: var(--mono); font-size: .8em; color: var(--tinta-suave); padding-top: .3rem; }
+.tl-body h4 { font-weight: 800; font-size: 1.12rem; margin-bottom: .15rem; }
+.tl-org { font-family: var(--ui); font-size: .9em; color: var(--tinta-suave); margin-bottom: .5rem; }
+.tl-body p:not(.tl-org) { font-size: .97em; max-width: var(--medida); margin-bottom: 0; }
+.tl-extra { font-size: .9em !important; color: var(--tinta-suave); margin-top: .65rem !important; }
+.tl-dur { display: inline-block; font-size: .92em; }
+.tl-body .feats { margin-top: .8rem; }
 
-/* El árbol crece con el desplazamiento: main.js escribe --crecer
-   entre 0 y 1, y de ahí salen el trazo del tronco y las copas.
-   Los caminos llevan pathLength="1", así que el dasharray es 1
-   sin importar su longitud real. */
-.arbol-fig { --crecer: 0; }
-/* Si main.js nunca respondió, el árbol se dibuja entero de una vez
-   en lugar de quedarse en un tronco invisible. */
-html.sin-js .arbol-fig { --crecer: 1; }
-.arbol-svg .rama {
-  fill: none; stroke: var(--bosque); stroke-linecap: round; stroke-width: 3.4;
-  stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--crecer));
-}
-html[data-theme="dark"] .arbol-svg .rama { stroke: #7c9c72; }
-.arbol-svg .rama-tronco { stroke-width: 5.6; }
-.arbol-svg .rama-fina { stroke-width: 2.4; }
-.arbol-svg .copa {
-  fill: var(--hoja); transform-box: fill-box; transform-origin: center bottom;
-  opacity: clamp(0, (var(--crecer) - .45) * 3.2, 1);
-  scale: clamp(.2, (var(--crecer) - .45) * 3.2, 1);
-  transition: opacity .5s var(--ease), scale .5s var(--ease);
-}
-.arbol-svg .copa-2 { fill: var(--musgo); opacity: clamp(0, (var(--crecer) - .58) * 3.2, .95); scale: clamp(.2, (var(--crecer) - .58) * 3.2, 1); }
-.arbol-svg .copa-3 { fill: var(--colina-cerca); opacity: clamp(0, (var(--crecer) - .7) * 3.4, .9); scale: clamp(.2, (var(--crecer) - .7) * 3.4, 1); }
-/* Halo del color del papel: los años caen a veces sobre la copa y
-   sin él quedarían verde sobre verde. */
-.arbol-svg .anio {
-  font-family: var(--sans); font-size: 11px; font-weight: 700; fill: var(--ink-faint);
-  paint-order: stroke fill; stroke: var(--paper); stroke-width: 3.6px; stroke-linejoin: round;
-  opacity: clamp(0, (var(--crecer) - .3) * 2.6, 1);
-}
-.arbol-svg .bellota-fruto { fill: var(--bellota); opacity: clamp(0, (var(--crecer) - .82) * 6, 1); }
-.arbol-svg .suelo { stroke: var(--musgo); stroke-width: 2.4; stroke-linecap: round; fill: none; opacity: .55; }
-
-/* Un cuarto nivel, sin número: sirve para partir una lista larga
-   (las escuelas de posgrado y las preuniversitarias) sin inflar el
-   índice con una subsección más. */
-.subsubhead {
-  font-family: var(--sans); font-size: .74rem; font-weight: 700;
-  letter-spacing: .11em; text-transform: uppercase;
-  color: var(--ink-faint); margin: 1.8rem 0 .8rem;
-}
-
-/* Detalle secundario de una entrada de la línea de tiempo: se lee
-   después del párrafo principal, no compite con él. */
-.tl-extra { font-size: .89em !important; color: var(--ink-faint) !important; margin-top: .6rem !important; }
-.tl-dur { display: inline-block; font-weight: 400; color: var(--ink-faint); font-size: .92em; }
-.tl-body .feats { margin-top: .7rem; }
-
-.idiomas { color: var(--ink-soft); }
-
-/* Cobertura en medios: los enlaces se separan del texto para que se vea
-   de un vistazo cuáles tienen fuente consultable. */
-.medios a { font-family: var(--sans); font-size: .82em; font-weight: 700; white-space: nowrap; }
+.idiomas { max-width: var(--medida); }
 
 .awards, .schools { list-style: none; margin: 0; padding: 0; }
 .awards li, .schools li {
   display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1rem;
-  padding: .65rem 0; font-size: .95em; color: var(--ink-soft);
+  padding: .7rem 0; font-size: .97em;
 }
-.aw-year { font-family: var(--sans); font-size: .84em; font-weight: 700; color: var(--accent); white-space: nowrap; padding-top: .28rem; }
-.awards li > span:last-child, .schools li > span:last-child { max-width: var(--measure); }
+.aw-year { font-family: var(--mono); font-size: .82em; color: var(--tinta-suave); white-space: nowrap; padding-top: .28rem; }
+.awards li > span:last-child, .schools li > span:last-child { max-width: var(--medida); }
+.medios a { font-family: var(--mono); font-size: .8em; white-space: nowrap; }
 
-.skills { display: grid; grid-template-columns: 1fr; gap: 1.3rem 2.5rem; }
+.skills { display: grid; grid-template-columns: 1fr; gap: 1.4rem 2.6rem; }
 @media (min-width: 720px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.skill-group h4 {
-  font-family: var(--sans); font-size: .76rem; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem;
+.skill-group h4 { font-family: var(--mono); font-size: .76rem; font-weight: 500; color: var(--tinta-suave); margin-bottom: .35rem; }
+.skill-group p { font-size: .96em; margin-bottom: .3rem; }
+
+
+/* ---------- divulgación: el canal y la prensa ---------- */
+.canal {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center;
+  background: var(--noche) var(--glifos) 0 0 / 480px;
+  color: var(--crema); border-radius: var(--radio);
+  padding: clamp(1.6rem, 4vw, 2.6rem); margin-bottom: 1rem; box-shadow: var(--sombra);
 }
-.skill-group p { font-size: .94em; color: var(--ink-soft); margin-bottom: .3rem; }
+html[data-theme="dark"] .canal { background-color: var(--fondo); border: 1px solid var(--linea); box-shadow: none; }
+.canal .tag { color: var(--crema-suave); }
+.canal h3 { color: var(--crema); font-weight: 900; font-size: clamp(1.8rem, 3.6vw, 2.5rem); letter-spacing: -.02em; margin-bottom: .8rem; }
+.canal-sub { display: block; font-family: var(--titulo); font-style: italic; font-weight: 500; font-size: .5em; color: var(--crema-suave); letter-spacing: 0; margin-top: .3rem; }
+.canal p { max-width: 34em; }
+.canal-nota { font-family: var(--nota); font-weight: 700; font-size: 1.6rem; color: var(--lavanda); rotate: -3deg; margin-top: .6rem; display: inline-block; }
+.canal-redes { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.canal-redes a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .9rem 1.1rem; border: 1px solid var(--noche-linea); border-radius: 14px;
+  text-decoration: none; color: var(--crema);
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+.canal-redes a:hover { background: var(--lima); color: var(--sobre-lima); border-color: var(--lima); }
+.canal-redes .red { font-family: var(--titulo); font-weight: 800; font-size: 1.1rem; }
+.canal-redes .usuario { font-family: var(--mono); font-size: .78rem; opacity: .85; }
+
+.prensa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.prensa a {
+  display: flex; flex-direction: column; gap: .45rem; height: 100%;
+  padding: 1.2rem 1.25rem 1.1rem; border: 1px solid var(--linea-suave); border-radius: 16px;
+  text-decoration: none; color: var(--tinta); background: var(--fondo);
+  transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+html[data-theme="dark"] .prensa a { background: var(--fondo); border-color: var(--linea); }
+html[data-theme="dark"] .prensa a:hover { border-color: var(--tinta); box-shadow: none; }
+.prensa a:hover { border-color: var(--tinta); transform: translateY(-3px); box-shadow: var(--sombra); }
+.prensa .medio { font-family: var(--mono); font-size: .72rem; color: var(--tinta-suave); }
+.prensa .titular { font-family: var(--titulo); font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
+.prensa .bajada { font-size: .9rem; line-height: 1.5; color: var(--tinta-suave); }
+.prensa .fecha { margin-top: auto; padding-top: .4rem; font-family: var(--mono); font-size: .72rem; color: var(--tinta); }
+.prensa a:hover .fecha span { background: var(--trazo-lima) center / 100% 95% no-repeat; color: var(--sobre-lima); padding: 0 .2rem; }
+@media (max-width: 720px) { .canal { grid-template-columns: 1fr; } }
 
 /* ============================================================
    9. Contacto
    ============================================================ */
-.contact-lede { font-style: italic; color: var(--ink-soft); max-width: var(--measure); margin-bottom: 1.7rem; }
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.3rem; }
-.c-label {
-  display: block; font-family: var(--sans); font-size: .72em; font-weight: 700;
-  letter-spacing: .11em; text-transform: uppercase; color: var(--accent); margin-bottom: .15rem;
+.contact-lede { font-style: italic; font-size: 1.12em; max-width: var(--medida); margin-bottom: 1.9rem; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.4rem; }
+.c-label { display: block; font-family: var(--mono); font-size: .72em; color: var(--tinta-suave); margin-bottom: .2rem; }
+.contact-grid a {
+  font-family: var(--mono); font-size: .86em; word-break: break-word;
+  text-decoration: underline; text-decoration-color: var(--linea); text-underline-offset: .2em;
 }
-.contact-grid a { font-family: var(--mono); font-size: .84em; color: var(--ink); word-break: break-word; border-bottom: 1px solid var(--rule); }
-.contact-grid a:hover { border-bottom-color: var(--accent); }
+.contact-grid a:hover { background: var(--trazo-lima) center / 100% 95% no-repeat; color: var(--sobre-lima); text-decoration-color: transparent; }
 
 /* ============================================================
-   10. Pie — la parada del bosque
+   10. Pie — la noche otra vez, con la firma
    ============================================================ */
-.sheet-foot {
-  position: relative;
+.pie {
+  position: relative; overflow: hidden;
+  background: var(--hondo); color: var(--crema);
+  padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(2.4rem, 5vw, 3.4rem);
   margin-top: clamp(2rem, 5vw, 3rem);
-  /* El relleno de abajo deja un carril libre para la hierba y el
-     autobús, para que no pasen por encima del texto. */
-  padding: 3.4rem var(--pad) 4.6rem;
-  font-family: var(--sans); font-size: .82em; color: var(--ink-faint);
-  display: flex; flex-wrap: wrap; gap: .4rem 2rem; justify-content: space-between; align-items: flex-end;
-  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--musgo) 14%, transparent) 100%);
-  overflow: hidden;
 }
-.sheet-foot p { margin: 0; }
-.footer-note { font-style: italic; }
-
-/* La hierba del borde inferior, dibujada de una vez. */
-.sheet-foot::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
-  background: var(--pasto) repeat-x bottom center; background-size: auto 26px;
-  opacity: .5; pointer-events: none;
+html[data-theme="dark"] .pie { border-top: 1px solid var(--linea); }
+.pie-inner { position: relative; z-index: 1; pointer-events: none; }
+.pie-inner a { pointer-events: auto; }
+.glifos { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.firma {
+  font-family: var(--titulo); font-weight: 800; font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  color: var(--crema); margin: 0; letter-spacing: -.01em;
 }
-:root { --pasto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26'%3E%3Cg fill='none' stroke='%236e9a62' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 26 C 5 18, 2 13, 0 10'/%3E%3Cpath d='M14 26 C 14 17, 16 11, 20 7'/%3E%3Cpath d='M22 26 C 21 19, 22 14, 24 11'/%3E%3Cpath d='M40 26 C 39 17, 36 12, 32 9'/%3E%3Cpath d='M48 26 C 49 18, 52 13, 56 10'/%3E%3Cpath d='M56 26 C 56 19, 55 15, 54 12'/%3E%3Cpath d='M74 26 C 73 17, 70 12, 66 8'/%3E%3Cpath d='M82 26 C 83 18, 86 13, 90 10'/%3E%3Cpath d='M92 26 C 92 19, 91 14, 90 11'/%3E%3Cpath d='M108 26 C 107 17, 104 13, 100 10'/%3E%3Cpath d='M116 26 C 117 18, 119 14, 120 12'/%3E%3C/g%3E%3C/svg%3E"); }
-html[data-theme="dark"] { --pasto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26'%3E%3Cg fill='none' stroke='%235f7d57' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 26 C 5 18, 2 13, 0 10'/%3E%3Cpath d='M14 26 C 14 17, 16 11, 20 7'/%3E%3Cpath d='M22 26 C 21 19, 22 14, 24 11'/%3E%3Cpath d='M40 26 C 39 17, 36 12, 32 9'/%3E%3Cpath d='M48 26 C 49 18, 52 13, 56 10'/%3E%3Cpath d='M56 26 C 56 19, 55 15, 54 12'/%3E%3Cpath d='M74 26 C 73 17, 70 12, 66 8'/%3E%3Cpath d='M82 26 C 83 18, 86 13, 90 10'/%3E%3Cpath d='M92 26 C 92 19, 91 14, 90 11'/%3E%3Cpath d='M108 26 C 107 17, 104 13, 100 10'/%3E%3Cpath d='M116 26 C 117 18, 119 14, 120 12'/%3E%3C/g%3E%3C/svg%3E"); }
-
-/* El autobús-gato cruza el pie de vez en cuando y se va. */
-.gatobus {
-  position: absolute; left: 0; bottom: 22px; width: 132px; height: auto;
-  opacity: .55; pointer-events: none;
-  animation: cruzar 34s linear infinite;
+.nota-mano {
+  display: inline-block; margin: .2rem 0 1.8rem 1.2rem;
+  font-family: var(--nota); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  color: var(--lavanda); rotate: -4deg;
 }
-.gatobus .carro { fill: var(--bellota); }
-.gatobus .oscuro { fill: var(--bosque); }
-.gatobus .ventana { fill: var(--paper); opacity: .85; }
-.gatobus .ojo-g { fill: #fdfcf7; }
-.gatobus .pupila-g { fill: var(--hollin); }
-.gatobus .pata { stroke: var(--bosque); stroke-width: 3.4; stroke-linecap: round; fill: none; }
-.gatobus .cola { stroke: var(--bellota); stroke-width: 9; stroke-linecap: round; fill: none; }
-.gatobus .patas { animation: trotar .3s steps(2, jump-none) infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes trotar { 50% { translate: 0 -2.5px; } }
-@keyframes cruzar {
-  from { transform: translateX(-170px); }
-  to   { transform: translateX(calc(var(--sheet) + 200px)); }
-}
+.pie-meta { font-family: var(--mono); font-size: .74rem; color: var(--crema-suave); margin: 0; }
 
 /* ============================================================
-   11. Escenografía — el aire alrededor del cuaderno
+   11. Aparición progresiva
    ============================================================ */
-.escenografia { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-
-/* ---------- nubes ---------- */
-.nube { position: absolute; color: var(--nube); opacity: .8; width: 34rem; height: auto; filter: blur(.5px); will-change: transform; }
-html[data-theme="dark"] .nube { opacity: .32; }
-.nube-1 { top: 7vh;  left: -15rem; animation: derivar 82s ease-in-out infinite alternate; }
-.nube-2 { top: 30vh; right: -13rem; width: 24rem; opacity: .62; animation: derivar 104s ease-in-out infinite alternate-reverse; }
-.nube-3 { top: 62vh; left: -17rem; width: 19rem; opacity: .5; animation: derivar 128s ease-in-out infinite alternate; }
-html[data-theme="dark"] .nube-2, html[data-theme="dark"] .nube-3 { opacity: .24; }
-@keyframes derivar { from { translate: 0 0; } to { translate: 5vw -1.5vh; } }
-
-/* ---------- hojas que caen ---------- */
-/* Caen por los márgenes exteriores, nunca sobre el texto. */
-.hoja-cae {
-  position: absolute; top: -4vh;
-  width: 16px; height: 16px;
-  background: var(--hojita) center / contain no-repeat;
-  opacity: .7;
-  will-change: transform;
-  animation: caer linear infinite;
-}
-.h1 { left: 4vw;  animation-duration: 19s; animation-delay: -3s; }
-.h2 { left: 11vw; animation-duration: 26s; animation-delay: -12s; scale: .75; }
-.h3 { right: 5vw; animation-duration: 22s; animation-delay: -7s; }
-.h4 { right: 12vw; animation-duration: 30s; animation-delay: -19s; scale: .8; }
-@keyframes caer {
-  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-  8%   { opacity: .7; }
-  50%  { transform: translate(3vw, 52vh) rotate(200deg); }
-  92%  { opacity: .55; }
-  100% { transform: translate(-1vw, 108vh) rotate(400deg); opacity: 0; }
-}
-
-/* ---------- duendes del hollín ---------- */
-/* Sólo en los márgenes exteriores: nunca se cruzan con el texto. */
-/* El color se hereda hacia dentro del <use>: ver el comentario del HTML. */
-.susuwatari { position: absolute; width: 22px; height: 22px; color: var(--hollin); opacity: .88; will-change: transform; }
-.s1 { top: 22vh; left: 4vw;  animation: flotar 11s ease-in-out infinite; }
-.s2 { top: 52vh; left: 8vw;  animation: flotar 14s ease-in-out infinite 2.5s; scale: .8; }
-.s3 { top: 77vh; left: 3vw;  animation: flotar  9s ease-in-out infinite 1.2s; }
-.s4 { top: 33vh; right: 5vw; animation: flotar 13s ease-in-out infinite 3.4s; }
-.s5 { top: 65vh; right: 9vw; animation: flotar 10s ease-in-out infinite .8s; scale: .75; }
-@keyframes flotar {
-  0%, 100% { translate: 0 0; }
-  25%      { translate: 4px -9px; }
-  50%      { translate: -2px -17px; }
-  75%      { translate: 3px -8px; }
-}
-
-/* ============================================================
-   12. Aparición progresiva
-   ============================================================ */
-/* La lista va dentro de :where() por una razón concreta, no por estilo.
-   Escrita como selectores sueltos, los que terminan en un elemento
-   —`.awards li`, `.schools li`, `.talks li`…— pesan (0,2,1), y la regla
-   que destapa, `html.js-reveal .is-visible`, sólo (0,2,0). Ganaba la que
-   oculta y esas listas no aparecían NUNCA: secciones enteras en blanco.
-   `:where()` aporta especificidad cero, así que todo el bloque pesa
-   (0,1,1) y la regla de abajo siempre puede con él, hoy y cuando añadas
-   selectores nuevos a la lista. */
+/* La lista va dentro de :where() a propósito: así pesa (0,1,1) y la
+   regla que destapa (`html.js-reveal .is-visible`, 0,2,0) siempre gana.
+   Escrita como selectores sueltos, `.awards li` y compañía pesaban más
+   que la regla que destapa y esas listas no aparecían nunca.
+   Esta lista y la de `revealables` en main.js deben coincidir. */
 html.js-reveal :where(
   .section-title, .figura, .cuadro, .profile-text, .statement, .card,
-  .pub, .novedades li, .talks li, .project, .tl-item,
+  .pub, .talks li, .project, .tl-item,
   .awards li, .schools li, .skill-group, .contact-grid
 ) {
   opacity: var(--reveal-o, 0);
   transform: translateY(var(--reveal-y, 16px));
-  transition: opacity .65s var(--ease), transform .65s var(--ease);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
 }
 html.js-reveal .is-visible { opacity: 1; transform: none; }
 
 /* ============================================================
-   13. Adaptativo
+   12. Adaptativo
    ============================================================ */
-@media (max-width: 1250px) {
-  html { scroll-padding-top: 7.5rem; }
-  .header-inner { flex-wrap: wrap; gap: .4rem 1rem; padding-block: .55rem; }
-  .site-nav { order: 3; width: 100%; gap: .95rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .2rem; }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .site-nav a { white-space: nowrap; font-size: .82rem; }
+@media (max-width: 1340px) {
+  html { scroll-padding-top: 7rem; }
+  .header-inner { flex-wrap: wrap; gap: .3rem 1rem; padding-block: .55rem; }
+  .site-nav { order: 3; width: 100%; gap: 1.1rem; padding-bottom: .15rem; }
+}
+@media (max-width: 1100px) {
   .profile-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 1180px) {
-  /* El cuaderno ya ocupa el ancho: las criaturas se cruzarían con el texto. */
-  .susuwatari, .hoja-cae { display: none; }
-  .nube { opacity: .5; }
-  html[data-theme="dark"] .nube { opacity: .2; }
+@media (max-width: 720px) {
 }
 
 @media (max-width: 640px) {
-  .sheet { margin: 0; border-radius: 0; box-shadow: none; }
-  .brand-name { display: none; }
-  .pub, .tl-item, .awards li, .schools li, .talks li, .novedades li { grid-template-columns: 1fr; gap: .25rem; }
-  .pub::before, .aw-year, .tl-date, .talks .yr, .nv-fecha { padding-top: 0; }
+  .brand-name { font-size: .95rem; }
+  .pub, .tl-item, .awards li, .schools li, .talks li { grid-template-columns: 1fr; gap: .25rem; }
+  .pub::before, .aw-year, .tl-date, .talks .yr { padding-top: 0; }
   .title-actions .btn { width: 100%; justify-content: center; }
-  .justify { text-align: left; }
-  .gatobus { width: 96px; }
+  .abstract { padding: 1.3rem 1.3rem 1.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -968,30 +804,69 @@ html.js-reveal .is-visible { opacity: 1; transform: none; }
     transition-duration: .001ms !important;
   }
   :root { --reveal-o: 1; --reveal-y: 0px; }
-  /* Sin movimiento, el autobús se queda estacionado a la izquierda
-     y el árbol aparece ya crecido (main.js fija --crecer en 1). */
-  .gatobus { animation: none; transform: translateX(6%); }
-  .escena .parpado { animation: none; scale: 1 0; }
 }
 
 /* ============================================================
-   14. Impresión — el cuaderno vuelve a ser papel
+   13. Impresión — interior de revista en blanco
    ============================================================ */
 @media print {
-  .site-header, .title-actions, .escenografia, .escena, .gatobus, .cita-copiar { display: none !important; }
-  /* Los BibTeX se imprimen desplegados: en papel no hay nada que plegar. */
-  .cita summary { list-style: none; }
-  .cita summary::before { display: none; }
-  .cita pre { background: transparent; padding: .4rem 0; border-left: 2px solid #ccc; padding-left: .8rem; }
-  .novedades li::after { display: none; }
-  body { background: #fff !important; color: #000; font-size: 10.5pt; }
-  .sheet { box-shadow: none; margin: 0; max-width: none; border-radius: 0; overflow: visible; }
-  .sheet::before, .sheet-foot::after { display: none !important; }
-  .abstract, .statement, .teaching-grid .card { background: transparent; padding-inline: 0; }
-  .section { padding: .8rem 0; break-inside: auto; }
-  .section:not(:last-of-type)::after { background: none; height: 0; border-bottom: 1px solid #ccc; margin-block: 1rem 0; }
-  .figura, .cuadro, .pub, .project, .arbol-fig { break-inside: avoid; }
-  .arbol-fig { --crecer: 1; }
-  .sheet-foot { background: none; padding-top: 1.4rem; border-top: 1px solid #ccc; }
+  .site-header, .title-actions, .busca .punto, .malla, .glifos, .rasgado, .cita-copiar, .nota-mano { display: none !important; }
+  body { background: #fff !important; color: #0c1322; font-size: 10.5pt; }
+  :root, html[data-theme="dark"] { --fondo: #fff; --tinta: #0c1322; --tinta-suave: #4f5460; --tarjeta: transparent; --linea: #c4bcab; --linea-suave: #e4ddcf; --lila-letra: #5440ad; }
+  .noche, .statement, .pie { background: none !important; color: #0c1322 !important; box-shadow: none; padding-block: 1rem; }
+  .nombre, .entrada, .statement h3, .firma { color: #0c1322 !important; }
+  .etiqueta, .afiliacion, .statement .tag, .meta, .pie-meta { color: #4f5460 !important; }
+  .cita summary::before, .plegable summary::before { display: none; }
+  .plegable > * { display: block !important; }
+  .cita pre { background: transparent; padding: .4rem 0 .4rem .8rem; border-left: 2px solid #ccc; }
+  .section { padding: .8rem 0; }
+  .figura, .cuadro, .pub, .project, .ruta-fig { break-inside: avoid; }
+  .ruta-fig { --crecer: 1; }
   :root { --reveal-o: 1; --reveal-y: 0px; }
 }
+
+/* ---------- capturas de los proyectos ---------- */
+.galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1.2rem; max-width: 46rem; }
+.captura { margin: 0; }
+.captura.grande, .captura.sola { grid-column: 1 / -1; }
+.captura a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--linea-suave); background: var(--tarjeta); }
+.captura img { display: block; width: 100%; height: auto; transition: transform .4s var(--ease); }
+.captura a:hover img { transform: scale(1.02); }
+.captura figcaption { margin-top: .4rem; font-family: var(--mono); font-size: .72rem; color: var(--tinta-suave); }
+@media (max-width: 640px) { .galeria { grid-template-columns: 1fr; } }
+
+/* modo oscuro: los bloques que antes tenían relleno ahora sólo llevan borde */
+html[data-theme="dark"] .abstract,
+html[data-theme="dark"] .teaching-grid .card,
+html[data-theme="dark"] .cita pre { border: 1px solid var(--linea); }
+
+/* Las tarjetas de medios, el canal y las capturas son enlaces de bloque:
+   no llevan el resaltador lima de los enlaces de texto. */
+main .prensa a:hover, main .canal-redes a:hover, main .captura a:hover { background-image: none; text-decoration: none; }
+main .prensa a:hover { background-color: var(--fondo); color: var(--tinta); }
+main .canal-redes a:hover { background-color: var(--lima); color: var(--sobre-lima); }
+
+/* Modo oscuro: la cabecera y el pie se vuelven blancos, como la portada,
+   y enmarcan el interior en noche profunda. */
+html[data-theme="dark"] .site-header { background: #FFFFFF; color: #0c1322; border-bottom-color: #e4e4ea; }
+html[data-theme="dark"] .brand-name { color: #0c1322; }
+html[data-theme="dark"] .site-nav a { color: #4f5460; }
+html[data-theme="dark"] .site-nav a:hover, html[data-theme="dark"] .site-nav a.is-active { color: #0c1322; }
+html[data-theme="dark"] .lang-toggle, html[data-theme="dark"] .theme-toggle { border-color: #d4d4dc; color: #4f5460; }
+html[data-theme="dark"] .lang-toggle:hover, html[data-theme="dark"] .theme-toggle:hover { border-color: #0c1322; color: #0c1322; }
+html[data-theme="dark"][data-lang="es"] .lang-opt[data-on="es"],
+html[data-theme="dark"][data-lang="en"] .lang-opt[data-on="en"] { color: #0c1322; font-weight: 700; }
+html[data-theme="dark"] .pie { background: #FFFFFF; color: #0c1322; border-top: 0; }
+html[data-theme="dark"] .firma { color: #0c1322; }
+html[data-theme="dark"] .nota-mano { color: #5440ad; }
+html[data-theme="dark"] .pie-meta { color: #4f5460; }
+/* colores del campo de glifos del pie (main.js los lee) */
+.glifos { --g-base: 243, 236, 223; --g-cerca: 201, 184, 255; --g-tema: 204, 255, 58; }
+html[data-theme="dark"] .glifos { --g-base: 12, 19, 34; --g-cerca: 84, 64, 173; --g-tema: 12, 19, 34; }
+
+/* La cabecera lleva el mismo campo de glifos que el pie, más tenue para
+   que el menú se lea; el contenido va por encima. */
+.site-header { overflow: hidden; }
+.glifos-cab { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .6; pointer-events: none; }
+.header-inner { position: relative; z-index: 1; }
+@media print { .glifos-cab { display: none; } }
