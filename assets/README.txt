@@ -1,20 +1,19 @@
 Contenido de esta carpeta
 =========================
 
-CV_Natalia_Mejia.pdf
-    El CV que descarga el botón de la portada.
-    NO lo edites aquí: se genera desde ../cv/CV_Natalia_Mejia_Academic.tex.
-
-    Para regenerarlo después de editar el .tex:
+CV_Natalia_Mejia.pdf (español)  +  CV_Natalia_Mejia_EN.pdf (inglés)
+    Los CV que descarga el botón de la portada, según el idioma activo.
+    Son la versión pública de tus CV de noviembre de 2026: SIN teléfono y con
+    las referencias como «disponibles a solicitud». Fuentes: ../cv/CV_web_ES.tex
+    y ../cv/CV_web_EN.tex. Para regenerarlos:
 
         cd cv
-        sed 's/^\\drafttrue/\\draftfalse/' CV_Natalia_Mejia_Academic.tex > _web.tex
-        pdflatex _web.tex
-        cp _web.pdf ../assets/CV_Natalia_Mejia.pdf
-        rm -f _web.*
+        xelatex CV_web_ES.tex && xelatex CV_web_ES.tex
+        cp CV_web_ES.pdf ../assets/CV_Natalia_Mejia.pdf
+        (igual con CV_web_EN.tex -> CV_Natalia_Mejia_EN.pdf)
 
-    El paso del `sed` es el que oculta los pendientes en rojo. Sin él
-    publicarías el PDF de trabajo, con los [TBC: ...] a la vista.
+    Si editas tu CV original, vuelve a quitar teléfono y correos de referencias
+    antes de copiarlo aquí: este PDF es público.
 
 og-card.png  (1200x630)   +   og-card.svg
     Imagen de vista previa al compartir el enlace en redes o mensajería.
@@ -29,8 +28,7 @@ apple-touch-icon.png  (180x180)   +   apple-touch-icon.svg
     Sin margen redondeado a propósito: iOS lo redondea por su cuenta.
 
     Para regenerar cualquiera de las dos imágenes hace falta un navegador
-    (usa las tipografías del sistema, así que el resultado depende de la
-    máquina; en un Mac sale la Iowan Old Style del sitio):
+    (el .svg carga las letras de fonts/, así que sale igual en cualquier máquina):
 
         CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
         "$CHROME" --headless=new --disable-gpu --force-device-scale-factor=1 \
@@ -40,5 +38,8 @@ apple-touch-icon.png  (180x180)   +   apple-touch-icon.svg
                   --window-size=180,180 --screenshot=assets/apple-touch-icon.png \
                   "file://$PWD/assets/apple-touch-icon.svg"
 
+glifos.svg
+    Mosaico de glifos de lógica (□ ◇ ¬ → ⊢ φ…) que texturiza las tarjetas de noche.
+
 fonts/
-    Computer Modern en woff2. Ver README-fuentes.md.
+    Las cuatro letras de la marca en woff2. Ver README-fuentes.md.
