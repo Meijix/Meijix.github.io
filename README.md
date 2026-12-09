@@ -74,6 +74,10 @@ es como están hechas las etiquetas de las figuras. Al añadir contenido escribe
 dos versiones; si sólo existe una, se verá en ambos idiomas (útil para nombres propios y
 títulos de artículos).
 
+El idioma inicial sale, en este orden, de `?lang=es` o `?lang=en` en la dirección, de la
+última elección guardada con el botón ES/EN y del idioma del navegador. Los enlaces para
+convocatorias internacionales (LinkedIn, GitHub) apuntan a `https://meijix.github.io/?lang=en`.
+
 ### Numeración automática
 
 No escribas números de sección, de subsección ni de figura a mano: los pone el CSS con

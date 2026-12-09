@@ -27,7 +27,7 @@
 /* Inicialización temprana: evita el parpadeo de tema e idioma antes del primer pintado. */
 (function () {
   var root = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  var lang = get('nm-lang');
+  var lang = (location.search.match(/[?&]lang=(es|en)\b/) || [])[1] || get('nm-lang');
   if (lang !== 'es' && lang !== 'en') { lang = (navigator.language || 'es').slice(0, 2).toLowerCase() === 'es' ? 'es' : 'en'; }
   root.setAttribute('data-lang', lang);
   root.setAttribute('lang', lang);
@@ -305,8 +305,8 @@
         <p data-lang-block="es">Quiero demostrar que esta lógica es <span class="marca">correcta y completa</span> sobre modelos simpliciales. Sirve para razonar sobre lo que creen los agentes de un sistema distribuido y sobre cómo cambian esas creencias cuando se comunican.</p>
         <p data-lang-block="en">I want to prove that this logic is <span class="marca">sound and complete</span> over simplicial models. It lets us reason about what the agents of a distributed system believe, and about how those beliefs change when they communicate.</p>
         <p class="meta">
-          <span data-lang-block="es">Título provisional · Tutor: Dr. David Arturo Rosenblueth Laguette (IIMAS, UNAM) · Cotutor: Dr. Philip Sink · Conclusión prevista: junio de 2027</span>
-          <span data-lang-block="en">Working title · Advisor: Dr. David Arturo Rosenblueth Laguette (IIMAS, UNAM) · Co-advisor: Dr. Philip Sink · Expected completion: June 2027</span>
+          <span data-lang-block="es">Título provisional · Tutor: Dr. David Arturo Rosenblueth Laguette (IIMAS, UNAM) · Cotutor: Dr. Philip Sink · Conclusión prevista entre junio y septiembre de 2027</span>
+          <span data-lang-block="en">Working title · Advisor: Dr. David Arturo Rosenblueth Laguette (IIMAS, UNAM) · Co-advisor: Dr. Philip Sink · Expected completion: June–September 2027</span>
         </p>
       </div>
 
@@ -500,12 +500,12 @@
 
       <ol class="talks">
         <li>
-          <div class="yr">2026</div>
+          <div class="yr">2027</div>
           <div>
             <p class="tag" data-lang-block="es">Plática · programada</p>
             <p class="tag" data-lang-block="en">Talk · scheduled</p>
             <h3>Escuela Normal Superior</h3>
-            <p class="venue"><span data-lang-block="es">10 de diciembre de 2026</span><span data-lang-block="en">10 December 2026</span></p>
+            <p class="venue"><span data-lang-block="es">enero de 2027</span><span data-lang-block="en">January 2027</span></p>
             <p data-lang-block="es">Una plática sobre cómo sacar adelante proyectos multidisciplinarios.</p>
             <p data-lang-block="en">A talk on how to carry multidisciplinary projects through.</p>
           </div>
@@ -518,8 +518,8 @@
             <h3 data-lang-block="es">XXXIV Escuela Nacional de Optimización y Análisis Numérico (ENOAN 2026)</h3>
             <h3 data-lang-block="en">XXXIV National School of Optimization and Numerical Analysis (ENOAN 2026)</h3>
             <p class="venue"><span data-lang-block="es">Facultad de Ingeniería, Universidad Autónoma de Querétaro · 29–31 de julio de 2026</span><span data-lang-block="en">School of Engineering, Universidad Autónoma de Querétaro · 29–31 July 2026</span></p>
-            <p data-lang-block="es">Presenté mi tesis de licenciatura, <em>Simulación numérica de la trayectoria de un cohete suborbital</em>, como ganadora de la mención honorífica del Premio Mixbaal 2026.</p>
-            <p data-lang-block="en">I presented my undergraduate thesis, <em>Numerical Simulation of the Trajectory of a Suborbital Rocket</em>, as recipient of the honorable mention of the Premio Mixbaal 2026.</p>
+            <p data-lang-block="es">Presenté mi tesis de licenciatura, <em>Simulación numérica de la dinámica de un cohete híbrido</em>, como ganadora de la mención honorífica del Premio Mixbaal 2026.</p>
+            <p data-lang-block="en">I presented my undergraduate thesis, <em>Numerical Simulation of the Dynamics of a Hybrid Rocket</em>, as recipient of the honorable mention of the Premio Mixbaal 2026.</p>
             <p class="pub-links"><a href="https://enoan2026.smcca.org.mx" target="_blank" rel="noopener">enoan2026.smcca.org.mx&nbsp;↗</a></p>
           </div>
         </li>
@@ -734,7 +734,7 @@
       </h2>
 
       <div class="statement">
-        <p class="tag">Facultad de Ciencias, UNAM · <span data-lang-block="es">desde agosto de 2023</span><span data-lang-block="en">since August 2023</span></p>
+        <p class="tag">Facultad de Ciencias, UNAM · <span data-lang-block="es">agosto de 2023 a julio de 2025 · desde agosto de 2026</span><span data-lang-block="en">August 2023 – July 2025 · since August 2026</span></p>
         <h3 data-lang-block="es">Ayudante de profesor en el Departamento de Matemáticas</h3>
         <h3 data-lang-block="en">Teaching Assistant (<em>Ayudante de Profesor</em>), Department of Mathematics</h3>
         <p data-lang-block="es">Cinco cursos en cuatro semestres, desde álgebra de primer semestre hasta optativas avanzadas. En total, 161 estudiantes. Doy sesiones de ejercicios dos veces por semana, diseño y califico tareas, apoyo en exámenes y atiendo asesorías.</p>
@@ -838,7 +838,7 @@
           </g>
           <g class="hito" style="--i:1">
             <circle cx="160" cy="100" r="5.5"/>
-            <text class="h-anio" x="160" y="74">2020</text>
+            <text class="h-anio" x="160" y="74">2019</text>
             <text class="h-nota" x="160" y="166" data-lang-block="es">Matemáticas, UNAM</text>
             <text class="h-nota" x="160" y="166" data-lang-block="en">Mathematics, UNAM</text>
           </g>
@@ -887,7 +887,7 @@
           </div>
         </div>
         <div class="tl-item">
-          <div class="tl-date"><span data-lang-block="es">ago 2020 — dic 2023</span><span data-lang-block="en">Aug 2020 — Dec 2023</span></div>
+          <div class="tl-date"><span data-lang-block="es">ago 2019 — jul 2024</span><span data-lang-block="en">Aug 2019 — Jul 2024</span></div>
           <div class="tl-body">
             <!-- La tesis está en TESIUNAM y es un documento público y citable.
                  Busca su ficha y enlázala desde el título: ahora mismo la tesis
@@ -895,8 +895,8 @@
             <h4 data-lang-block="es">Licenciatura en Matemáticas</h4>
             <h4 data-lang-block="en">B.Sc. in Mathematics</h4>
             <p class="tl-org">Facultad de Ciencias, UNAM<span data-lang-block="es"> · Ciudad de México</span><span data-lang-block="en"> · Mexico City</span></p>
-            <p data-lang-block="es">Me titulé con <strong>mención honorífica</strong> el 23 de junio de 2025, con promedio de 9.40. Mi tesis, <em>Simulación numérica de la trayectoria de un cohete suborbital</em>, ganó dos premios. La codirigieron la Dra. Ursula X. Iturrarán-Viveros (Facultad de Ciencias) y el Dr. Juan Claudio Toledo Roy (Instituto de Ciencias Nucleares). El simulador reprodujo la telemetría del <em>Xitle II</em> con un error de apogeo menor al 1&nbsp;%.</p>
-            <p data-lang-block="en">I graduated with <strong>honors</strong> (<em>Mención Honorífica</em>) on 23 June 2025, GPA 9.40/10. My thesis, <em>Numerical Simulation of the Trajectory of a Suborbital Rocket</em>, won two awards. It was co-supervised by Dr. Ursula X. Iturrarán-Viveros (School of Sciences) and Dr. Juan Claudio Toledo Roy (Institute of Nuclear Sciences). The simulator matched <em>Xitle II</em> telemetry with an apogee error below 1%.</p>
+            <p data-lang-block="es">Me titulé con <strong>mención honorífica</strong> el 23 de junio de 2025, con promedio de 9.40. Mi tesis, <em>Simulación numérica de la dinámica de un cohete híbrido</em>, ganó dos premios. La codirigieron la Dra. Ursula X. Iturrarán-Viveros (Facultad de Ciencias) y el Dr. Juan Claudio Toledo Roy (Instituto de Ciencias Nucleares). El simulador reprodujo la telemetría del <em>Xitle II</em> con un error de apogeo menor al 1&nbsp;%.</p>
+            <p data-lang-block="en">I graduated with <strong>honors</strong> (<em>Mención Honorífica</em>) on 23 June 2025, GPA 9.40/10. My thesis, <em>Numerical Simulation of the Dynamics of a Hybrid Rocket</em>, won two awards. It was co-supervised by Dr. Ursula X. Iturrarán-Viveros (School of Sciences) and Dr. Juan Claudio Toledo Roy (Institute of Nuclear Sciences). The simulator matched <em>Xitle II</em> telemetry with an apogee error below 1%.</p>
             <p class="tl-extra" data-lang-block="es"><strong>Algunas materias.</strong> Análisis numérico, optimización numérica, ecuaciones diferenciales ordinarias, probabilidad, estadística, álgebra lineal y combinatoria.</p>
             <p class="tl-extra" data-lang-block="en"><strong>Some courses.</strong> Numerical analysis, numerical optimization, ordinary differential equations, probability, statistics, linear algebra and combinatorics.</p>
 
@@ -912,8 +912,8 @@
                         data-es-ok="Copiado" data-en-ok="Copied">Copiar</button>
 <pre><code>@mastersthesis{MejiaBautista2025Cohete,
   author  = {Mej{\'i}a Bautista, Natalia Edith},
-  title   = {Simulaci{\'o}n num{\'e}rica de la trayectoria
-             de un cohete suborbital},
+  title   = {Simulaci{\'o}n num{\'e}rica de la din{\'a}mica
+             de un cohete h{\'i}brido},
   type    = {Tesis de licenciatura},
   school  = {Facultad de Ciencias, Universidad Nacional
              Aut{\'o}noma de M{\'e}xico},
@@ -942,7 +942,7 @@
           </div>
         </div>
         <div class="tl-item">
-          <div class="tl-date"><span data-lang-block="es">2021 — 2024<br><span class="tl-dur">3 años y 5 meses</span></span><span data-lang-block="en">2021 — 2024<br><span class="tl-dur">3 years, 5 months</span></span></div>
+          <div class="tl-date"><span data-lang-block="es">ago 2020 — jul 2024<br><span class="tl-dur">4 años</span></span><span data-lang-block="en">Aug 2020 — Jul 2024<br><span class="tl-dur">4 years</span></span></div>
           <div class="tl-body">
             <h4 data-lang-block="es">Miembro fundadora y líder de simulación e ingeniería</h4>
             <h4 data-lang-block="en">Founding member and simulation and engineering lead</h4>
@@ -1060,7 +1060,9 @@
       </ul>
 
       <details class="plegable">
-        <summary><span data-lang-block="es">Programas preuniversitarios y de inicio de licenciatura (5)</span><span data-lang-block="en">Pre-university and early-undergraduate programmes (5)</span></summary>
+        <summary><span data-lang-block="es">Primeros talleres de la licenciatura y programas preuniversitarios (5)</span><span data-lang-block="en">Early undergraduate workshops and pre-university programmes (5)</span></summary>
+      <p class="tag" data-lang-block="es">Durante la licenciatura</p>
+      <p class="tag" data-lang-block="en">During the undergraduate degree</p>
       <ul class="schools">
         <li>
           <span class="aw-year">2020</span>
@@ -1072,6 +1074,10 @@
           <span data-lang-block="es"><strong>Instituto Carlos Graef, «Jóvenes hacia la Ciencia y la Ingeniería»</strong>. UAM Iztapalapa, 2020. Conferencias y talleres con investigadores de ciencias básicas e ingeniería. <a href="https://cbi.izt.uam.mx/index.php/difusion/instituto-carlos-graef" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
           <span data-lang-block="en"><strong>Instituto Carlos Graef, “Young People Towards Science and Engineering”</strong>. UAM Iztapalapa, 2020. Talks and workshops with researchers in basic science and engineering. <a href="https://cbi.izt.uam.mx/index.php/difusion/instituto-carlos-graef" target="_blank" rel="noopener">Site&nbsp;↗</a></span>
         </li>
+      </ul>
+      <p class="tag" data-lang-block="es">Preuniversitarios</p>
+      <p class="tag" data-lang-block="en">Pre-university</p>
+      <ul class="schools">
         <li>
           <span class="aw-year">2018</span>
           <span data-lang-block="es"><strong>XVII Taller de Ciencia para Jóvenes</strong>. INAOE, Tonantzintla, Puebla, del 5 al 11 de agosto de 2018. Una semana de astrofísica, óptica, electrónica, cómputo y matemáticas, con laboratorio y observación del cielo. <strong>Aceptaban a uno de cada seis aspirantes.</strong> <a href="https://www.inaoep.mx/~rmujica/taller/taller.html" target="_blank" rel="noopener">Sitio&nbsp;↗</a></span>
@@ -1092,7 +1098,7 @@
 
       <h3 class="subhead" data-lang-block="es">Idiomas, habilidades y certificaciones</h3>
       <h3 class="subhead" data-lang-block="en">Languages, skills and certifications</h3>
-      <p class="idiomas"><span data-lang-block="es">Español (nativo) · Inglés (C1; TOEFL iBT 96/120, mayo de 2025) · Japonés (A2; JLPT N5) · Francés (A1)</span><span data-lang-block="en">Spanish (native) · English (C1; TOEFL iBT 96/120, May 2025) · Japanese (A2; JLPT N5) · French (A1)</span></p>
+      <p class="idiomas"><span data-lang-block="es">Español (nativo) · Inglés (C1; TOEFL iBT 96/120, mayo de 2025, vigente hasta mayo de 2027) · Japonés (A2; JLPT N5) · Francés (A1)</span><span data-lang-block="en">Spanish (native) · English (C1; TOEFL iBT 96/120, May 2025, valid until May 2027) · Japanese (A2; JLPT N5) · French (A1)</span></p>
       <details class="plegable">
         <summary><span data-lang-block="es">Habilidades técnicas</span><span data-lang-block="en">Technical skills</span></summary>
       <div class="skills">
@@ -1319,9 +1325,9 @@
       <h3 class="subhead" data-lang-block="en">Service and public engagement</h3>
       <ul class="schools">
         <li>
-          <span class="aw-year">2026</span>
-          <span data-lang-block="es"><strong>Escuela Normal Superior</strong>. Plática sobre cómo sacar adelante proyectos multidisciplinarios, 10 de diciembre de 2026.</span>
-          <span data-lang-block="en"><strong>Escuela Normal Superior</strong>. A talk on carrying multidisciplinary projects through, 10 December 2026.</span>
+          <span class="aw-year">2027</span>
+          <span data-lang-block="es"><strong>Escuela Normal Superior</strong>. Plática sobre cómo sacar adelante proyectos multidisciplinarios, programada para enero de 2027.</span>
+          <span data-lang-block="en"><strong>Escuela Normal Superior</strong>. A talk on carrying multidisciplinary projects through, scheduled for January 2027.</span>
         </li>
         <li>
           <span class="aw-year">2023 · 2021</span>
