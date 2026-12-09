@@ -1,45 +1,14 @@
-# Computer Modern Webfonts
+# Letras del sitio
 
-This is an NPM package that contains the Computer Modern fonts in webfont format (WOFF2 and TTF, because modern browsers don't really need much else).
+Son las cuatro familias de la marca Naty Meijix, en woff2 variable (todos los pesos en un
+archivo). Las cuatro tienen licencia SIL Open Font License; sus textos están junto a ellas.
 
-## Licensing and Attribution
+| Archivo | Familia | Papel en el sitio |
+| --- | --- | --- |
+| `Fraunces.woff2`, `Fraunces-Italic.woff2` | Fraunces | Títulos (900), texto corrido (400), entradas en cursiva y la matemática de las figuras |
+| `InterTight.woff2` | Inter Tight | Navegación, botones y etiquetas pequeñas |
+| `JetBrainsMono.woff2` | JetBrains Mono | Etiquetas `// 01 · sección`, fechas, pies de figura, DOI y BibTeX |
+| `Caveat.woff2` | Caveat | Notas a mano de dos a cuatro palabras, nunca frases largas |
 
-The Computer Modern fonts are licensed under the SIL Open Font License. See the [SIL Open Font License](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL) for details. This package merely provides the fonts in a different format, and is not a derivative work. The original font files can be downloaded from [SourceForge](https://cm-unicode.sourceforge.io/).
-
-## Usage
-
-This package breaks the fonts down based on family. The most common one is CMU Serif.
-
-```css
-/* Import all Computer Modern fonts */
-@import "computer-modern/index.css";
-
-/* Import individual families */
-@import "computer-modern/cmu-bright.css";
-@import "computer-modern/cmu-classical-serif.css";
-@import "computer-modern/cmu-concrete.css";
-@import "computer-modern/cmu-sans-serif-demi-condensed.css";
-@import "computer-modern/cmu-sans-serif.css";
-@import "computer-modern/cmu-serif-extra.css";
-@import "computer-modern/cmu-serif-upright-italic.css";
-@import "computer-modern/cmu-serif.css"; /* ← most common! */
-@import "computer-modern/cmu-typewriter-text-variable-width.css";
-@import "computer-modern/cmu-typewriter-text.css";
-```
-
-Depending on what fonts you import, you can use them like this:
-
-```css
-.example-selector {
-  font-family: "CMU Bright";
-  font-family: "CMU Classical Serif";
-  font-family: "CMU Concrete";
-  font-family: "CMU Sans Serif";
-  font-family: "CMU Sans Serif Demi Condensed";
-  font-family: "CMU Serif";
-  font-family: "CMU Serif Extra";
-  font-family: "CMU Serif Upright Italic";
-  font-family: "CMU Typewriter Text";
-  font-family: "CMU Typewriter Text Variable Width";
-}
-```
+Vienen del kit de marca (`kit-v2/02-letras/para-web/`). Si el kit se actualiza, se copian de
+ahí con el mismo nombre.
