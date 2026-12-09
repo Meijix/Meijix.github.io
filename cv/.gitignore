@@ -4,3 +4,6 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# CV de trabajo: tiene teléfono y correos de referencias, no se publica
+CV_Natalia_Mejia_Academic.*

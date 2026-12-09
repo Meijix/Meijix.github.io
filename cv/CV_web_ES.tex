@@ -1,0 +1,516 @@
+% Curriculum Vitae -- Natalia Edith Mejia Bautista
+\documentclass[10pt,letterpaper]{article}
+
+% Los títulos usan la fuente Michelangelus si está instalada en el sistema;
+% si no lo está, se usa Cardo como sustituto.
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.93,Ligatures=TeX]
+\IfFontExistsTF{Michelangelus}
+  {\newfontfamily\headfont{Michelangelus}[Ligatures=TeX]}
+  {\newfontfamily\headfont{Cardo}[Ligatures=TeX]}
+\usepackage{microtype}
+\usepackage[letterpaper,top=1.7cm,bottom=1.8cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Colours ----------
+% Color de acento: sanguina oscura. Alternativa en azul tinta: 14213D
+\definecolor{accent}{HTML}{7A2A22}
+\definecolor{muted}{HTML}{555555}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+% ---------- Page style ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Natalia Edith Mejía Bautista --- Curriculum Vitae}
+\fancyfoot[R]{\footnotesize\color{muted}Página \thepage\ de \pageref{LastPage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\emergencystretch=3em
+
+% ---------- Sections ----------
+\titleformat{\section}
+  {\headfont\bfseries\color{accent}\large}
+  {}{0pt}{\addfontfeatures{LetterSpace=5}\MakeUppercase}
+  [{\color{accent}\vspace{0.28em}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{1.05em}{0.5em}
+
+% ---------- Lists ----------
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.12em,topsep=0.2em,parsep=0pt,label={\color{accent}\textbullet}}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.2em,topsep=0.2em,parsep=0pt}
+
+% ---------- Entry macros ----------
+% \entry{Role or degree}{Dates}{Institution}{Place}
+\newcommand{\entry}[4]{%
+  \needspace{5\baselineskip}\vspace{0.45em}%
+  \noindent\textbf{#1}\hfill{\small #2}\par
+  \noindent{\itshape #3}\hfill{\small\itshape #4}\par\vspace{0.1em}}
+% \project{Name}{Short description}
+\newcommand{\project}[2]{%
+  \needspace{5\baselineskip}\vspace{0.45em}\noindent\textbf{#1.} #2\par\vspace{0.1em}}
+\newcommand{\sep}{\hspace{0.45em}\textcolor{accent}{\textperiodcentered}\hspace{0.45em}}
+\newcommand{\subhead}[1]{\vspace{0.4em}\noindent{\headfont\itshape\color{muted}#1}\par\vspace{0.1em}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+
+\begin{document}
+
+% ================= ENCABEZADO =================
+\noindent\begin{minipage}[b]{0.61\linewidth}\raggedright
+  {\headfont\bfseries\fontsize{22}{26}\selectfont\color{accent} Natalia Edith Mejía Bautista}\\[0.55em]
+  {\large Matemática \sep Estudiante de la Maestría en Ciencia e Ingeniería de la Computación, UNAM}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.37\linewidth}\raggedleft\small
+  Ciudad de México, México\\[0.1em]
+  \href{mailto:nmejia30@ciencias.unam.mx}{nmejia30@ciencias.unam.mx}\\[0.1em]
+  \href{mailto:natalia.mejbau@gmail.com}{natalia.mejbau@gmail.com}\\[0.1em]
+  \href{https://linkedin.com/in/nataliamejia3008}{linkedin.com/in/nataliamejia3008}\\[0.1em]
+  \href{https://github.com/Meijix}{github.com/Meijix} \sep
+  ORCID \href{https://orcid.org/0009-0004-6119-9938}{0009-0004-6119-9938}\\[0.15em]
+  {\footnotesize\color{muted} Última actualización: noviembre de 2026}
+\end{minipage}
+\par\vspace{0.55em}
+{\color{accent}\hrule height 0.9pt}
+\vspace{0.2em}
+
+% ================= PERFIL =================
+\section{Perfil}
+Matemática (licenciatura, UNAM, mención honorífica) y estudiante de la Maestría en Ciencia e Ingeniería
+de la Computación de la UNAM. Investigación actual: lógica doxástica dinámica con semántica simplicial
+para sistemas distribuidos. Investigación de licenciatura: un simulador de trayectoria de tres grados de
+libertad para cohetes suborbitales, validado con la telemetría de vuelo del Xitle~II con un error de
+apogeo menor al 1\,\%. Experiencia profesional en desarrollo web \emph{full-stack} (React, Next.js,
+Node.js, Laravel) y en investigación sobre generación aumentada por recuperación, con un artículo
+publicado en revista arbitrada.
+
+% ================= INTERESES =================
+\section{Intereses de investigación}
+\begin{itemize}
+  \item \textbf{Lógica, topología y cómputo distribuido:} lógica epistémica y doxástica, semánticas
+        simpliciales y topológicas para conocimiento y creencia, protocolos de consenso, flujo de
+        información en sistemas multiagente.
+  \item \textbf{Cómputo científico y análisis numérico:} integración numérica de ecuaciones
+        diferenciales ordinarias, comparación de esquemas explícitos y adaptativos, validación de
+        modelos numéricos con datos experimentales.
+  \item \textbf{Dinámica de vuelo y simulación aeroespacial:} simulación de trayectorias de vehículos
+        suborbitales, dinámica de cuerpo rígido, modelado de atmósfera y viento, análisis de
+        estabilidad estática.
+  \item \textbf{Inteligencia artificial aplicada:} generación aumentada por recuperación, evaluación de
+        flujos con modelos de lenguaje, optimización de bases de datos vectoriales.
+\end{itemize}
+
+% ================= FORMACIÓN =================
+\section{Formación académica}
+\entry{Maestría en Ciencia e Ingeniería de la Computación}{2025 -- presente}
+      {UNAM, Posgrado en Ciencia e Ingeniería de la Computación}{Ciudad de México}
+\begin{itemize}
+  \item Promedio acumulado: 9.12 / 10. Conclusión prevista: junio de 2027.
+  \item Tesis (en curso, título provisional): \emph{Una formalización de una lógica doxástica dinámica
+        desde un enfoque topológico}. Busca demostrar la corrección y la completitud de una lógica
+        doxástica dinámica sobre modelos simpliciales.
+  \item Tutor: Dr.\ David Arturo Rosenblueth Laguette, IIMAS, UNAM. Cotutor: Dr.\ Philip Sink.
+  \item Áreas de concentración: lógicas no clásicas, argumentación, cómputo distribuido, protocolos de comunicación.
+\end{itemize}
+
+\entry{Licenciatura en Matemáticas}{ago 2020 -- dic 2023}{Facultad de Ciencias, UNAM}{Ciudad de México}
+\begin{itemize}
+  \item Promedio acumulado: 9.40 / 10. Título obtenido con mención honorífica en el examen
+        profesional, 23 de junio de 2025.
+  \item Tesis: \emph{Simulación numérica de la trayectoria de un cohete suborbital}.
+  \item Codirigida por la Dra.\ Ursula X.\ Iturrarán-Viveros (Facultad de Ciencias, UNAM) y el
+        Dr.\ Juan Claudio Toledo Roy (Instituto de Ciencias Nucleares, UNAM).
+  \item Materias destacadas: análisis numérico, optimización numérica, ecuaciones diferenciales
+        ordinarias, probabilidad, estadística, álgebra lineal y combinatoria.
+\end{itemize}
+
+% ================= DISTINCIONES =================
+\section{Premios y distinciones}
+\begin{itemize}
+  \item \textbf{Mención honorífica, Premio Mixbaal 2026.} Premio nacional a la mejor tesis de
+        licenciatura en matemáticas aplicadas, Sociedad Mexicana de Computación Científica y sus
+        Aplicaciones (SMCCA). Trece tesis evaluadas a nivel nacional.
+  \item \textbf{Premio a la Mejor Tesis de Licenciatura 2025.} Instituto de Ciencias Nucleares (ICN),
+        UNAM. Única premiada en la categoría de licenciatura.
+  \item \textbf{Mención honorífica.} Facultad de Ciencias, UNAM, junio de 2025.
+  \item \textbf{Segundo lugar, Spaceport America Cup 2024.} Premio por equipo con Propulsión UNAM
+        (ver Competencias aeroespaciales).
+  \item \textbf{Reconocimiento «Justa Hernández Farfán» a la excelencia académica.} Alcaldía Tlalpan,
+        Ciudad de México, marzo de 2024.
+  \item \textbf{Mención honorífica,} presentación en equipo sobre fractales en Mathematica. Taller de
+        Mujeres Jóvenes hacia la Ciencia, AMCyT «Alejandra Jáidar», 2020.
+  \item \textbf{Primer lugar,} concurso de proyectos finales. Tercera Escuela de Verano de
+        Programación, ENES Morelia, UNAM, julio de 2018.
+\end{itemize}
+
+% ================= PUBLICACIONES =================
+\section{Publicaciones}
+\subhead{Artículo en revista arbitrada}
+\begin{enumerate}
+  \item F.~Valdés-Souto, D.~Richard-Ramírez, E.~Domínguez-Valenzuela, M.~Rodríguez-Flores y
+        \textbf{N.~E.~Mejía-Bautista} (2026). «Analysis of Vector Chunk and Overlap Sizes in Optimizing
+        Vector Databases in Artificial Intelligence Agent Automation». \emph{Revista Científica},
+        vol.~53, núm.~1, art.~e24600. Universidad Distrital Francisco José de Caldas, e-ISSN 2344-8350.
+        Publicado el 23 de julio de 2026.
+        \href{https://doi.org/10.14483/23448350.24600}{doi.org/10.14483/23448350.24600}
+\end{enumerate}
+\subhead{Enviado}
+\begin{enumerate}[resume]
+  \item \textbf{N.~E.~Mejía-Bautista}. «Simulación numérica de la dinámica de vuelo de un cohete
+        suborbital». Artículo invitado de autoría única, derivado de la tesis de licenciatura y
+        escrito como ganadora de la mención honorífica del Premio Mixbaal 2026. Enviado al
+        \href{https://link.springer.com/journal/40590}{\emph{Boletín de la Sociedad Matemática
+        Mexicana}} (Springer); publicación prevista para diciembre de 2026.
+\end{enumerate}
+\subhead{En preparación}
+\begin{enumerate}[resume]
+  \item \textbf{N.~E.~Mejía-Bautista} y P.~Sink. «Simulations of Simplicial Actions for Distributed
+        Protocols». Propuesta enviada al International Congress on Logic, Methodology and Philosophy of
+        Science and Technology (CLMPST 2027), Kobe, Japón.
+  \item \textbf{N.~E.~Mejía-Bautista} y L.~M.~Reyes de la Luz. «La geometría del conocimiento: lógica
+        epistémica en sistemas distribuidos». Obtiene las equivalencias de Goubault, Ledent y Rajsbaum
+        entre modelos de Kripke y complejos simpliciales como restricciones de dos adjunciones.
+\end{enumerate}
+
+% ================= INVESTIGACIÓN =================
+\section{Experiencia en investigación}
+\entry{Becaria de desarrollo de software e investigación}{sept 2024 -- jun 2025}
+      {DGTIC (Dirección General de Cómputo y de Tecnologías de Información y Comunicación), UNAM}{Ciudad de México}
+\begin{itemize}
+  \item Estudió cómo el tamaño de los fragmentos (\emph{chunks}) y su traslape afectan la generación
+        aumentada por recuperación sobre documentos normativos. Evaluó corrección, similitud
+        semántica, relevancia del contexto y relevancia de la respuesta.
+  \item Coautora del artículo resultante en \emph{Revista Científica} (ver Publicaciones).
+\end{itemize}
+
+\entry{Miembro fundadora, líder de simulación e ingeniería}{2021 -- 2024 (3 años 5 meses)}
+      {Propulsión UNAM, asociación aeroespacial, Facultad de Ingeniería, UNAM}{Ciudad de México}
+\begin{itemize}
+  \item Miembro fundadora de un equipo estudiantil de 41 integrantes que diseña y construye cohetes
+        sonda suborbitales. Una de seis integrantes de la Facultad de Ciencias y la única de la
+        carrera de Matemáticas.
+  \item \textbf{Simulación:} diseñó e implementó simuladores de trayectoria de uno a tres grados de
+        libertad en Python y MATLAB. Comparó ocho integradores explícitos y adaptativos y validó los
+        modelos con telemetría de vuelo, soluciones analíticas y OpenRocket.
+  \item \textbf{Aerodinámica y estructuras:} colideró el subsistema. Elaboró estudios paramétricos e
+        informes técnicos para validar configuraciones del vehículo, en apoyo al vuelo del Xitle~II,
+        que alcanzó un apogeo de 6.5~km.
+  \item \textbf{Manufactura:} fabricó componentes de materiales compuestos (tubo del fuselaje, aletas
+        y ojiva) en fibra de vidrio y fibra de carbono por laminado manual.
+  \item \textbf{Gestión del proyecto:} planes de reclutamiento y capacitación, asignación de
+        presupuesto, calendarización con diagramas de Gantt y obtención de patrocinios e instalaciones
+        institucionales.
+  \item \textbf{Enlace institucional:} fue la contraparte del equipo ante la Dirección de la Facultad
+        de Ciencias, UNAM.
+\end{itemize}
+
+\entry{Participante, International Summer Space School}{ago -- sept 2023}
+      {Samara National Research University}{Samara, Rusia}
+\begin{itemize}
+  \item Desarrolló un concepto de misión de nanosatélite («From mission idea to nanosatellite
+        project») que abarcó la viabilidad de la carga útil, la arquitectura de la misión y la
+        mecánica orbital.
+  \item Recibió formación de especialistas de la Academia Rusa de Cosmonáutica y de la Oficina de las
+        Naciones Unidas para Asuntos del Espacio Ultraterrestre (UNOOSA).
+\end{itemize}
+
+\entry{Estancia de investigación, programa de verano ENLACE}{jun -- jul 2022}
+      {Multi-Agent Robotics Laboratory (MURO Lab), University of California San Diego}{San Diego, EE.\,UU.}
+\begin{itemize}
+  \item Proyecto: \emph{Particle and EKF design for range measurements}. Estimó el estado de robots
+        móviles a partir de mediciones de distancia con ruido, producidas por balizas fijas de
+        ultrasonido (sistema de posicionamiento en interiores Marvelmind).
+  \item Implementó en Python un filtro de partículas con un modelo de movimiento de uniciclo y
+        remuestreo estratificado, y lo comparó con filtros de Kalman y de Kalman extendido.
+  \item Añadió seguimiento de trayectoria con control PID y validó el flujo completo en plataformas
+        TurtleBot en tareas de navegación cooperativa.
+  \item Mentor: Dr.\ Parth Paritosh. Programa con sede en la Jacobs School of Engineering, dirigido
+        por la Dra.\ Olivia A.\ Graeve.
+\end{itemize}
+
+% ================= EXPERIENCIA PROFESIONAL =================
+\section{Experiencia profesional}
+\entry{Desarrolladora de software}{jul 2025 -- mar 2026}{SSO Agency (SmartAlly)}{Ciudad de México}
+\begin{itemize}
+  \item Dirigió la migración de SmartAlly de un tablero de un solo canal a una plataforma
+        \emph{multi-tenant} (React, Next.js, MongoDB) con aislamiento de datos entre organizaciones
+        cliente.
+  \item Integró cuatro canales de comunicación (WhatsApp Business, Instagram, Telegram y correo
+        electrónico) en una sola bandeja de entrada mediante API REST.
+  \item Construyó \emph{frontends} con renderizado del lado del servidor, rutas de API e interfaces
+        para el monitoreo de conversaciones y la gestión de datos de prospectos.
+\end{itemize}
+
+% ================= DOCENCIA =================
+\section{Experiencia docente}
+\entry{Ayudante de profesor}{ago 2023 -- presente}
+      {Facultad de Ciencias, UNAM, Departamento de Matemáticas}{Ciudad de México}
+\vspace{0.3em}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L L c c@{}}
+  \toprule
+  \textbf{Semestre} & \textbf{Materia} & \textbf{Profesor titular} & \textbf{Grupo} & \textbf{Alumnos}\\
+  \midrule
+  2027-1 & Lógica Difusa (optativa) & Prof.\ Marco Alejandro Corrales Avalos & 7152 & 9\\
+  2027-1 & Taller de Modelación I & Prof.\ Pascual Di Bella Nava & 6008 & 42\\
+  2025-2 & Cálculo Diferencial e Integral IV & Prof.\ Luis Manuel Reyes de la Luz & 4147 & 49\\
+  2024-2 & Álgebra Lineal II & Prof.\ Luis Manuel Reyes de la Luz & 4122 & 18\\
+  2024-1 & Álgebra Superior I & Prof.\ Luis Manuel Reyes de la Luz & 4017 & 43\\
+  \bottomrule
+\end{tabularx}}
+\begin{itemize}
+  \item Cinco cursos en cuatro semestres, 161 alumnos en total.
+  \item Sesiones de ejercicios dos veces por semana, diseño y calificación de tareas, apoyo en
+        exámenes y asesoría individual.
+  \item Autora de material didáctico interactivo y abierto sobre teoría de códigos y cómputo
+        distribuido (ver Software y proyectos).
+\end{itemize}
+
+% ================= SOFTWARE =================
+\needspace{8\baselineskip}
+\section{Software y proyectos}
+\project{Rocket-Sim UNAM}{Simulador de trayectoria de tres grados de libertad para cohetes
+  suborbitales. Python, licencia MIT.\newline
+  \href{https://github.com/Meijix/RocketTrajectorySimulator-PropulsionUnam}{github.com/Meijix/RocketTrajectorySimulator-PropulsionUnam}}
+\begin{itemize}
+  \item \textbf{Dinámica:} modelo de cuerpo rígido con tres grados de libertad traslacionales y
+        rotación de cabeceo. Incluye empuje a partir de curvas experimentales del motor, arrastre y
+        fuerza normal, gravedad, viento tridimensional con ráfagas estocásticas y dinámica del riel de
+        lanzamiento.
+  \item \textbf{Atmósfera y vehículo:} atmósfera estándar internacional en ocho capas hasta
+        84\,852~m. Componentes modulares (ojiva, tubos del fuselaje, aletas y \emph{boattail}) y
+        análisis de estabilidad estática durante todo el vuelo.
+  \item \textbf{Núcleo numérico:} ocho integradores de EDO implementados y comparados en precisión,
+        estabilidad y costo: Euler, RK2, RK4, RKF45, DOP853, RK45, LSODA y BDF.
+  \item \textbf{Interfaz:} interfaz gráfica en CustomTkinter y TkinterMapView con gráficas 2D,
+        animación 3D del vuelo y mapas de la trayectoria prevista y de la zona de caída.
+  \item \textbf{Validación:} contrastado con soluciones analíticas cerradas, con la telemetría de
+        vuelo del Xitle~II (error de apogeo menor al 1\,\%) y con OpenRocket.
+  \item Desarrollado como tesis de licenciatura con Propulsión UNAM y publicado como código abierto.
+\end{itemize}
+
+\project{SimulationsBelief}{Herramienta en Python con interfaz gráfica para modelos simpliciales y
+  acciones simpliciales para creencia. Trabajo conjunto con el Dr.\ Philip Sink, en desarrollo desde
+  agosto de 2026.\newline
+  \href{https://github.com/Meijix/SimulationsBelief}{github.com/Meijix/SimulationsBelief}}
+\begin{itemize}
+  \item Arma modelos de conocimiento y creencia, comprueba que sean propios y traduce modelos de
+        Kripke a complejos simpliciales.
+  \item Dibuja modelos simpliciales de conocimiento y creencia, ejecuta rondas de comunicación paso a
+        paso y muestra cómo los estados de creencia de los agentes evolucionan hacia el consenso o no
+        lo alcanzan.
+  \item Desarrollada con el cotutor de la tesis de maestría; pensada para investigación y para la
+        enseñanza de cómputo distribuido. Base del artículo en preparación con P.~Sink
+        (ver Publicaciones).
+\end{itemize}
+
+\project{Plataforma de Teoría de Códigos y Cómputo Distribuido}{Aplicación web educativa bilingüe
+  (español e inglés). React~19, Vite, Tailwind CSS, KaTeX, despliegue con GitHub Actions.
+  \href{https://github.com/Meijix/CodingTheory}{github.com/Meijix/CodingTheory}}
+\begin{itemize}
+  \item Curso de Teoría de Códigos: 11 capítulos y 25 simuladores interactivos, entre ellos
+        codificadores de Hamming, decodificadores de Reed--Solomon, calculadoras de capacidad de
+        Shannon y herramientas de campos de Galois.
+  \item Curso de Cómputo Distribuido: 16 capítulos, 11 simuladores y 13 visualizaciones integradas
+        sobre consenso, el problema de los generales bizantinos y el teorema de computabilidad
+        asíncrona.
+  \item Seguimiento de avance, diseño adaptable y modo oscuro.
+\end{itemize}
+
+\project{DGTIC-Cursos}{Materiales ampliados y anotados de los cursos de capacitación de la DGTIC de la
+  UNAM, publicados como recursos didácticos abiertos.
+  \href{https://github.com/Meijix/DGTIC-Cursos}{github.com/Meijix/DGTIC-Cursos}}
+
+% ================= PLÁTICAS =================
+\section{Pláticas y presentaciones}
+\subhead{Pláticas en congresos}
+\begin{itemize}
+  \item \textbf{XXXIV Escuela Nacional de Optimización y Análisis Numérico (ENOAN 2026).} Universidad
+        Autónoma de Querétaro, 29--31 de julio de 2026. Plática invitada: \emph{Simulación numérica de
+        la trayectoria de un cohete suborbital}, como ganadora de la mención honorífica del Premio
+        Mixbaal 2026.
+  \item \textbf{XXXIII ENOAN y Escuela de Modelación Matemática y Numérica (EMMN) 2025.} CIMAT,
+        Guanajuato, 23--27 de junio de 2025. Plática: \emph{Simulación numérica de la trayectoria de
+        un cohete suborbital}.
+  \item \textbf{11.º Congreso Metropolitano de Modelado y Simulación Numérica.} Facultad de
+        Ingeniería, UNAM, 8 de mayo de 2025. Plática: \emph{Trayectorias al límite: modelado y
+        simulación en cohetería}.
+\end{itemize}
+\subhead{Programada}
+\begin{itemize}
+  \item \textbf{Escuela Normal Superior.} 10 de diciembre de 2026. Plática sobre el desarrollo de
+        proyectos multidisciplinarios.
+\end{itemize}
+\subhead{Carteles}
+\begin{itemize}
+  \item \textbf{Coloquio CATA (categorías, álgebra y temas afines).} Instituto de Matemáticas, UNAM,
+        17--23 de noviembre de 2026. Cartel: \emph{La geometría del conocimiento: lógica epistémica en
+        sistemas distribuidos}, con L.~M.~Reyes de la Luz (Instituto de Matemáticas, UNAM).
+  \item \textbf{Coloquio de Lenguajes de Programación y Lenguajes Formales.} UNAM, octubre de 2026.
+        Cartel: \emph{La geometría de una creencia falsa}, con P.~Sink. Muestra una creencia falsa en
+        un modelo de Kripke y en un complejo simplicial, y su revisión tras un anuncio público. Todas
+        las figuras se generaron con SimulationsBelief.
+  \item \textbf{Simposio de cierre del programa de verano ENLACE.} Jacobs School of Engineering,
+        UC San Diego, julio de 2022. Cartel: \emph{Ultrasound Localization for Cooperative TurtleBot
+        Control}, con A.~Hirales Ahuatzin.
+\end{itemize}
+
+% ================= COMPETENCIAS =================
+\section{Competencias aeroespaciales (equipo Propulsión UNAM)}
+En 2024 Propulsión UNAM fue el primer equipo estudiantil mexicano en volar un vehículo de motor híbrido
+y en recibir un premio en la Spaceport America Cup.
+\vspace{0.4em}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}l >{\hsize=0.85\hsize}L >{\hsize=1.2\hsize}L >{\hsize=0.95\hsize}L@{}}
+  \toprule
+  \textbf{Año} & \textbf{Competencia} & \textbf{Resultado} & \textbf{Cohete}\\
+  \midrule
+  2024 & Spaceport America Cup, Nuevo México, EE.\,UU. & Segundo lugar, categoría 30K SRAD; 152
+         equipos internacionales & Xitle~II, motor híbrido, apogeo de 6.5~km\\\addlinespace
+  2023 & Spaceport America Cup, Nuevo México, EE.\,UU. & Tercer lugar en la categoría híbrido/líquido;
+         quinto lugar en diseño & Xitle, motor híbrido supersónico, apogeo de diseño de
+         9~km\\\addlinespace
+  2023 & ENMICE (Encuentro Mexicano de Ingeniería en Cohetería Experimental) & Premio a la excelencia
+         técnica & Komodo AP\\\addlinespace
+  2022 & ENMICE & Primer lugar nacional; premio a la excelencia técnica & Insurgente, motor sólido,
+         apogeo de diseño de 3~km\\\addlinespace
+  2022 & Latin American Space Challenge (participación remota) & Segundo lugar en su categoría; tercer
+         lugar general & Insurgente\\
+  \bottomrule
+\end{tabularx}}
+
+% ================= ESCUELAS =================
+\section{Escuelas y talleres}
+\subhead{Escuelas de posgrado y especializadas}
+\begin{itemize}
+  \item \textbf{CELT 2026, Epistemic Logic and Topological Perspectives on Distributed Computing.} LIX,
+        École Polytechnique, e IRIF, CNRS / Université Paris Cité, París, 15--17 de junio de 2026.
+  \item \textbf{4th Paris Workshop on Game Theory and Language, «Half a Century of Agreeing to
+        Disagree».} CREST, Institut Polytechnique de Paris, Palaiseau, 11--12 de junio de 2026.
+  \item \textbf{International Summer Space School.} Samara National Research University, Rusia,
+        ago -- sept 2023.
+  \item \textbf{Primera Escuela Conjunta SLP--Ciudad de México de Dinámica, Combinatoria y
+        Probabilidad (DiCoPro).} Instituto de Matemáticas e IIMAS, UNAM, con la UASLP, Ciudad de
+        México, 31 de julio -- 4 de agosto de 2023.
+  \item \textbf{XXXI Escuela Nacional de Optimización y Análisis Numérico (ENOAN 2023).} SMCCA,
+        Instituto de Matemáticas de la UNAM (Cuernavaca) y UAEM, 26--30 de junio de 2023.
+  \item \textbf{Escuela de Invierno de Análisis (EIA22).} Instituto de Matemáticas, UNAM, Ciudad de
+        México, 5--9 de diciembre de 2022.
+  \item \textbf{Escuela de Modelación y Métodos Numéricos, Supercómputo 2022.} CIMAT, Guanajuato,
+        3--5 de agosto de 2022. Talleres de Rust para cómputo numérico, cómputo paralelo con MPI y
+        clústeres de alto rendimiento.
+  \item \textbf{XXVIII Escuela de Verano en Física.} Instituto de Física e Instituto de Ciencias
+        Físicas, UNAM, 21 de junio -- 2 de julio de 2021 (virtual). Admisión por solicitud; 60
+        estudiantes seleccionados.
+\end{itemize}
+\subhead{Programas preuniversitarios y de inicio de licenciatura}
+\begin{itemize}
+  \item \textbf{Primer Taller de Mujeres Jóvenes hacia la Ciencia.} AMCyT «Alejandra Jáidar», Facultad
+        de Ciencias, UNAM, 13--25 de julio de 2020 (en línea). 115 lugares para cerca de 400
+        solicitantes.
+  \item \textbf{Instituto Carlos Graef, «Jóvenes hacia la ciencia y la ingeniería».} UAM Iztapalapa,
+        2020 (virtual).
+  \item \textbf{XVII Taller de Ciencia para Jóvenes.} INAOE, Tonantzintla, Puebla, 5--11 de agosto de
+        2018. Selección nacional; admitido cerca de uno de cada seis solicitantes.
+  \item \textbf{Tercera Escuela de Verano de Programación.} ENES Morelia, UNAM, julio de 2018.
+        Selección nacional con beca completa.
+  \item \textbf{Círculos Matemáticos.} Instituto de Matemáticas, UNAM.
+\end{itemize}
+
+% ================= CERTIFICACIONES =================
+\section{Certificaciones}
+\begin{itemize}
+  \item \textbf{SAP Analytics Cloud:} seis cursos concluidos y verificados (SAP, marzo de 2026).
+  \item \textbf{JSCamp (InfoJobs), \emph{bootcamp} de JavaScript \emph{full-stack}:} impartido y
+        validado por midudev. Diez módulos en torno a un mismo proyecto (DevJobs, una bolsa de
+        trabajo): HTML y CSS, JavaScript, React, enrutamiento y Zustand, Node.js y Express,
+        TypeScript, integración de IA, bases de datos SQL, CI/CD con GitHub Actions y Docker.
+  \item \textbf{Oratoria para Inconformistas 2025:} curso de oratoria impartido por Franco Pisso,
+        30 horas. Certificado de finalización, 16 de junio de 2025.
+  \item \textbf{OPI 2.0, Formación en Oratoria y Comunicación:} curso impartido por Franco Pisso.
+        Abarca expresión oral, control de la voz, manejo de la ansiedad, persuasión, argumentación,
+        presentaciones y comunicación no verbal.
+  \item \textbf{Llama Ecosystem for AI Development:} United Latino Students Association, noviembre de
+        2025.
+  \item \textbf{Bases de datos, SQL y análisis de datos:} cinco cursos de fundamentos de bases de
+        datos, SQL/MySQL y Excel avanzado (Platzi, abril de 2025).
+  \item \textbf{Google Cloud Skills Boost:} Create and Manage Cloud Resources; Cloud Computing
+        Fundamentals (2024).
+\end{itemize}
+
+% ================= SERVICIO =================
+\section{Servicio y divulgación}
+\begin{itemize}
+  \item \textbf{Matemáticas a Distancia, Facultad de Ciencias, UNAM.} Colaboradora de servicio social
+        en una plataforma abierta de cursos gratuitos de matemáticas de nivel universitario (proyecto
+        UNAM-DGAPA-PAPIME PE104721). \href{https://www.mdistancia.com/}{mdistancia.com}
+  \item \textbf{Noche de las Estrellas.} Voluntaria en el festival anual de divulgación de la
+        astronomía y la ciencia.
+  \item \textbf{Día de Pi, Liceo Mexicano Japonés, Ciudad de México.} Pláticas sobre matemáticas y sus
+        aplicaciones para estudiantes de secundaria y preparatoria.
+  \item \textbf{Feria Aeroespacial México (FAMEX), Santa Lucía.} Septiembre de 2021 y marzo de 2023.
+        Presentó el trabajo de Propulsión UNAM como parte de la delegación de la UNAM, en colaboración
+        con la Agencia Espacial Mexicana (AEM).
+\end{itemize}
+
+% ================= MEDIOS =================
+\section{Presencia en medios}
+\begin{itemize}
+  \item \emph{El Universal}, Generación Universitaria, 30 de junio de 2026.
+        \href{https://www.generacionuniversitaria.com.mx/campus/sigue-importando-la-tesis-el-requisito-universitario-que-ya-no-convence-a-todos}{«¿Sigue importando la tesis? El requisito universitario que ya no convence a todos»},
+        de Israel Rivera. Entrevistada sobre el valor de la tesis como opción de titulación.
+  \item SMCCA, 2026.
+        \href{https://enoan2026.smcca.org.mx/listamixbaal.html}{Anuncio oficial de los resultados del Premio Mixbaal 2026}.
+  \item Instituto de Ciencias Nucleares, UNAM, 2025.
+        \href{https://www.nucleares.unam.mx/premios/mejor-tesis/personas-premiadas.php}{Registro de personas premiadas a la mejor tesis}.
+  \item Facultad de Ciencias, UNAM, junio de 2025.
+        \href{https://www.facebook.com/fcienciasunam/posts/1045053027830564}{Anuncio del examen profesional y la mención honorífica}.
+  \item Facultad de Ciencias, UNAM, 2024.
+        \href{https://www.fciencias.unam.mx/noticias/2024/propulsion-unam-segundo-lugar-spaceport-america-cup-2024}{«Propulsión UNAM, segundo lugar en la Spaceport America Cup 2024»}.
+  \item \emph{A21 / Aviación 21}, 11 de marzo de 2024.
+        \href{https://a21.com.mx/aeronautica/2024/03/11/8m-nuevas-generaciones-de-mujeres-con-mirada-en-el-espacio}{«8M: Nuevas generaciones de mujeres con mirada en el espacio»}.
+  \item \emph{El Universal}, Metrópoli, 18 de julio de 2023.
+        \href{https://www.eluniversal.com.mx/metropoli/demostramos-que-tenemos-capacidad/}{«Cuatro alumnos espaciales: crean cohete y logran quinto lugar internacional»},
+        de Frida Sánchez.
+\end{itemize}
+
+% ================= HABILIDADES =================
+\section{Habilidades técnicas}
+\begin{itemize}
+  \item \textbf{Lenguajes de programación:} Python, JavaScript / TypeScript, SQL, PHP, MATLAB.
+  \item \textbf{Cómputo científico y análisis de datos:} pandas, NumPy, SciPy, scikit-learn, Matplotlib,
+        seaborn; integración numérica de EDO,
+        optimización numérica, filtros de Kalman y de partículas, ANSYS.
+  \item \textbf{Desarrollo web:} React (\emph{hooks} propios, enrutamiento del lado del cliente),
+        Zustand, Next.js, Node.js, Express.js, Laravel, API REST, MVC, Web Components, Tailwind CSS,
+        HTML/CSS.
+  \item \textbf{Bases de datos e infraestructura:} PostgreSQL, MySQL, MongoDB, Docker y Docker
+        Compose, CI/CD con GitHub Actions, Git, Google Cloud Platform, SAP Analytics Cloud.
+  \item \textbf{Inteligencia artificial:} aprendizaje automático supervisado y no supervisado (materias
+        de la maestría), modelos de lenguaje de gran tamaño, bases de datos vectoriales, flujos de generación aumentada por recuperación,
+        evaluación de las salidas de modelos de lenguaje.
+  \item \textbf{Documentación y análisis:} \LaTeX, Mathematica, Microsoft Excel, Power BI (proyecto
+        pequeño), PowerPoint,
+        redacción de informes técnicos.
+\end{itemize}
+
+% ================= IDIOMAS =================
+\section{Idiomas}
+Español (nativo) \sep Inglés (C1; TOEFL iBT 96/120, mayo de 2025) \sep Japonés (A2; JLPT N5) \sep Francés (A1)
+
+% ================= REFERENCIAS =================
+\section{Referencias}
+Disponibles a solicitud.
+
+\end{document}
