@@ -24,8 +24,8 @@ assets/glifos.svg   mosaico de glifos de lógica para las tarjetas de noche
 
 ## La dirección del sitio
 
-El repositorio se llama `P-gina-Personal`, así que el sitio vive en
-**`https://meijix.github.io/P-gina-Personal/`**. Esa dirección aparece en seis sitios del
+El repositorio se llama `Meijix.github.io`, así que el sitio vive en
+**`https://meijix.github.io/`**. Esa dirección aparece en varios sitios del
 `<head>` y en el JSON-LD, todos marcados con un comentario. Si no coinciden con la dirección
 real, la vista previa al compartir el enlace da 404 y Google indexa una página que no existe.
 Ver también el pendiente de renombrar el repositorio.
@@ -256,17 +256,12 @@ en `main.js`.
       **Noche de las Estrellas** y **Día de Pi** (subsección 9.1). Las tres entradas están
       publicadas con lo confirmado y su año aparece como «—».
 - [ ] Año de *Círculos Matemáticos* (subsección 7.5): es la única fila sin fecha.
-- [ ] **Renombrar el repositorio a `Meijix.github.io`** (recomendado). La URL pasaría a ser
-      `https://meijix.github.io/` a secas y desaparecería ese `P-gina-Personal` con la ñ
-      estropeada. Si lo haces, quita `/P-gina-Personal` de las seis líneas marcadas en el
-      `<head>` y del JSON-LD.
 
 **Ya hechos:**
 
 - [x] ~~Publicar el CV nuevo~~ — `assets/CV_Natalia_Mejia.pdf` (ES) y `_EN.pdf`, versión pública del CV de noviembre de 2026: sin teléfono y con referencias «disponibles a solicitud». Fuentes en `cv/CV_web_*.tex`.
 
-- [x] ~~Corregir la URL del sitio~~ — apuntan a `https://meijix.github.io/P-gina-Personal/`,
-      que es donde vive hoy.
+- [x] ~~Renombrar el repositorio y activar GitHub Pages~~ — el sitio vive en `https://meijix.github.io/`.
 - [x] ~~Regenerar la tarjeta de vista previa~~ — era del diseño azul marino anterior.
 - [x] ~~Contraste WCAG AA~~ — ver *Colores*.
 - [x] ~~Sección de Novedades, citas BibTeX y `apple-touch-icon`.~~
